@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ESC 2026 治療指引工作台</title>
-<meta name="description" content="2026 ESC 心衰竭、心臟復健、心血管疾病與慢性腎臟病，以及第五版心肌梗塞通用定義：四份指引的互動式臨床決策工作台。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B6E77'/%3E%3Cpath d='M6 17h5l2-6 4 12 3-8 1 2h5' fill='none' stroke='white' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("esc26-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<meta name="description" content="2026 ESC 心衰竭、心臟復健、心血管疾病與慢性腎臟病，以及第五版心肌梗塞通用定義的互動式工作台，含 6 個示範病例、20 題考題與心智圖。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
@@ -12,7 +14,7 @@
 /* ── tokens ─────────────────────────────────────────────── */
 :root{
   color-scheme: light;
-  --ink:#101820; --ink-2:#3A4753; --ink-3:#68757F; --ink-4:#96A2AB;
+  --ink:#101820; --ink-2:#3A4753; --ink-3:#5C6973; --ink-4:#6C7983;
   --paper:#F6F8FA; --surface:#FFFFFF; --surface-2:#EDF2F4; --surface-3:#E3EAEE;
   --rule:#DCE4E8; --rule-strong:#BFCAD1;
   --accent:#0B6E77; --accent-ink:#08545B; --accent-soft:#E0EFF0; --accent-line:#9CC8CB;
@@ -30,7 +32,7 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme: dark;
-    --ink:#E7EEF1; --ink-2:#B4C1C9; --ink-3:#8896A0; --ink-4:#65737D;
+    --ink:#E7EEF1; --ink-2:#B4C1C9; --ink-3:#98A6B0; --ink-4:#8896A0;
     --paper:#0C1216; --surface:#141D22; --surface-2:#1C262C; --surface-3:#243036;
     --rule:#293539; --rule-strong:#3B4950;
     --accent:#4FBAC3; --accent-ink:#84D6DC; --accent-soft:#0F3033; --accent-line:#28595F;
@@ -44,7 +46,7 @@
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --ink:#E7EEF1; --ink-2:#B4C1C9; --ink-3:#8896A0; --ink-4:#65737D;
+  --ink:#E7EEF1; --ink-2:#B4C1C9; --ink-3:#98A6B0; --ink-4:#8896A0;
   --paper:#0C1216; --surface:#141D22; --surface-2:#1C262C; --surface-3:#243036;
   --rule:#293539; --rule-strong:#3B4950;
   --accent:#4FBAC3; --accent-ink:#84D6DC; --accent-soft:#0F3033; --accent-line:#28595F;
@@ -250,8 +252,8 @@ input[type=number]{font-family:var(--mono)}
 .rx.cond::before{background:var(--c2a)}
 .rx.no::before{background:var(--c3)}
 .rx.off::before{background:transparent}
-.rx.off{opacity:.44}
-.rx.off:hover{opacity:.78}
+.rx.off{opacity:.68}
+.rx.off:hover{opacity:1}
 
 .rx-state{
   grid-row:1/2; font-family:var(--mono); font-size:10.5px; font-weight:600;
@@ -315,7 +317,7 @@ input[type=number]{font-family:var(--mono)}
 .chart-lab .zh{display:block; font-size:10.5px; color:var(--ink-4)}
 .chart-track{position:relative; height:22px}
 .chart-bar{
-  position:absolute; top:2px; height:18px; border-radius:99px; border:1px solid;
+  position:absolute; min-width:34px; top:2px; height:18px; border-radius:99px; border:1px solid;
   display:flex; align-items:center; padding:0 9px; font-size:11px; font-weight:500;
   overflow:hidden; white-space:nowrap;
 }
@@ -418,7 +420,105 @@ footer a{color:var(--ink-2)}
 .chart-axis.bottom .axis-track{height:18px}
 .chart-axis.bottom .axis-tick{bottom:auto; top:2px}
 @media (prefers-reduced-motion:reduce){ *{transition:none !important; animation:none !important} }
-@media print{ .masthead,.rail,footer{display:none} .panel-grid{grid-template-columns:1fr} }
+@media print{ .panel-grid{grid-template-columns:1fr} }
+/* ── v2：驗證、示範病例、考題、心智圖 ── */
+.prov.s::before{background:var(--c1)}
+.prov.s{color:var(--ink-3)}
+input.bad{border-color:var(--c3); box-shadow:0 0 0 1px var(--c3)}
+.muted{opacity:.5}
+.rx-note{font-size:12.5px; color:var(--ink-2); line-height:1.5; border-left:2px solid var(--accent-line); padding-left:8px}
+.chart-bar.fade{-webkit-mask-image:linear-gradient(90deg,#000 45%,rgba(0,0,0,.25)); mask-image:linear-gradient(90deg,#000 45%,rgba(0,0,0,.25))}
+.mi-verdict .cert{display:inline-block; font-size:12px; font-weight:600; padding:2px 9px; border-radius:99px; border:1px solid var(--rule-strong); margin-top:9px; color:var(--ink-2)}
+.mi-verdict .code{display:block; font-family:var(--mono); font-size:12px; color:var(--ink-3); margin-top:7px}
+.ckd-stage{font-family:var(--mono); font-size:19px; font-weight:600}
+.note-sm{font-size:13px; color:var(--ink-2); line-height:1.55}
+.heat th.rowh .sub{color:var(--ink-4)}
+.inline-hd{font-size:13.5px; margin-bottom:7px}
+details.more{border-top:1px solid var(--rule)}
+details.more:first-child{border-top:none}
+details.more > summary{cursor:pointer; padding:11px 16px; font-weight:600; font-size:13.5px; list-style-position:inside}
+details.more > summary:hover{background:var(--surface-2)}
+details.more .more-bd{padding:2px 16px 14px; font-size:13px; line-height:1.6; color:var(--ink-2)}
+details.more ul{margin:0; padding-left:19px}
+.demo-banner{display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 14px; margin-bottom:14px; border-radius:var(--r); border:1px solid var(--accent-line); background:var(--accent-soft); font-size:13px}
+.demo-banner b{white-space:nowrap}
+.demo-banner button{margin-left:auto}
+.tool-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px}
+.tool-row .seg{min-width:220px}
+.tool-row .score{font-family:var(--mono); font-size:13px; color:var(--ink-2)}
+.tool-row .right{margin-left:auto}
+.case-v{font-size:14.5px; line-height:1.65; margin-bottom:10px}
+.case-facts{display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:0 0 14px; padding:0}
+.case-facts li{font-size:12.5px; padding:3px 9px; border-radius:99px; background:var(--surface-2); border:1px solid var(--rule); color:var(--ink-2)}
+.case-step{border:1px solid var(--rule); border-radius:7px; margin-bottom:8px; background:var(--surface)}
+.case-step > summary{cursor:pointer; padding:10px 12px; font-size:14px; font-weight:600; line-height:1.45; list-style:none; display:flex; gap:9px; align-items:flex-start}
+.case-step > summary::-webkit-details-marker{display:none}
+.case-step > summary:hover{background:var(--surface-2); border-radius:7px}
+.step-n{flex:none; width:21px; height:21px; border-radius:50%; background:var(--accent); color:var(--surface); font-family:var(--mono); font-size:12px; display:flex; align-items:center; justify-content:center}
+.step-a{padding:0 13px 12px 42px; font-size:13.5px; line-height:1.6; color:var(--ink-2)}
+.step-a .ans{font-weight:600; color:var(--ink); margin-bottom:5px}
+.step-a ul{margin:0 0 6px; padding-left:18px}
+.src{display:block; font-size:11.5px; color:var(--ink-3); margin-top:5px}
+.take{font-size:13.5px; margin:12px 0; padding:9px 12px; border-left:3px solid var(--accent); background:var(--surface-2); border-radius:0 6px 6px 0}
+.case-load{display:flex; flex-wrap:wrap; gap:7px}
+.load-btn{border:1px solid var(--accent-line); background:var(--accent-soft); color:var(--accent-ink); border-radius:6px; padding:7px 12px; font-size:13px; font-weight:600}
+.load-btn:hover{border-color:var(--accent)}
+.doc-chip{font-size:11px; padding:2px 8px; border-radius:99px; border:1px solid var(--rule-strong); color:var(--ink-2); white-space:nowrap}
+.q-meta{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px}
+.q-no{font-family:var(--mono); font-size:12px; color:var(--ink-3)}
+.lvl{font-size:11px; font-weight:600; padding:2px 8px; border-radius:4px}
+.lvl.basic{background:var(--c1-bg); color:var(--c1)}
+.lvl.advanced{background:var(--c2b-bg); color:var(--c2b)}
+.q-stem{font-size:15px; font-weight:600; line-height:1.55; margin-bottom:11px}
+.q-opts{display:flex; flex-direction:column; gap:7px}
+.q-opt{display:flex; gap:10px; text-align:left; align-items:flex-start; padding:10px 12px; border:1px solid var(--rule-strong); border-radius:7px; font-size:14px; line-height:1.45; background:var(--surface)}
+.q-opt:not(:disabled):hover{background:var(--surface-2); border-color:var(--accent)}
+.q-opt:disabled{cursor:default}
+.q-opt .let{font-family:var(--mono); font-weight:600; color:var(--ink-3); flex:none}
+.q-opt.ok{border-color:var(--c1); background:var(--c1-bg)}
+.q-opt.ng{border-color:var(--c3); background:var(--c3-bg)}
+.q-opt.dim{opacity:.6}
+.q-exp{margin-top:10px; padding:10px 12px; border-radius:7px; font-size:13.5px; line-height:1.6; background:var(--surface-2)}
+.q-exp b{margin-right:4px}
+.q-exp.ok b{color:var(--c1)} .q-exp.ng b{color:var(--c3)}
+.mm{background:var(--surface); border:1px solid var(--rule); border-radius:var(--r); margin-bottom:14px}
+.mm > summary{cursor:pointer; padding:12px 16px; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap}
+.mm-root{font-family:var(--serif); font-weight:700; font-size:16px}
+.mm-tag{font-size:11px; color:var(--ink-3)}
+.mm-tree{position:relative; display:flex; flex-direction:column; gap:10px; padding:4px 16px 8px 34px}
+.mm-tree::before{content:""; position:absolute; left:20px; top:0; bottom:22px; border-left:2px solid var(--accent-line)}
+.mm-branch{position:relative; display:grid; grid-template-columns:150px minmax(0,1fr); gap:12px; align-items:start}
+.mm-branch::before{content:""; position:absolute; left:-14px; top:16px; width:14px; border-top:2px solid var(--accent-line)}
+.mm-node{background:var(--accent); color:var(--surface); font-size:13px; font-weight:600; padding:6px 10px; border-radius:6px; line-height:1.35}
+.mm-leaves{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px}
+.mm-leaves li{font-size:12.5px; padding:4px 9px; border:1px solid var(--rule-strong); border-radius:6px; background:var(--surface-2); line-height:1.4}
+.mm-go{padding:6px 16px 14px 34px}
+@media (max-width:720px){
+  .brand .sub, .doctab .tag{display:none}
+  .mast-top{padding:9px 0 7px}
+  .doctab{padding:7px 11px 9px; font-size:13px}
+  .mm-branch{grid-template-columns:minmax(0,1fr); gap:6px}
+  .step-a{padding-left:14px}
+  .strip p{font-size:12px}
+}
+@media print{
+  .masthead,.strip,footer,.demo-banner button,.case-load,.tool-row,.mm-go,#printBtn{display:none !important}
+  .rail{position:static; max-height:none; overflow:visible}
+  .rx.off{display:none}
+  .card,.mm,.case-step{break-inside:avoid; box-shadow:none}
+  body{background:#fff}
+  details > *{display:block}
+}
+main.wrap{padding-top:22px; padding-bottom:80px}
+.heat{table-layout:fixed}
+.heat th:first-child{width:92px}
+@media (max-width:720px){
+  .mast-top{flex-wrap:nowrap; gap:8px}
+  #printBtn{display:none}
+  .ghost-btn{white-space:nowrap}
+  .brand{gap:7px}
+}
+
 </style>
 </head>
 <body>
@@ -429,7 +529,7 @@ footer a{color:var(--ink-2)}
       <div class="brand">
         <span class="brand-mark">ESC 2026</span>
         <h1>治療指引工作台</h1>
-        <span class="sub">四份指引 · 一個決策面</span>
+        <span class="sub">四份指引 · 一個決策面 · v2.0</span>
       </div>
       <div class="mast-actions">
         <button class="ghost-btn" id="themeBtn" type="button" aria-label="切換深淺色">外觀</button>
@@ -437,11 +537,14 @@ footer a{color:var(--ink-2)}
       </div>
     </div>
     <nav class="doctabs" role="tablist" aria-label="指引文件">
-      <button class="doctab" role="tab" aria-selected="true" data-view="hf">心衰竭 決策工具<span class="tag">ehag100 · Heart Failure</span></button>
-      <button class="doctab" role="tab" aria-selected="false" data-view="mi">心肌梗塞 分類器<span class="tag">ehag101 · Fifth UDMI</span></button>
-      <button class="doctab" role="tab" aria-selected="false" data-view="cr">心臟復健<span class="tag">ehag099 · Cardiac Rehabilitation</span></button>
-      <button class="doctab" role="tab" aria-selected="false" data-view="ckd">心血管與慢性腎臟病<span class="tag">ehag098 · CVD &amp; CKD</span></button>
-      <button class="doctab" role="tab" aria-selected="false" data-view="src">來源與查證狀態<span class="tag">Provenance</span></button>
+      <button class="doctab" role="tab" id="tab-hf" aria-controls="view-hf" aria-selected="true" data-view="hf">心衰竭 決策工具<span class="tag">ehag100 · Heart Failure</span></button>
+      <button class="doctab" role="tab" id="tab-mi" aria-controls="view-mi" aria-selected="false" data-view="mi">心肌梗塞 分類器<span class="tag">ehag101 · Fifth UDMI</span></button>
+      <button class="doctab" role="tab" id="tab-cr" aria-controls="view-cr" aria-selected="false" data-view="cr">心臟復健<span class="tag">ehag099 · Cardiac Rehabilitation</span></button>
+      <button class="doctab" role="tab" id="tab-ckd" aria-controls="view-ckd" aria-selected="false" data-view="ckd">心血管與慢性腎臟病<span class="tag">ehag098 · CVD &amp; CKD</span></button>
+      <button class="doctab" role="tab" id="tab-src" aria-controls="view-src" aria-selected="false" data-view="src">來源與查證狀態<span class="tag">Provenance</span></button>
+      <button class="doctab" role="tab" id="tab-cases" aria-controls="view-cases" aria-selected="false" data-view="cases">示範病例<span class="tag">6 Cases</span></button>
+      <button class="doctab" role="tab" id="tab-quiz" aria-controls="view-quiz" aria-selected="false" data-view="quiz">考題<span class="tag">20 Questions</span></button>
+      <button class="doctab" role="tab" id="tab-map" aria-controls="view-map" aria-selected="false" data-view="map">心智圖<span class="tag">Mind map</span></button>
     </nav>
   </div>
 </header>
@@ -449,20 +552,21 @@ footer a{color:var(--ink-2)}
 <div class="strip">
   <div class="wrap">
     <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 15 14H1L8 1.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 6v3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".9" fill="currentColor"/></svg>
-    <p><b>供醫療人員參考，不取代臨床判斷。</b>本站為 ESC 2026 指引的結構化呈現，並非 ESC 官方產品。每條建議都標示查證狀態——凡標記為<span class="prov u" style="margin:0 3px">未取得原文確認</span>者，用藥前請對照 <a href="https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/" target="_blank" rel="noopener">ESC 官方原文</a>。</p>
+    <p><b>供醫療人員參考，不取代臨床判斷。</b>本站為 ESC 2026 指引的結構化呈現，並非 ESC 官方產品。每條建議都標示出處。凡標記為<span class="prov u" style="margin:0 3px">未取得原文確認</span>者，用藥前請對照 <a href="https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/" target="_blank" rel="noopener">ESC 官方原文</a>。</p>
   </div>
 </div>
 
 <main class="wrap">
 
 <!-- ══════════════════ 心衰竭 ══════════════════ -->
-<section id="view-hf" class="view">
+<section id="view-hf" class="view" role="tabpanel" aria-labelledby="tab-hf">
 
   <div class="sec-head">
     <h2>心衰竭治療決策</h2>
     <span class="meta">2026 ESC Guidelines for the management of heart failure · Eur Heart J 2026 · doi:10.1093/eurheartj/ehag100</span>
   </div>
   <p class="lede" style="margin-bottom:20px">左側輸入病人參數，右側即時列出 <b>FMT</b>（基礎藥物治療）、<b>AMT</b>（附加藥物治療）、<b>GDIT</b>（介入治療）與額外照護的對應建議。2026 版取消 HFmrEF：<span class="num">LVEF &lt;50%</span> 一律視為 HFrEF，<span class="num">≥50%</span> 為 HFpEF。</p>
+  <div class="demo-banner" id="demoHf" hidden role="status"><b>示範病例，非真實病人</b><span class="demo-t"></span><button type="button" class="ghost-btn" data-clear="Hf">清除</button></div>
 
   <div class="panel-grid">
 
@@ -479,7 +583,7 @@ footer a{color:var(--ink-2)}
             </div>
             <label for="lvef">左心室射出分率 LVEF</label>
             <input type="range" id="lvef" min="10" max="70" step="1" value="35">
-            <div class="range-scale"><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span></div>
+            <div class="range-scale" aria-hidden="true"><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span></div>
           </div>
         </div>
 
@@ -502,15 +606,22 @@ footer a{color:var(--ink-2)}
             </div>
           </div>
           <div class="cols2" style="gap:10px">
-            <div class="field"><label for="hr">心跳 bpm</label><input type="number" id="hr" value="78" min="30" max="200"></div>
-            <div class="field"><label for="qrs">QRS 寬度 ms</label><input type="number" id="qrs" value="100" min="60" max="260"></div>
+            <div class="field"><label for="hr">心跳 bpm</label><input type="number" id="hr" value="78" min="30" max="250" inputmode="numeric"></div>
+            <div class="field"><label for="qrs">QRS 寬度 ms</label><input type="number" id="qrs" value="100" min="60" max="260" inputmode="numeric"></div>
           </div>
           <div class="cols2" style="gap:10px">
-            <div class="field"><label for="bmi">BMI kg/m²</label><input type="number" id="bmi" value="26" min="14" max="60" step="0.1"></div>
-            <div class="field"><label for="egfr">eGFR</label><input type="number" id="egfr" value="70" min="5" max="140"></div>
+            <div class="field"><label for="bmi">BMI kg/m²</label><input type="number" id="bmi" value="26" min="12" max="70" step="0.1" inputmode="decimal"></div>
+            <div class="field"><label for="egfr">eGFR</label><input type="number" id="egfr" value="70" min="1" max="150" inputmode="numeric"></div>
           </div>
-          <label class="chk"><input type="checkbox" id="lbbb"><span>左束支傳導阻滯 LBBB</span></label>
+          <div class="field">
+            <label for="etio">心衰竭病因（ICD 等級）</label>
+            <select id="etio"><option value="unk">未確定</option><option value="isch">缺血性</option><option value="nonisch">非缺血性</option></select>
+          </div>
+          <label class="chk"><input type="checkbox" id="lbbb"><span>左束支傳導阻滯 LBBB<span class="hint">CRT 等級看 QRS 寬度與型態</span></span></label>
+          <label class="chk"><input type="checkbox" id="avb"><span>高度房室阻斷，需心室節律</span></label>
           <label class="chk"><input type="checkbox" id="fmt3m" checked><span>已接受最佳化 FMT ≥3 個月<span class="hint">optimal foundational medical therapy</span></span></label>
+          <label class="chk"><input type="checkbox" id="improved"><span>LVEF 已改善<span class="hint">上升 ≥10 個百分點且 &gt;40%，FMT 持續</span></span></label>
+          <label class="chk"><input type="checkbox" id="recentMI"><span>心肌梗塞在 40 天內</span></label>
         </div>
 
         <div class="grp">
@@ -522,20 +633,23 @@ footer a{color:var(--ink-2)}
           <label class="chk"><input type="checkbox" id="mr"><span>次發性二尖瓣逆流（重度、藥物與 CRT 後仍持續）</span></label>
           <label class="chk"><input type="checkbox" id="cad"><span>阻塞性冠狀動脈疾病（多血管）</span></label>
           <label class="chk"><input type="checkbox" id="angina"><span>最佳藥物治療下仍持續心絞痛</span></label>
-          <label class="chk"><input type="checkbox" id="adv"><span>進階心衰竭（Stage D）</span></label>
-          <label class="chk"><input type="checkbox" id="shock"><span>心因性休克</span></label>
-          <label class="chk"><input type="checkbox" id="esrd"><span>末期腎病合併頑固性容積過載</span></label>
+          <label class="chk"><input type="checkbox" id="adv"><span>進階心衰竭（Stage D）<span class="hint">定義見下方「診斷與劑量速查」</span></span></label>
+          <label class="chk"><input type="checkbox" id="shock"><span>心因性休克或血行動力學不穩定</span></label>
+          <label class="chk"><input type="checkbox" id="esrd"><span>末期腎衰竭合併頑固性容積過載</span></label>
+          <label class="chk"><input type="checkbox" id="dial"><span>長期透析</span></label>
           <label class="chk"><input type="checkbox" id="hosp12"><span>過去 12 個月曾因心衰竭住院</span></label>
+          <label class="chk"><input type="checkbox" id="afPerm"><span>永久性心房顫動且藥物控速不佳</span></label>
           <label class="chk"><input type="checkbox" id="amyl"><span>疑似心臟類澱粉沉積症</span></label>
+          <label class="chk"><input type="checkbox" id="attr"><span>已確診 ATTR 心臟類澱粉沉積症</span></label>
           <div class="field" style="margin-top:4px">
-            <span class="fieldset-label">睡眠呼吸障礙</span>
+            <label for="sdb">睡眠呼吸障礙</label>
             <select id="sdb">
               <option value="none">無</option>
               <option value="osa">以阻塞型為主</option>
               <option value="csa">以中樞型為主</option>
             </select>
           </div>
-          <label class="chk"><input type="checkbox" id="preg"><span>懷孕或備孕<span class="hint">觸發 Class III 警示</span></span></label>
+          <label class="chk"><input type="checkbox" id="preg"><span>懷孕<span class="hint">觸發 Class III 警示；備孕者做孕前諮詢</span></span></label>
         </div>
 
       </div>
@@ -564,13 +678,13 @@ footer a{color:var(--ink-2)}
           <span style="margin-left:auto; font-size:12px; color:var(--ink-3)">虛線＝目前 LVEF</span>
         </div>
         <div class="card-bd">
-          <p style="font-size:12.5px; color:var(--ink-3); margin-bottom:12px; max-width:70ch">色帶的端點對應關鍵試驗的收案 LVEF 邊界，不是生理上的斷崖。色帶只呈現 LVEF 一個維度——NYHA 分級、QRS 寬度、TSAT、BMI 與最佳化 FMT 的時間都在圖外，由左側參數補上。</p>
+          <p style="font-size:12.5px; color:var(--ink-3); margin-bottom:12px; max-width:70ch">色帶依官方投影片 Figure 1 重繪。圖只畫到 20–65%，兩端不是治療的上下限：LVEF 低於 20% 或高於 65% 時，工具沿用最靠近的色帶（TEER 的 20% 除外，那是選擇標準）。LVAD 與暫時性 MCS 的色帶在圖上往右淡出。</p>
           <div class="chart-scroll"><div class="chart" id="chart"></div></div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-hd"><h3>2026 版的六個新概念</h3><span class="prov v" style="margin-left:auto">原文 Table 4 已確認</span></div>
+        <div class="card-hd"><h3>2026 版的六個新概念</h3><span class="prov s" style="margin-left:auto">HF 投影片 p.8</span></div>
         <div class="card-bd">
           <div class="tbl-scroll" style="border:none">
           <table style="min-width:0">
@@ -578,26 +692,95 @@ footer a{color:var(--ink-2)}
               <tr><td class="nw"><b>HFrEF 擴大</b></td><td>納入 LVEF 至 50%——<span class="num">LVEF &lt;50%</span> 且有症狀／徵象即為 HFrEF。</td></tr>
               <tr><td class="nw"><b>HFmrEF 取消</b></td><td>41–49% 這個中間類別不再存在；理由是這群病人「病生理相似、對治療的反應也相似」。</td></tr>
               <tr><td class="nw"><b>HFpEF</b></td><td><span class="num">LVEF ≥50%</span>，加上症狀／徵象與心臟結構或功能異常的客觀證據。</td></tr>
-              <tr><td class="nw"><b>DHF 取代 AHF</b></td><td>「Decompensated HF」取代「acute HF」，反映症狀多為漸進發生而需緊急處理。</td></tr>
+              <tr><td class="nw"><b>DHF 取代 AHF</b></td><td>Decompensated HF 取代 acute HF。</td></tr>
               <tr><td class="nw"><b>A–D 分期</b></td><td>A 高風險、B 前期心衰竭、C 症狀性、D 進階心衰竭。</td></tr>
-              <tr><td class="nw"><b>FMT / AMT / GDIT</b></td><td>取代 GDMT 一詞。FMT＝一般族群的 Class I 藥物；AMT＝Class IIa/IIb 或僅改善症狀／限特定族群者；GDIT＝裝置與介入處置。</td></tr>
+              <tr><td class="nw"><b>FMT / AMT / GDIT</b></td><td>取代 GDMT 一詞。FMT＝一般族群的 Class I 藥物；AMT＝Class IIa/IIb 或僅改善症狀、限特定族群者；GDIT＝裝置與介入處置。</td></tr>
             </tbody>
           </table>
           </div>
         </div>
       </div>
 
+      <div class="card">
+        <div class="card-hd"><h3>診斷與劑量速查</h3><span class="prov s" style="margin-left:auto">HF 投影片</span></div>
+        <details class="more"><summary>利鈉肽門診切點（Figure 4）</summary><div class="more-bd">
+          NT-proBNP：<span class="num">≥125</span> pg/mL（&lt;50 歲）、<span class="num">≥250</span>（50–74 歲）、<span class="num">≥500</span>（≥75 歲）；或 BNP <span class="num">≥35</span> pg/mL。達標或仍高度懷疑，安排心臟超音波與專科評估。急性情境排除切點為 NT-proBNP &lt;300 pg/mL、BNP &lt;100、MR-proANP &lt;120；年齡分層的「可能」切點為 NT-proBNP &gt;450（&lt;50 歲）、&gt;900（50–74 歲）、&gt;1800（&gt;74 歲）（全文）。肥胖、ARNI、ACE-I、ARB、beta-blocker、MRA、SGLT2-I 可使數值偏低；心房顫動、腎功能不全、高齡與女性可使數值偏高（p.36–38）。
+        </div></details>
+        <details class="more"><summary>HFpEF 的客觀證據（超音波簡化條件）</summary><div class="more-bd"><ul>
+          <li>左心室肥厚：LV mass index ≥95 g/m²（女）、≥115 g/m²（男），或相對室壁厚度 &gt;0.42</li>
+          <li>左心房擴大：容積指數 &gt;34 mL/m²（竇性）、&gt;40 mL/m²（AF）</li>
+          <li>充填壓升高：靜止 E/é &gt;9</li>
+          <li>估計收縮期肺動脈壓 &gt;35 mmHg，或靜止 TR velocity &gt;2.8 m/s（p.40）</li>
+        </ul></div></details>
+        <details class="more"><summary>試驗實證劑量（起始 → 目標）</summary><div class="more-bd">
+          <div class="tbl-scroll" style="border:none"><table style="min-width:0"><thead><tr><th>藥物</th><th>起始</th><th>目標</th></tr></thead><tbody>
+          <tr><td>Enalapril</td><td>2.5 mg b.i.d.</td><td>10–20 mg b.i.d.</td></tr>
+          <tr><td>Ramipril</td><td>1.25–2.5 mg b.i.d.</td><td>5 mg b.i.d.</td></tr>
+          <tr><td>Lisinopril</td><td>2.5–5 mg o.d.</td><td>20–35 mg o.d.</td></tr>
+          <tr><td>Sacubitril/valsartan</td><td>49/51 mg b.i.d.</td><td>97/103 mg b.i.d.</td></tr>
+          <tr><td>Candesartan</td><td>4 mg o.d.</td><td>32 mg o.d.</td></tr>
+          <tr><td>Losartan</td><td>(12.5) 25–50 mg o.d.</td><td>150 mg o.d.</td></tr>
+          <tr><td>Valsartan</td><td>40 mg b.i.d.</td><td>160 mg b.i.d.</td></tr>
+          <tr><td>Bisoprolol</td><td>1.25 mg o.d.</td><td>10 mg o.d.</td></tr>
+          <tr><td>Carvedilol</td><td>3.125 mg b.i.d.</td><td>25 mg b.i.d.</td></tr>
+          <tr><td>Metoprolol succinate</td><td>12.5–25 mg o.d.</td><td>200 mg o.d.</td></tr>
+          <tr><td>Nebivolol</td><td>1.25 mg o.d.</td><td>10 mg o.d.</td></tr>
+          <tr><td>Eplerenone</td><td>25 mg o.d.</td><td>50 mg o.d.</td></tr>
+          <tr><td>Spironolactone</td><td>12.5–25 mg o.d.</td><td>50 mg o.d.</td></tr>
+          <tr><td>Finerenone</td><td>10–20 mg o.d.</td><td>20–40 mg o.d.</td></tr>
+          <tr><td>Dapagliflozin／Empagliflozin</td><td>10 mg o.d.</td><td>10 mg o.d.</td></tr>
+          <tr><td>Ivabradine</td><td>5 mg b.i.d.</td><td>7.5 mg b.i.d.</td></tr>
+          <tr><td>Vericiguat</td><td>2.5 mg o.d.</td><td>10 mg o.d.</td></tr>
+          <tr><td>Digoxin</td><td>62.5 µg o.d.</td><td>250 µg o.d.</td></tr>
+          </tbody><caption>試驗中使用的劑量（p.49–50），非個別病人處方。實際用藥依腎功能、血鉀、血壓與當地仿單。Captopril、trandolapril、digitoxin、hydralazine/ISDN 見原表。</caption></table></div>
+        </div></details>
+        <details class="more"><summary>進階心衰竭定義與高風險篩檢</summary><div class="more-bd"><ul>
+          <li>在 FMT、AMT、GDIT 之下四項都要成立：NYHA III 或 IV；嚴重心臟功能不全（如 LVEF ≤30%）；12 個月內 ≥2 次非計畫就醫或住院，或 ≥1 次低心輸出需強心或血管活性藥；運動能力嚴重受損（如 6 分鐘步行 &lt;300 m，或 pVO₂ &lt;12–14 mL/kg/min）（p.70）。</li>
+          <li>高風險篩檢用 Rule of three 或 I NEED HELP，符合至少一項就應及早會診進階心衰竭中心（I, A）（p.72–73）。</li>
+          <li>病程討論與預立照護 I, B1；整合性緩和照護 I, B2（p.100）。</li>
+        </ul></div></details>
+        <details class="more"><summary>失代償性心衰竭（DHF）處置重點</summary><div class="more-bd"><ul>
+          <li>SpO₂ &lt;90% 或 PaO₂ &lt;60 mmHg 給氧 I, C；呼吸窘迫（RR &gt;25、SpO₂ &lt;90%）儘早非侵襲性正壓通氣 IIa, B2。</li>
+          <li>體液過載用靜脈環利尿劑 I, A；曾用環利尿劑者短期加 acetazolamide 或 hydrochlorothiazide IIa, B1；尿鈉導引 IIb, B1。</li>
+          <li>穩定後院內啟動 SGLT2-I I, B1；出院前排除殘餘鬱血 I, C；前 6 週密集上調與回診 I, B2。</li>
+          <li>收縮壓 &gt;110 mmHg 可考慮靜脈血管擴張劑 IIb, C；收縮壓 &lt;90 mmHg 且灌流不足可考慮強心劑 IIb, C；常規鴉片類 III, C（p.65–68）。</li>
+        </ul></div></details>
+        <details class="more"><summary>DHF 診斷與分型（Figure 11、13）</summary><div class="more-bd"><ul>
+          <li><b>診斷順序：</b>先排除心因性休克與急性肺水腫，兩者要立即處理。高度懷疑就直接做心臟超音波；不高度懷疑時先驗 NT-proBNP，≥300 pg/mL 才往下。檢查異常且符合才算 DHF likely。</li>
+          <li><b>排除切點：</b>NT-proBNP &lt;300 pg/mL、BNP &lt;100、MR-proANP &lt;120 pg/mL（全文圖註的 BNP 單位印為 ng/mL，與常用單位 pg/mL 不符）。</li>
+          <li><b>年齡別納入切點：</b>NT-proBNP &gt;450 pg/mL（&lt;50 歲）、&gt;900（50–74 歲）、&gt;1800（&gt;74 歲）。</li>
+          <li><b>同時找急性病因 CHAMPIT：</b>急性冠心症、高血壓急症、心律不整、機械性原因、肺栓塞、感染或發炎、心包填塞。</li>
+          <li><b>四種分型與主要處置：</b>心因性休克：強心劑、升壓劑、MCS，必要時利尿劑。急性肺水腫：利尿劑，收縮壓 &gt;110 mmHg 可考慮血管擴張劑。左側 DHF：利尿劑。右側 DHF：調整體液與利尿劑。低血氧時考慮通氣支持；分型可能重疊。</li>
+        </ul></div></details>
+        <details class="more"><summary>去鬱血流程（Figure 15）</summary><div class="more-bd"><ul>
+          <li><b>起始：</b>靜脈環利尿劑。未用過者 furosemide 40 mg；長期使用者用每日口服劑量的兩倍；CKD 起始劑量要更高。</li>
+          <li><b>評估：</b>2 小時尿鈉 ≥70 mmol/L，或 6 小時尿量 ≥100 mL/h。</li>
+          <li><b>達標：</b>每 12 小時重複同樣方案，直到完全去鬱血。治療 24 小時後看總尿量，&lt;3 L 且仍鬱血時，第二天考慮再加強。</li>
+          <li><b>未達標：</b>環利尿劑加倍；長期使用環利尿劑者也可考慮加 acetazolamide 500 mg 靜脈每日一次，或依 eGFR 給 hydrochlorothiazide（eGFR &gt;50：25 mg；20–50：50 mg；&lt;20：100 mg，每日）。之後 2–6 小時用相同標準再評估。</li>
+          <li><b>仍未達標：</b>逐步調高環利尿劑到最大靜脈劑量（一般 furosemide 600 mg／日；腎功能嚴重受損可考慮到 1000 mg），並考慮再加其他非環利尿劑。用到最大利尿治療仍失敗，考慮超過濾。</li>
+          <li><b>全程：</b>啟動或上調 FMT；常查低血壓與灌流不足；肌酸酐與電解質至少每 24 小時一次，低血鉀時考慮 MRA 與補鉀。</li>
+        </ul></div></details>
+        <details class="more"><summary>心因性休克（§7.3.4、§7.4.1、§7.5）</summary><div class="more-bd"><ul>
+          <li><b>定義：</b>心臟原發功能障礙造成臨床與生化皆有持續組織灌流不足。動脈乳酸須 &gt;2 mmol/L；急性腎或肝損傷可輔助判斷。指引不設血壓切點，也可能以血壓正常的低灌流表現。</li>
+          <li><b>SCAI 分期：</b>A 高風險；B 休克前期（血行動力學不穩，無低灌流）；C 典型（低灌流，需強心劑、升壓劑或機械支持）；D 惡化（對初始處置無反應）；E 瀕危（難治性休克或心跳停止，需多項同時介入，含 CPR）。</li>
+          <li><b>處置：</b>診斷與急救同時開始；可能需要暫時性 MCS 時會診 Shock Team。這類病人常在第一期停留數天，可能到不了第二期。</li>
+          <li><b>藥物：</b>收縮壓 &lt;90 mmHg、低灌流且標準治療（含輸液試驗）無效，可考慮強心劑 IIb, C，不建議常規使用。升壓劑可考慮 IIb, C，優先 norepinephrine；平均血壓目標尚無明確定義。使用乙型阻斷劑者，levosimendan 或 PDE-III 抑制劑可能優於 dobutamine。</li>
+        </ul></div></details>
+        <details class="more"><summary>應避免</summary><div class="more-bd">NSAID 與 COX-2 抑制劑會增加心衰竭惡化與住院風險（III, B2，p.94）。</div></details>
+      </div>
+
     </div>
   </div>
 </section>
 <!-- ══════════════════ 心肌梗塞 ══════════════════ -->
-<section id="view-mi" class="view" hidden>
+<section id="view-mi" class="view" role="tabpanel" aria-labelledby="tab-mi" hidden>
 
   <div class="sec-head">
     <h2>心肌梗塞分類器</h2>
     <span class="meta">Fifth Universal Definition of Myocardial Infarction (2026) · ESC/ACC/AHA/WHF · doi:10.1093/eurheartj/ehag101</span>
   </div>
-  <p class="lede" style="margin-bottom:20px">第五版取消了沿用的 Type 1／2／3／4a／4b／4c／5 編號，改為依病生理與臨床評估路徑分成三類：<b>原發性</b>、<b>次發性</b>、<b>處置相關</b>。下面依原文的診斷邏輯逐步判定。</p>
+  <p class="lede" style="margin-bottom:20px">第五版取消了沿用的 Type 1／2／3／4a／4b／4c／5 編號，改為依病生理與臨床評估路徑分成三類：<b>原發性</b>、<b>次發性</b>、<b>處置相關</b>。下面依第五版 Figure 2、4、6 的路徑逐步判定，並區分考慮、可能與確診。</p>
+  <div class="demo-banner" id="demoMi" hidden role="status"><b>示範病例，非真實病人</b><span class="demo-t"></span><button type="button" class="ghost-btn" data-clear="Mi">清除</button></div>
 
   <div class="panel-grid">
     <aside class="card rail">
@@ -614,17 +797,18 @@ footer a{color:var(--ink-2)}
           <div class="field">
             <label for="miSetting">此次表現發生於</label>
             <select id="miSetting">
-              <option value="spont">自發性——無其他急性狀況、亦非近期心臟處置後</option>
+              <option value="spont">自發性，無其他急性狀況，也非近期心臟處置後</option>
               <option value="supply">另一急性狀況之下（敗血症、快速心律不整、貧血、低血壓、呼吸衰竭等）造成供需失衡</option>
-              <option value="proc">任何心臟處置（經皮或外科）後 30 天內</option>
-              <option value="late">支架血栓／再狹窄／移植血管失效，距處置 &gt;30 天</option>
+              <option value="proc">任何心臟處置（經皮或外科）後 30 天內，懷疑冠狀動脈併發症</option>
+              <option value="late">距處置 &gt;30 天，懷疑支架血栓、再狹窄或移植血管失效</option>
             </select>
           </div>
         </div>
 
         <div class="grp">
           <div class="grp-title">第三步 · 缺血證據</div>
-          <label class="chk"><input type="checkbox" id="miIsch" checked><span>有急性心肌缺血的症狀，或新的缺血性 ECG 變化／病理性 Q 波</span></label>
+          <label class="chk"><input type="checkbox" id="miIsch" checked><span>有急性心肌缺血的症狀，或新的缺血性 ECG 變化、病理性 Q 波<span class="hint">處置後鎮靜中，不明原因突然惡化也算</span></span></label>
+          <label class="chk" id="miKnownCadLab"><input type="checkbox" id="miKnownCad"><span>已知冠心病，或強烈臨床懷疑<span class="hint">次發性路徑：由「考慮」提高為「可能」</span></span></label>
         </div>
 
         <div class="grp">
@@ -632,18 +816,21 @@ footer a{color:var(--ink-2)}
           <div class="field">
             <label for="miAngio">冠狀動脈攝影／影像結果</label>
             <select id="miAngio">
-              <option value="acute">找到急性冠狀動脈病變（動脈粥狀血栓、SCAD、栓塞、痙攣）</option>
-              <option value="obst">阻塞性 CAD，但無急性冠狀動脈病變</option>
-              <option value="nonobst">非阻塞性冠狀動脈</option>
-              <option value="none">未做／無法取得</option>
+              <option value="acute">找到急性冠狀動脈病變（動脈粥狀血栓、SCAD、栓塞、痙攣，或 &gt;30 天的再狹窄、支架血栓、移植血管失效）</option>
+              <option value="obst">阻塞性 CAD（狹窄 ≥70%，或 ≥50% 且生理評估限制血流），無急性病變</option>
+              <option value="nonobst">非阻塞性或無冠狀動脈疾病</option>
+              <option value="none" selected>未做或無法取得</option>
             </select>
           </div>
-          <label class="chk"><input type="checkbox" id="miWma"><span>新的或推定新的區域壁動異常，或存活心肌喪失<span class="hint">RWMA or absence of viable myocardium</span></span></label>
+          <div class="field" style="margin-top:4px">
+            <label for="miWma">心臟影像：新的區域壁動異常或存活心肌喪失（型態符合缺血）</label>
+            <select id="miWma"><option value="na">尚未評估</option><option value="yes">有</option><option value="no">無</option></select>
+          </div>
         </div>
 
         <div class="grp" id="miProcGrp">
           <div class="grp-title">第五步 · 處置相關情境</div>
-          <label class="chk"><input type="checkbox" id="miComp"><span>有冠狀動脈或移植血管併發症的證據</span></label>
+          <label class="chk"><input type="checkbox" id="miComp"><span>血管攝影證實冠狀動脈或移植血管併發症<span class="hint">側枝閉塞、醫源性剝離、無再流、支架血栓、移植血管失效等</span></span></label>
           <label class="chk"><input type="checkbox" id="miIndex"><span>併發症發生於本次處置當中，或該處置本身是為治療急性心肌梗塞<span class="hint">此時併發症與影像證據<b>兩者都要</b></span></span></label>
         </div>
 
@@ -652,36 +839,38 @@ footer a{color:var(--ink-2)}
 
     <div class="stack">
       <div class="mi-out">
-        <div class="mi-verdict" id="miVerdict">
+        <div class="mi-verdict" id="miVerdict" aria-live="polite">
           <div class="lab">判定</div>
           <div class="name" id="miName">—</div>
           <div class="zh" id="miZh"></div>
+          <span class="cert" id="miCert"></span>
+          <span class="code" id="miCode" hidden></span>
         </div>
         <div class="mi-steps" id="miSteps"></div>
       </div>
 
       <div class="card">
-        <div class="card-hd"><h3>三個分類的原文定義</h3><span class="prov v" style="margin-left:auto">原文 §7.2 已確認</span></div>
+        <div class="card-hd"><h3>三個分類的診斷條件</h3><span class="prov s" style="margin-left:auto">UDMI 投影片 p.14、p.19、p.22</span></div>
         <div class="card-bd stack-sm">
           <div style="border-left:3px solid #C0455A; padding-left:13px">
             <b>Primary myocardial infarction · 原發性心肌梗塞</b>
-            <p style="font-size:13px; color:var(--ink-2); margin-top:3px">「當急性心肌缺血與損傷的症狀或徵象<b>自發</b>出現，且無其他急性狀況或心臟處置觸發此次表現時，即應懷疑原發性心肌梗塞。」確診並定義病因的條件是：找到動脈粥狀血栓或其他急性冠狀動脈病變。</p>
+            <p style="font-size:13px; color:var(--ink-2); margin-top:3px"><b>可能：</b>急性心肌損傷，加上缺血症狀、新的缺血性心電圖變化或病理性 Q 波。<b>確診：</b>再加上急性冠狀動脈病變，或新的區域壁動異常、存活心肌喪失且型態符合缺血（此時病因未定，BA41._8）。</p>
             <p style="font-size:12.5px; color:var(--ink-3); margin-top:5px">涵蓋的急性冠狀動脈病變：動脈粥狀血栓；自發性冠狀動脈剝離（SCAD）；冠狀動脈栓塞；血管痙攣；以及距處置 <b>&gt;30 天</b>的再狹窄、支架血栓或移植血管失效。</p>
           </div>
           <div style="border-left:3px solid #2E7F8C; padding-left:13px">
             <b>Secondary myocardial infarction · 次發性心肌梗塞</b>
-            <p style="font-size:13px; color:var(--ink-2); margin-top:3px">「當急性心肌缺血與損傷<b>次發於另一個急性狀況</b>、導致心肌氧氣供需失衡時，應考慮次發性心肌梗塞。」確診條件是：缺血源自阻塞性冠狀動脈疾病而無急性冠狀動脈病變，<b>或</b>心肌損傷造成新的（或推定新的）區域壁動異常或存活心肌喪失。</p>
+            <p style="font-size:13px; color:var(--ink-2); margin-top:3px"><b>考慮：</b>急性心肌損傷，有替代急性狀況造成供需失衡，加上缺血的臨床或心電圖表現。<b>可能：</b>再加上已知冠心病或強烈臨床懷疑。<b>確診：</b>阻塞性冠心病（狹窄 ≥70%，或 ≥50% 且限制血流）而無急性病變，<b>或</b>新的區域壁動異常、存活心肌喪失。</p>
           </div>
           <div style="border-left:3px solid #3E4C77; padding-left:13px">
             <b>Procedure-related myocardial infarction · 處置相關心肌梗塞</b>
-            <p style="font-size:13px; color:var(--ink-2); margin-top:3px">「當急性心肌缺血與損傷肇因於任何心臟處置（經皮或外科）<b>30 天內</b>的併發症時，應考慮處置相關心肌梗塞。」確診條件是：找到冠狀動脈併發症，<b>或</b>心肌損傷造成新的區域壁動異常或存活心肌喪失。</p>
+            <p style="font-size:13px; color:var(--ink-2); margin-top:3px"><b>考慮：</b>處置後 <b>30 天內</b>懷疑冠狀動脈併發症，有急性心肌損傷與缺血表現。<b>可能：</b>處置後立即期，生物標記高於術前且持續上升（如介入 6 小時 &gt;5 倍 URL、手術 24 小時 &gt;35 倍 URL）。<b>確診：</b>攝影證實併發症，<b>或</b>該血管供應區新的區域壁動異常、存活心肌喪失。</p>
             <p style="font-size:12.5px; color:var(--ink-3); margin-top:5px"><b>例外：</b>若併發症發生於本次處置當中，或該處置是為治療急性心肌梗塞而執行，則<b>兩個條件都必須成立</b>。</p>
           </div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-hd"><h3>舊編號如何對應到新分類</h3><span class="prov v" style="margin-left:auto">原文 Table 1 已確認</span></div>
+        <div class="card-hd"><h3>舊編號如何對應到新分類</h3><span class="prov s" style="margin-left:auto">UDMI 投影片 p.5–8</span></div>
         <div class="card-bd" style="padding:0">
           <div class="tbl-scroll" style="border:none; border-radius:0">
             <table>
@@ -691,7 +880,7 @@ footer a{color:var(--ink-2)}
                 <tr><td><b>Type 1</b>——僅限動脈粥狀血栓</td><td><b>原發性 MI</b>——涵蓋所有急性冠狀動脈病變：動脈粥狀血栓、SCAD、栓塞、痙攣，以及距處置 &gt;30 天的再狹窄／支架血栓／移植血管失效</td><td>以敏感度為優先，找出所有原發性急性冠狀動脈病變；鼓勵做攝影與檢查來確立機轉，並為每個機轉給新的診斷碼。晚期支架／移植血管失效被重新歸類為<b>新發疾病</b>，而非處置併發症。</td></tr>
                 <tr><td><b>Type 2</b>——供需失衡，源自非動脈粥狀血栓的急性冠狀動脈病變<b>或</b>另一急性狀況（有無 CAD 皆可）</td><td><b>次發性 MI</b>——供需失衡源自另一急性狀況，<b>且</b>有阻塞性 CAD 而無急性冠狀動脈病變，<b>且／或</b>新的區域壁動異常或存活心肌喪失</td><td>以特異度為優先，在供需失衡的情境中把心肌梗塞與單純的急性心肌損傷分開。客觀的診斷條件讓判讀可一致套用，並辨識出診斷會影響治療的那群病人。</td></tr>
                 <tr><td><b>Type 3</b>——心因性死亡，MI 為可能死因但死亡發生在檢查之前</td><td><b>此詞取消。</b>若 MI 為可能死因，依情境或病理解剖結果套用臨床分類</td><td>在臨床實務上用途有限。</td></tr>
-                <tr><td><b>Type 4a／4b／4c／5</b><br>4a：troponin &gt;5× URL＋缺血證據；4b：支架血栓；4c：支架再狹窄；5：CABG 相關，troponin &gt;10× URL——皆為 48 小時窗口</td><td><b>處置相關 MI</b>——心臟處置後 <b>30 天內</b>的冠狀動脈併發症造成急性心肌損傷，加上：冠狀動脈或手術併發症的證據，或新的區域壁動異常／存活心肌喪失（處置當中或急性 MI 情境下<b>兩者皆需</b>）</td><td>以特異度為優先，用客觀的心臟影像條件確保診斷具臨床意義。所有處置採<b>同一套</b>診斷條件，使比較有意義。晚期支架／移植血管失效被排除在處置併發症之外，因為那通常代表新發疾病。</td></tr>
+                <tr><td><b>Type 4a／4b／4c／5</b><br>4a：troponin &gt;5× URL 加證據，48 小時內；4b：支架血栓、4c：支架再狹窄，處置後任何時間；5：CABG 相關，troponin &gt;10× URL 加證據，48 小時內</td><td><b>處置相關 MI</b>：心臟處置後 <b>30 天內</b>的冠狀動脈併發症造成急性心肌損傷，加上：冠狀動脈或手術併發症的證據，或新的區域壁動異常／存活心肌喪失（處置當中或急性 MI 情境下<b>兩者皆需</b>）</td><td>以特異度為優先，用客觀的心臟影像條件確保診斷具臨床意義。所有處置採<b>同一套</b>診斷條件，使比較有意義。晚期支架／移植血管失效被排除在處置併發症之外，因為那通常代表新發疾病。</td></tr>
               </tbody>
             </table>
           </div>
@@ -703,25 +892,45 @@ footer a{color:var(--ink-2)}
         <div class="card-bd">
           <ul style="margin:0; padding-left:19px; font-size:13.5px; line-height:1.65; color:var(--ink-2)">
             <li><b>性別特異性第 99 百分位上限</b>用於定義心肌損傷——原文理由是避免系統性偏差，以及女性病人的心肌梗塞與其他心肌損傷疾病被低估。</li>
-            <li><b>處置相關 MI 不再用生物標記倍數</b>。舊的 &gt;5×（PCI）與 &gt;10×（CABG）URL 門檻已被拿掉，改以併發症與影像為準；時間窗由 48 小時延長為 <b>30 天</b>。</li>
+            <li><b>處置相關 MI 不能只靠生物標記倍數確診</b>。舊的 &gt;5×（PCI）與 &gt;10×（CABG）URL 確診門檻已取消，改以併發症與影像為準；時間窗由 48 小時延長為 <b>30 天</b>。高於術前且持續上升的倍數（介入 &gt;5×、手術 &gt;35×）只支持「可能」。</li>
             <li><b>MINOCA 更名</b>為「myocardial injury with non-obstructive coronary arteries」（非阻塞性冠狀動脈之心肌損傷），原文說明是為了凸顯這是<b>工作診斷而非最終診斷</b>。</li>
             <li>為<b>猝死後的診斷</b>與<b>無症狀／未被辨識的心肌梗塞</b>提供了新的客觀診斷條件。</li>
             <li>導入使用高敏感度心肌旋轉蛋白的<b>加速診斷路徑</b>。</li>
             <li>為<b>資源有限的環境</b>（無法立即取得冠狀動脈或心臟影像）提供專屬指引。</li>
             <li>與 WHO 合作提出對應新分類的 <b>ICD-11 診斷碼</b>。</li>
           </ul>
-          <div class="alert warn" style="margin-top:14px">
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.6v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="11" r=".85" fill="currentColor"/></svg>
-            <div><b>本頁未涵蓋的部分</b>原文的 Box 2–8（各分類的完整診斷條件表）、Table 5（缺血的心電圖判讀條件）、§14.1.4「何謂顯著的上升與下降」的 delta 數值、以及圖 2／4／6／8 的診斷流程圖，均未能自公開全文取得。本站不以第四版（2018）的數字填補這些空缺——舊的 5×／10× URL 與 48 小時窗口已明確作廢。</div>
-          </div>
+          <h4 class="inline-hd" style="margin-top:16px">Troponin 的上升與下降怎麼判讀（§14.1.3–14.1.5）</h4>
+          <ul style="margin:0; padding-left:19px; font-size:13.5px; line-height:1.65; color:var(--ink-2)">
+            <li><b>沒有通用的 delta 值：</b>指引明言沒有單一絕對值或相對值適用於所有臨床情境與檢驗法，是否足以確診要靠臨床判斷。</li>
+            <li><b>時間：</b>症狀 3 小時內變化較小，3–12 小時上升較明顯，12–24 小時接近高峰時可能變化很小。發病多日才就醫時，型態可能像慢性損傷。</li>
+            <li><b>採血間隔：</b>加速診斷路徑建議固定 1 或 2 小時，間隔會明顯影響絕對變化量。</li>
+            <li><b>基礎值：</b>在第 99 百分位附近或以下，用絕對 delta 較精準；明顯升高時相對變化較直觀；數值非常高時不一定要再證明上升或下降。</li>
+            <li><b>跨檢驗法：</b>絕對 delta 只適用於原檢驗法，切點不能換到另一種檢驗法。0/1、0/2 小時路徑的切點用於風險分層；最終診斷仍看動態變化與性別特異的第 99 百分位。</li>
+          </ul>
         </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><h3>心肌損傷、心電圖與編碼</h3><span class="prov s" style="margin-left:auto">UDMI 投影片</span></div>
+        <details class="more"><summary>慢性心肌損傷（p.12）</summary><div class="more-bd">穩定臨床狀態下，兩次以上 cTnI 或 cTnT 高於性別特異第 99 百分位上限時考慮。找到與心臟重塑相關的心臟或非心臟疾病即確認；能以分析干擾或清除率下降解釋則排除。</div></details>
+        <details class="more"><summary>缺血或梗塞的心電圖表現（p.27–28）</summary><div class="more-bd"><ul>
+          <li><b>ST 上升：</b>J 點，相鄰兩導程 ≥1 mm；V2–V3 為男性 &lt;40 歲 ≥2.5 mm、男性 ≥40 歲 ≥2 mm、女性 ≥1.5 mm（無束支阻滯與左心室肥厚時）。</li>
+          <li><b>ST 下降：</b>相鄰兩導程以上，新的水平或下斜 ≥0.5 mm。</li>
+          <li><b>T 波：</b>Hyperacute、de Winter、雙相；相鄰兩導程新的或動態倒置 ≥1 mm；Wellens（V2、V3）。</li>
+          <li><b>病理性 Q 波：</b>相鄰兩導程，寬度 ≥40 ms 和／或深度 ≥R 波 25%。</li>
+          <li><b>LBBB 或心室節律：</b>Sgarbossa 條件。</li>
+        </ul></div></details>
+        <details class="more"><summary>ICD-11 編碼（p.17–18）</summary><div class="more-bd">
+          BA41.0 STEMI、BA41.1 NSTEMI，第六碼：<span class="num">_1</span> 動脈粥狀血栓、<span class="num">_2</span> SCAD、<span class="num">_3</span> 栓塞、<span class="num">_4</span> 痙攣、<span class="num">_5</span> &gt;30 天再狹窄、<span class="num">_6</span> &gt;30 天支架血栓、<span class="num">_7</span> &gt;30 天移植血管失效、<span class="num">_8</span> 病因未定、<span class="num">_9</span> 未知病因（無冠狀動脈影像）、<span class="num">_A</span> 次發性（加替代急性病況碼）、<span class="num">_B</span> 經皮處置相關、<span class="num">_C</span> 開心手術相關。另有 BA40 不穩定型心絞痛、BA41.Z 未經評估的猝死、BA50 未被辨識的心肌梗塞。
+        </div></details>
+        <details class="more"><summary>資源有限環境（p.33）</summary><div class="more-bd">無法驗生物標記與心臟影像時，有缺血症狀，加上新的缺血性心電圖變化或病理性 Q 波，即推定診斷。</div></details>
       </div>
 
     </div>
   </div>
 </section>
 <!-- ══════════════════ 心臟復健 ══════════════════ -->
-<section id="view-cr" class="view" hidden>
+<section id="view-cr" class="view" role="tabpanel" aria-labelledby="tab-cr" hidden>
 
   <div class="sec-head">
     <h2>心臟復健</h2>
@@ -732,7 +941,7 @@ footer a{color:var(--ink-2)}
   <div class="stack">
 
     <div class="card">
-      <div class="card-hd"><h3>哪些病人該轉介心臟復健</h3><span class="prov v" style="margin-left:auto">建議表已確認</span></div>
+      <div class="card-hd"><h3>哪些病人該轉介心臟復健</h3><span class="prov s" style="margin-left:auto">CR 投影片 p.18–30</span></div>
       <div class="card-bd" style="padding:0">
         <div class="tbl-scroll" style="border:none; border-radius:0">
           <table>
@@ -752,8 +961,12 @@ footer a{color:var(--ink-2)}
               <tr><td><b>心房顫動</b></td><td>降低症狀嚴重度、負荷、發作頻率與持續時間、復發；改善 VO₂peak、6MWD 與心理層面生活品質</td><td><span class="pill c2a">IIa</span></td><td><span class="pill loe">B1</span></td></tr>
               <tr><td><b>心房顫動射頻導管燒灼後</b></td><td>改善 VO₂peak、6MWD 與生活品質</td><td><span class="pill c2a">IIa</span></td><td><span class="pill loe">B1</span></td></tr>
               <tr><td><b>ICD 或 CRT 植入後</b></td><td>改善 VO₂peak 與 6MWD</td><td><span class="pill c1">I</span></td><td><span class="pill loe">B1</span></td></tr>
-              <tr style="opacity:.72"><td><b>原發性心肌病變</b>（無心律不整、無症狀性心衰竭者）<span class="prov u" style="display:block; margin-top:3px">單次擷取，未能複驗</span></td><td>「may be considered」</td><td><span class="pill c2b">IIb</span></td><td><span class="pill loe">C</span></td></tr>
-              <tr style="opacity:.72"><td><b>癌症／心臟毒性治療相關心血管毒性高風險</b><span class="prov u" style="display:block; margin-top:3px">單次擷取，未能複驗</span></td><td>改善身體功能與生活品質</td><td><span class="pill c2a">IIa</span></td><td><span class="pill loe">B1</span></td></tr>
+              <tr><td><b>原發性心肌病變</b>（無明顯心律不整、無症狀性心衰竭者）</td><td>改善自我管理、身心功能與生活品質</td><td><span class="pill c2b">IIb</span></td><td><span class="pill loe">C</span></td></tr>
+              <tr><td><b>癌症與癌症存活者</b>（尤其心血管毒性高風險）</td><td>改善身體功能、生活品質與心血管風險輪廓</td><td><span class="pill c2a">IIa</span></td><td><span class="pill loe">B1</span></td></tr>
+              <tr><td><b>接受心臟毒性治療的癌症病人</b></td><td>預防或減輕心臟毒性，尤其 anthracycline</td><td><span class="pill c2b">IIb</span></td><td><span class="pill loe">B2</span></td></tr>
+              <tr><td><b>肺動脈高壓合併右心室功能不全</b></td><td>改善身體功能與生活品質</td><td><span class="pill c2a">IIa</span></td><td><span class="pill loe">B1</span></td></tr>
+              <tr><td><b>有復健適應症的衰弱者</b></td><td>改善衰弱狀態</td><td><span class="pill c1">I</span></td><td><span class="pill loe">B2</span></td></tr>
+              <tr><td><b>因衰弱或共病而不提供復健</b></td><td>不建議</td><td><span class="pill c3">III</span></td><td><span class="pill loe">C</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -762,7 +975,7 @@ footer a{color:var(--ink-2)}
 
     <div class="cols2">
       <div class="card">
-        <div class="card-hd"><h3>核心組成</h3><span class="prov v" style="margin-left:auto">已確認</span></div>
+        <div class="card-hd"><h3>核心組成</h3><span class="prov s" style="margin-left:auto">CR 投影片</span></div>
         <div class="card-bd" style="padding:0">
           <div class="tbl-scroll" style="border:none; border-radius:0">
             <table style="min-width:0">
@@ -771,16 +984,16 @@ footer a{color:var(--ink-2)}
                 <tr><td>自我管理、行為改變與衛教</td><td><span class="pill c1">I</span></td><td><span class="pill loe">B1</span></td></tr>
                 <tr><td>最佳化心血管藥物治療</td><td><span class="pill c1">I</span></td><td><span class="pill loe">C</span></td></tr>
                 <tr><td>身體活動與久坐行為諮詢</td><td><span class="pill c1">I</span></td><td><span class="pill loe">C</span></td></tr>
-                <tr><td>運動訓練</td><td><span class="pill c1">I</span></td><td><span class="pill loe">B1</span></td></tr>
+                <tr><td>運動訓練（ACS、CCS 降低死亡與 MI）</td><td><span class="pill c1">I</span></td><td><span class="pill loe">A</span></td></tr>
                 <tr><td>營養與身體組成管理</td><td><span class="pill c1">I</span></td><td><span class="pill loe">B1</span></td></tr>
-                <tr><td>戒菸</td><td><span class="pill c1">I</span></td><td><span class="pill loe">B1</span></td></tr>
+                <tr><td>戒菸</td><td><span class="pill c1">I</span></td><td><span class="pill loe">A</span></td></tr>
                 <tr><td>心理社會處置</td><td><span class="pill c1">I</span></td><td><span class="pill loe">B1</span></td></tr>
-                <tr><td>性功能諮詢</td><td><span class="pill c2a">IIa</span></td><td><span class="pill loe">B1</span></td></tr>
+                <tr><td>性功能諮詢（篩檢為 I, B2）</td><td><span class="pill c2a">IIa</span></td><td><span class="pill loe">C</span></td></tr>
                 <tr><td>衰弱與心血管風險相關共病之處理</td><td><span class="pill c1">I</span></td><td><span class="pill loe">B2</span></td></tr>
                 <tr><td>環境性心血管風險因子諮詢</td><td><span class="pill c2a">IIa</span></td><td><span class="pill loe">C</span></td></tr>
-                <tr><td>促進重返工作的介入</td><td><span class="pill c2a">IIa</span></td><td><span class="pill loe">B1</span></td></tr>
+                <tr><td>促進重返工作的介入</td><td><span class="pill c2a">IIa</span></td><td><span class="pill loe">B2</span></td></tr>
               </tbody>
-              <caption>指引另將「病人評估」列為一項核心組成。建議語句的統一句型為：「…is recommended in patients with an indication for CR」。</caption>
+              <caption>等級取各章節的代表條文（p.34、37、40、47、57、60、63、65、67–69）；同一組成內不同條文的等級可能不同。</caption>
             </table>
           </div>
         </div>
@@ -788,7 +1001,7 @@ footer a{color:var(--ink-2)}
 
       <div class="stack">
         <div class="card">
-          <div class="card-hd"><h3>四個階段</h3><span class="prov v" style="margin-left:auto">原文逐字</span></div>
+          <div class="card-hd"><h3>四個階段</h3><span class="prov s" style="margin-left:auto">CR 投影片 p.7</span></div>
           <div class="card-bd">
             <ul style="margin:0; padding-left:19px; font-size:13.5px; line-height:1.6; color:var(--ink-2)">
               <li><b>Phase 0</b>　術前復健 prehabilitation</li>
@@ -801,35 +1014,89 @@ footer a{color:var(--ink-2)}
         </div>
 
         <div class="card">
-          <div class="card-hd"><h3>執行模式</h3></div>
-          <div class="card-bd">
-            <div class="tbl-scroll" style="border:none">
+          <div class="card-hd"><h3>執行模式</h3><span class="prov s" style="margin-left:auto">CR 投影片 p.79–80</span></div>
+          <div class="card-bd" style="padding:0">
+            <div class="tbl-scroll" style="border:none; border-radius:0">
               <table style="min-width:0">
                 <tbody>
-                  <tr><td><b>心臟遠距復健 CTR</b>　作為中心式復健的替代</td><td class="nw"><span class="pill c1">I</span> <span class="pill loe">B1</span></td></tr>
-                  <tr><td><b>居家式＋遠距監測</b></td><td class="nw"><span class="pill c1">I</span> <span class="pill loe">B1</span></td></tr>
-                  <tr><td><b>混合式 hybrid</b><span class="prov u" style="display:block; margin-top:3px">等級未確認：多次擷取出現 IIa/B1 與 IIb/C 兩種結果</span></td><td class="nw"><span class="pill neutral">?</span></td></tr>
+                  <tr><td><b>中心式復健</b></td><td class="nw"><span class="pill c1">I</span> <span class="pill loe">B1</span></td></tr>
+                  <tr><td><b>住院式復健</b>：高風險或臨床不穩定</td><td class="nw"><span class="pill c1">I</span> <span class="pill loe">C</span></td></tr>
+                  <tr><td><b>遠距或混合式</b>，替代中心式：ACS、CCS、心衰竭</td><td class="nw"><span class="pill c2a">IIa</span> <span class="pill loe">B1</span></td></tr>
+                  <tr><td><b>遠距或混合式</b>：成人先天性心臟病、AF、癌症</td><td class="nw"><span class="pill c2a">IIa</span> <span class="pill loe">B2</span></td></tr>
+                  <tr><td><b>遠距或混合式</b>：瓣膜介入或手術後、CIED</td><td class="nw"><span class="pill c2b">IIb</span> <span class="pill loe">B2</span></td></tr>
+                  <tr><td><b>無數位支援的居家式</b>：限非高風險</td><td class="nw"><span class="pill c2b">IIb</span> <span class="pill loe">B1</span></td></tr>
                 </tbody>
               </table>
             </div>
-            <p style="font-size:12.5px; color:var(--ink-2); margin-top:11px; line-height:1.6">原文 §9.1：「在確保適當的病人選擇、衛教與遠距監測（有或無心電圖）的前提下，受監督的居家式與中心式心臟復健方案已被證實具有相當的安全性。」</p>
-            <p style="font-size:12.5px; color:var(--ink-3); margin-top:7px">安全性數據：中心式高強度間歇訓練約每 <span class="num">11,333</span> 病人小時 1 件嚴重不良事件；遠距監督運動約每 <span class="num">53,770</span> 病人小時 1 件。</p>
+            <div class="card-bd" style="border-top:1px solid var(--rule); font-size:12.5px; line-height:1.6; color:var(--ink-2)">
+              <p><b>何時開始（全文）：</b>ACS 後最好 14 天內、不晚於 30 天；CABG 後 28 天內、不超過 42 天。DHF 在去鬱血與血行動力學穩定後即可開始。</p>
+              <p style="margin-top:7px"><b>安全性（全文）：</b>遠距監督運動約每 53,770 病人小時 1 件嚴重不良事件；中心式高強度間歇訓練約每 11,333 病人小時 1 件。居家與中心式比較的研究，檢定力不足以偵測罕見事件。</p>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-hd"><h3>運動處方的具體數字</h3><span class="prov u" style="margin-left:auto">未取得原文確認</span></div>
-      <div class="card-bd">
-        <div class="alert warn">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.6v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="11" r=".85" fill="currentColor"/></svg>
-          <div>
-            <b>本站不列出 FITT 數值，因為無法自公開全文取得。</b>
-            指引確實含有 Table 8「急性冠心症、慢性冠心症與慢性心衰竭的一般運動處方」、Table 9「針對不同心血管風險因子或功能能力的運動模式」、Figure 12「調整運動處方的實務做法」與 Figure 13「設定心臟復健的運動強度」，並採用 FITT-VP 架構（頻率、強度、時間、型態、量、進展）、MICT 與 HIIT，以及 EXPERT 工具。<b>但這些表格與圖的內容不在可擷取的文字中。</b>頻率、%HRR／%VO₂peak、Borg 分數、組數／次數／%1RM、療程週數與次數，請直接查閱原文 PDF 或 ESC Pocket Guidelines。
-          </div>
+      <div class="card-hd"><h3>一般運動處方</h3><span class="prov s" style="margin-left:auto">CR 投影片 p.41</span></div>
+      <div class="card-bd" style="padding:0">
+        <div class="tbl-scroll" style="border:none; border-radius:0">
+          <table>
+            <thead><tr><th></th><th>ACS 與 CCS</th><th>慢性心衰竭</th></tr></thead>
+            <tbody>
+              <tr><td><b>耐力：頻率</b></td><td>每週 ≥3 至 5 天</td><td>由每週 2–3 天上調至 3–5 天</td></tr>
+              <tr><td><b>耐力：每次時間</b></td><td>30–60 分鐘</td><td>由 15–30 分鐘上調至 45–60 分鐘</td></tr>
+              <tr><td><b>耐力：強度</b></td><td>中等與中高強度</td><td>中等與中高強度，選定病人可低強度</td></tr>
+              <tr><td><b>耐力：每週能量消耗</b></td><td>1000–2000 kcal</td><td>&gt;1000 kcal</td></tr>
+              <tr><td><b>阻力：頻率</b></td><td>每週 ≥2 天</td><td>每週 ≥2 天</td></tr>
+              <tr><td><b>阻力：組數與次數</b></td><td>每大肌群 ≥2 組，每組 12–15 下</td><td>上調至每大肌群 ≥2 組，每組 8–15 下</td></tr>
+              <tr><td><b>阻力：強度</b></td><td>上肢 30–70% 1RM；下肢 40–80% 1RM</td><td>上調至 40–60% 1RM</td></tr>
+              <tr><td><b>吸氣肌訓練</b></td><td>未定義</td><td>每週 3–5 次至每天，每次 20–30 分鐘，由 30% 上調至 60% 最大吸氣壓</td></tr>
+            </tbody>
+            <caption>處方依心血管風險輪廓、體能與偏好調整（IIa, B2，p.47）。強度設定見下表。心臟手術後盡早開始運動或活動，可能的話 4 週內（I, B1）。</caption>
+          </table>
         </div>
-        <p style="font-size:12.5px; color:var(--ink-3); margin-top:12px">時程細節（單次擷取，部分佐證）：急性冠心症後約 <span class="num">14</span> 天內開始、最遲不超過 <span class="num">30</span> 天；CABG 後 <span class="num">28</span> 天內、不超過 <span class="num">42</span> 天。<span class="prov u">未複驗</span></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><h3>運動強度設定</h3><span class="prov s" style="margin-left:auto">CR 全文與 Figure 13</span></div>
+      <div class="card-bd" style="padding:0">
+        <div class="tbl-scroll" style="border:none; border-radius:0">
+          <table>
+            <thead><tr><th>項目</th><th>指引內容</th></tr></thead>
+            <tbody>
+              <tr><td><b>中等至高強度</b></td><td>45–85% VO₂peak、50–70% Wpeak（高於 VT1）、55–90% HRpeak、40–85% HRR，或 Borg 12–17／20</td></tr>
+              <tr><td><b>低體能、近期失代償或運動風險高</b></td><td>由低至 40% VO₂peak 開始，逐步到 VT1（50–60% VO₂peak）；耐受良好再接近 VT2（65–90% VO₂peak）</td></tr>
+              <tr><td><b>耐力第一步</b></td><td>最佳是 CPET 定 VT1、VT2 再換算 HR 或 W；至少做運動測試取得 HRpeak、Wpeak，再換算 %HRpeak 或 %Wpeak</td></tr>
+              <tr><td><b>無氣體分析時估算</b></td><td>VT1 心率 = 4.866 + 0.405 × HRpeak + 0.542 × HRrest<br>VT2 心率 = −2.606 + 0.773 × HRpeak + 0.254 × HRrest</td></tr>
+              <tr><td><b>阻力第一步</b></td><td>做目標肌群 &lt;10RM 測試，估算 1RM，再依 %1RM 算負荷；可避免直接測最大肌力時閉氣用力</td></tr>
+              <tr><td><b>訓練中調整</b></td><td>耐力用談話測試或 Borg 6–20；阻力用 OMNI-RES。逐步增加並定期重新評估，變時性功能不全者尤其要重評心率與負荷的關係</td></tr>
+            </tbody>
+            <caption>指引偏好通氣閾值，因為相同 %HRpeak、%HRR、%VO₂peak 的個體反應差異大。也不建議用一般 METs 分級（&lt;3 低、3–6 中、&gt;6 高），因為多數心血管病人做 4–6 METs 可能已超過最大能力。</caption>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><h3>運動安全：風險增加與禁忌</h3><span class="prov s" style="margin-left:auto">CR 投影片 p.15–16</span></div>
+      <div class="card-bd" style="padding:0">
+        <div class="tbl-scroll" style="border:none; border-radius:0">
+          <table>
+            <thead><tr><th>訓練風險增加</th><th>測試與訓練都禁忌</th><th>訓練禁忌</th></tr></thead>
+            <tbody>
+              <tr><td>1–3 天內體重增加 &gt;1.8 kg</td><td>ACS 早期（最多 2 天）</td><td>3–5 天內運動耐受或靜止呼吸困難持續惡化</td></tr>
+              <tr><td>運動時收縮壓下降</td><td>未治療的致命性心律不整</td><td>低強度（&lt;2 METs、&lt;50 W）即明顯缺血</td></tr>
+              <tr><td>NYHA IV</td><td>失代償心衰竭（血行動力學不穩定期）</td><td>未控制的糖尿病</td></tr>
+              <tr><td>靜止或運動時複雜心室性心律不整</td><td>未控制的高血壓</td><td>近期栓塞</td></tr>
+              <tr><td>仰臥靜止心跳 &gt;100</td><td>高度房室阻斷</td><td>血栓性靜脈炎</td></tr>
+              <tr><td>共病限制運動耐受</td><td>急性心肌炎與心包炎</td><td>新發心房顫動或心房撲動</td></tr>
+              <tr><td>嚴重冠狀動脈狹窄</td><td>有症狀的主動脈瓣狹窄；重度阻塞性肥厚型心肌病變；急性全身性疾病；心內血栓</td><td></td></tr>
+            </tbody>
+            <caption>早期開始復健 I, C；高風險病人訓練時可考慮遙測 IIb, C（p.14）。</caption>
+          </table>
+        </div>
       </div>
     </div>
 
@@ -837,13 +1104,14 @@ footer a{color:var(--ink-2)}
 </section>
 
 <!-- ══════════════════ CKD ══════════════════ -->
-<section id="view-ckd" class="view" hidden>
+<section id="view-ckd" class="view" role="tabpanel" aria-labelledby="tab-ckd" hidden>
 
   <div class="sec-head">
     <h2>心血管疾病與慢性腎臟病</h2>
     <span class="meta">2026 ESC Guidelines · 與歐洲腎臟學會 ERA 合作 · doi:10.1093/eurheartj/ehag098</span>
   </div>
-  <p class="lede" style="margin-bottom:22px">ESC 與 ERA 的第一份聯合指引。核心訊息只有一句：<b>所有心血管疾病病人，在診斷時都應同時檢驗 eGFR 與尿液白蛋白／肌酸酐比值（uACR）篩檢慢性腎臟病</b>。組織架構是 <b>STAMP</b>——Screen、Triage and stage、Address CKD risk、Modify CVD management、Plan health services。</p>
+  <p class="lede" style="margin-bottom:22px">ESC 與 ERA 的第一份聯合指引。核心訊息只有一句：<b>所有心血管疾病病人，都應同時檢驗 eGFR 與尿液白蛋白／肌酸酐比值（uACR）篩檢慢性腎臟病</b>。組織架構是 <b>STAMP</b>：Screen、Triage and stage、Address CKD risk、Modify CVD management、Plan health services。</p>
+  <div class="demo-banner" id="demoCkd" hidden role="status"><b>示範病例，非真實病人</b><span class="demo-t"></span><button type="button" class="ghost-btn" data-clear="Ckd">清除</button></div>
 
   <div class="panel-grid">
     <aside class="card rail">
@@ -852,14 +1120,20 @@ footer a{color:var(--ink-2)}
         <div class="grp">
           <div class="field">
             <label for="ckdEgfr">eGFR　mL/min/1.73m²</label>
-            <input type="number" id="ckdEgfr" value="52" min="3" max="150">
-            <span class="field-note">指引指定使用<b>未含種族係數的 2009 年 CKD-EPI 公式</b>——原文說明 2021 年版「在歐洲大部分地區會高估 GFR」。</span>
+            <input type="number" id="ckdEgfr" value="52" min="1" max="200" inputmode="decimal">
+            <span class="field-note">以肌酸酐為基礎、經驗證的公式（I, A）。全文指出未含種族係數的 2009 CKD-EPI 較適合歐洲族群，2021 版會高估 GFR。</span>
           </div>
           <div class="field" style="margin-top:13px">
-            <label for="ckdAcr">uACR　mg/mmol</label>
-            <input type="number" id="ckdAcr" value="12" min="0" max="600" step="0.1">
-            <span class="field-note">1 mg/mmol ≈ 8.84 mg/g。以晨起單次尿液檢體測定。</span>
+            <label for="ckdAcr" id="ckdAcrLab">uACR mg/mmol</label>
+            <input type="number" id="ckdAcr" value="12" min="0" step="0.1" inputmode="decimal">
+            <div class="seg" id="ckdUnit" role="group" aria-label="uACR 單位" style="margin-top:4px">
+              <button type="button" data-v="mmol" aria-pressed="true">mg/mmol</button>
+              <button type="button" data-v="mgg" aria-pressed="false">mg/g</button>
+            </div>
+            <span class="field-note">晨起單次尿液（I, A）。切換單位依指引的對照以 10 倍換算（3→30、30→300）；精確換算為 1 mg/mmol ≈ 8.84 mg/g。</span>
           </div>
+          <label class="chk" style="margin-top:6px"><input type="checkbox" id="ckdDm"><span>第 2 型糖尿病</span></label>
+          <label class="chk"><input type="checkbox" id="ckdKrt"><span>透析中</span></label>
         </div>
         <div class="grp">
           <div class="grp-title">結果</div>
@@ -870,11 +1144,11 @@ footer a{color:var(--ink-2)}
 
     <div class="stack">
       <div class="card">
-        <div class="card-hd"><h3>KDIGO 風險分層</h3><span class="prov v" style="margin-left:auto">已確認</span></div>
+        <div class="card-hd"><h3>KDIGO 風險分層</h3><span class="prov s" style="margin-left:auto">CKD 投影片 p.9–10</span></div>
         <div class="card-bd">
           <div class="tbl-scroll" style="border:none; overflow-x:auto">
             <table class="heat" id="heat">
-              <thead><tr><th></th><th>A1<br><span style="font-weight:400; color:var(--ink-4)">&lt;3 mg/mmol</span></th><th>A2<br><span style="font-weight:400; color:var(--ink-4)">3–30</span></th><th>A3<br><span style="font-weight:400; color:var(--ink-4)">&gt;30</span></th></tr></thead>
+              <thead><tr><th></th><th scope="col">A1<br><span id="acrHd1" style="font-weight:400; color:var(--ink-4)">&lt;3 mg/mmol</span></th><th scope="col">A2<br><span id="acrHd2" style="font-weight:400; color:var(--ink-4)">3–30</span></th><th scope="col">A3<br><span id="acrHd3" style="font-weight:400; color:var(--ink-4)">&gt;30</span></th></tr></thead>
               <tbody></tbody>
             </table>
           </div>
@@ -883,7 +1157,12 @@ footer a{color:var(--ink-2)}
       </div>
 
       <div class="card">
-        <div class="card-hd"><h3>已確認的建議（建議表 1–6）</h3><span class="prov v" style="margin-left:auto">18 條，含 Class 與 Level</span></div>
+        <div class="card-hd"><h3>依此腎功能的治療條件</h3><span class="prov s" style="margin-left:auto">CKD 投影片，頁碼如表</span></div>
+        <div class="card-bd" style="padding:0"><div class="tbl-scroll" id="ckdRx" style="border:none; border-radius:0"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><h3>診斷、篩檢與轉介的建議</h3><span class="prov s" style="margin-left:auto">CKD 投影片 p.9–19</span></div>
         <div class="card-bd" style="padding:0">
           <div class="tbl-scroll" style="border:none; border-radius:0">
             <table>
@@ -918,46 +1197,37 @@ footer a{color:var(--ink-2)}
       </div>
 
       <div class="card">
-        <div class="card-hd"><h3>治療方向</h3><span class="prov u" style="margin-left:auto">方向已確認，Class／Level 未確認</span></div>
-        <div class="card-bd">
-          <div class="alert warn" style="margin-bottom:14px">
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 15 14H1L8 1.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 6v3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".9" fill="currentColor"/></svg>
-            <div>下列內容出自指引敘述性段落與 ESC／可信次級來源，<b>不是</b>來自建議表。<b>Class 與 Level 一律未確認</b>，不可當成建議等級使用。建議表 7–34（含血壓目標、血脂目標、抗血栓、瓣膜、裝置）未能自公開全文取得——本站<b>不列出任何未經確認的血壓或 LDL-C 數值</b>。</div>
-          </div>
-          <div class="cols2">
-            <div>
-              <h4 style="font-size:13.5px; margin-bottom:7px">出自指引本文</h4>
-              <ul style="margin:0; padding-left:19px; font-size:13px; line-height:1.6; color:var(--ink-2)">
-                <li>慢性心衰竭合併慢性腎臟病：<b>不論 LVEF</b> 都使用 SGLT2 抑制劑。</li>
-                <li>基礎組合為 <b>ACE-I 或 ARB ＋ SGLT2 抑制劑</b>。</li>
-                <li>部分糖尿病合併慢性腎臟病病人另建議使用 <b>GLP-1 受體促效劑</b>。</li>
-                <li>低 GFR 時，中風預防上 <b>第 Xa 因子抑制劑優於 VKA</b>（出血風險較低）。</li>
-                <li>高血鉀：「保守的處置門檻是反覆出現血鉀 <span class="num">&gt;5.5 mmol/L</span>」，慢性腎臟病常可採較高門檻（例如 <span class="num">&gt;5.7</span>）。頑固者用 <b>patiromer</b> 或 <b>sodium zirconium cyclosilicate</b>。</li>
-                <li>貧血：血紅素降至 <span class="num">9.0–10.0 g/dL</span> 以下時啟用 ESA，目標<b>不超過 11.5 g/dL</b>。</li>
-              </ul>
-            </div>
-            <div>
-              <h4 style="font-size:13.5px; margin-bottom:7px">出自 ESC／次級來源報導</h4>
-              <ul style="margin:0; padding-left:19px; font-size:13px; line-height:1.6; color:var(--ink-2)">
-                <li>非透析的慢性腎臟病<b>不論血脂數值</b>常規給予 statin ± ezetimibe。</li>
-                <li>SGLT2 抑制劑可於 <span class="num">eGFR ≥20</span> 啟用。</li>
-                <li><b>finerenone</b> 與 <b>semaglutide</b> 納入「慢性腎臟病＋第 2 型糖尿病＋白蛋白尿」。</li>
-                <li>心房顫動：<span class="num">eGFR &gt;30</span> 時 DOAC 優於 VKA。</li>
-                <li>慢性腎臟病的選擇性 PCI：縮短雙抗血小板療程至 <span class="num">1–3</span> 個月（原為 6 個月）。</li>
-                <li><span class="num">eGFR &lt;30</span> 時使用等滲透壓或低滲透壓顯影劑，並採節省顯影劑的流程。</li>
-              </ul>
-            </div>
-          </div>
-          <h4 style="font-size:13.5px; margin:20px 0 7px">腎臟科轉介條件</h4>
-          <p style="font-size:13px; color:var(--ink-2); line-height:1.6">KDIGO 極高風險類別；<b>KFRE 5 年風險 ≥3–5%</b>；疑似腎絲球疾病（血尿＋白蛋白尿）；不明原因的急性腎損傷或無法解釋的 eGFR 下降；進展性、腎臟替代治療高風險的慢性腎臟病；腎臟移植受贈者。KFRE 的變項為 <b>eGFR、uACR、年齡、性別</b>。</p>
-        </div>
+        <div class="card-hd"><h3>合併心血管疾病時</h3><span class="prov s" style="margin-left:auto">CKD 投影片</span></div>
+        <details class="more"><summary>心衰竭合併 CKD 的 eGFR 門檻（p.35–43）</summary><div class="more-bd"><ul>
+          <li>環利尿劑 I, A；SGLT2-I eGFR ≥20 I, A；sMRA 用於 HFrEF eGFR ≥30 I, A；MRA 用於 LVEF ≥40% eGFR ≥25 IIa, B1。</li>
+          <li>ACE-I、ARNI 或 ARB 與 beta-blocker：eGFR ≥30 I, A；eGFR 15–29 的 ACE-I 或 ARB 與 beta-blocker IIb, C。</li>
+          <li>毛地黃 eGFR &gt;20、ivabradine eGFR ≥20 皆 IIa, B1；vericiguat eGFR ≥30 IIb, B1；semaglutide 或 tirzepatide eGFR ≥15 IIa, B1。</li>
+          <li>DHF：SGLT2-I eGFR &gt;20 早期啟動 I, B1；acetazolamide eGFR ≥20 IIa, B1；thiazide IIb, B1；仍鬱血且利尿反應好時，肌酸酐上升 50% 內繼續去鬱血 I, C。</li>
+          <li>Durable MCS：基線 eGFR &lt;30 不太可能改善，且非雙器官移植候選人 III, C。</li>
+        </ul></div></details>
+        <details class="more"><summary>冠心症（p.49–55）</summary><div class="more-bd"><ul>
+          <li>CCS 初始保守策略合併最佳藥物 I, B1；是否血管重建由多專科個別決定 I, C。</li>
+          <li>Statin ± ezetimibe（未透析）I, A；eGFR &gt;30 時 clopidogrel 優於低劑量 aspirin IIa, B1。</li>
+          <li>選擇性 PCI 縮短 DAPT 至 1–3 個月 IIa, B2；ACS 為 3 個月或 1–3 個月後降階 IIa, B1。</li>
+          <li>STEMI 或高風險 NSTE-ACS 不因 CKD 延遲侵入性策略 I, C。</li>
+        </ul></div></details>
+        <details class="more"><summary>心房顫動（p.65–67）</summary><div class="more-bd"><ul>
+          <li>eGFR ≥30：DOAC 優於 VKA I, A。eGFR 15–29：口服 Xa 抑制劑優於 VKA IIa, B1。eGFR &lt;15：個別決定 IIa, C。</li>
+          <li>eGFR &lt;30：現有中風分數 III, B、出血分數 III, C，都不建議使用。</li>
+        </ul></div></details>
+        <details class="more"><summary>顯影劑與透析（p.72–75）</summary><div class="more-bd"><ul>
+          <li>不因 CKD 延誤使用顯影劑的檢查 I, C。eGFR &lt;30 未透析：等滲透壓或低滲透壓顯影劑並節省用量 I, A；預防性血液透析 III, B2。</li>
+          <li>透析：不常規用 MRA III, A；常規高劑量靜脈鐵劑 I, B1，除非 ferritin &gt;700 µg/L 或 TSAT ≥40%。</li>
+          <li>ESA 不可用於完全矯正貧血 III, A（p.60）。</li>
+        </ul></div></details>
+        <details class="more"><summary>血糖（p.31）</summary><div class="more-bd">SGLT2-I 與 GLP-1RA 為第一線 I, A；HbA1c 個別化於 &lt;6.5% 至 &lt;8.0%，儘可能 &lt;7.0% I, B1；metformin eGFR ≥30 IIa, B1。</div></details>
       </div>
 
     </div>
   </div>
 </section>
 <!-- ══════════════════ 來源 ══════════════════ -->
-<section id="view-src" class="view" hidden>
+<section id="view-src" class="view" role="tabpanel" aria-labelledby="tab-src" hidden>
 
   <div class="sec-head">
     <h2>來源與查證狀態</h2>
@@ -969,19 +1239,19 @@ footer a{color:var(--ink-2)}
     <div class="card">
       <div class="card-hd"><h3>本站怎麼標示查證狀態</h3></div>
       <div class="card-bd">
-        <p style="font-size:13.5px; color:var(--ink-2); line-height:1.65; max-width:70ch; margin-bottom:14px">臨床決策工具最危險的失效方式，是把「看起來很像指引數字」的東西當成指引數字呈現。建立本站時，多個具體數值在第一次擷取時看似明確，經回頭比對原文卻<b>完全不存在於文中</b>——那些數值已全部移除。因此每一項內容都帶著出處標記：</p>
+        <p style="font-size:13.5px; color:var(--ink-2); line-height:1.65; max-width:70ch; margin-bottom:14px">臨床決策工具最危險的失效方式，是把「看起來很像指引數字」的東西當成指引數字呈現。v2.0（2026-11-05）已將工具與表格對照 <b>ESC 官方投影片（Official Slide Set，2026-08-28 版）</b>重新核對，投影片沒有的項目再查 European Heart Journal 全文。每一項內容都帶著出處標記：</p>
         <div class="cols3">
           <div style="border:1px solid var(--rule); border-radius:var(--r); padding:13px">
-            <span class="prov v">原文已確認</span>
-            <p style="font-size:12.5px; color:var(--ink-2); margin-top:7px; line-height:1.55">逐字取自 European Heart Journal 全文中可擷取的段落、建議表或比較表，並經多次獨立擷取一致複驗。</p>
+            <span class="prov s">官方投影片＋頁碼</span>
+            <p style="font-size:12.5px; color:var(--ink-2); margin-top:7px; line-height:1.55">v2.0 對照 ESC 官方投影片核對。表格是扁平文字時，另以圖面確認欄位。</p>
           </div>
           <div style="border:1px solid var(--rule); border-radius:var(--r); padding:13px">
             <span class="prov f">中央插圖</span>
-            <p style="font-size:12.5px; color:var(--ink-2); margin-top:7px; line-height:1.55">取自指引的中央插圖／圖表本身（LVEF 軸線圖）。色帶的 LVEF 邊界即以此為準。</p>
+            <p style="font-size:12.5px; color:var(--ink-2); margin-top:7px; line-height:1.55">HF 投影片 p.7 的 Figure 1。色帶依圖面重繪，工具的條件則依建議條文。</p>
           </div>
           <div style="border:1px solid var(--rule); border-radius:var(--r); padding:13px">
             <span class="prov u">未取得原文確認</span>
-            <p style="font-size:12.5px; color:var(--ink-2); margin-top:7px; line-height:1.55">方向或存在性有來源，但等級、數值或完整條文未能自公開全文取得，或多次擷取結果不一致。用藥前務必核對原文。</p>
+            <p style="font-size:12.5px; color:var(--ink-2); margin-top:7px; line-height:1.55">投影片沒有載明，只來自建站時的全文擷取或未能重新核對。用藥前務必核對原文。</p>
           </div>
         </div>
       </div>
@@ -1016,7 +1286,7 @@ footer a{color:var(--ink-2)}
                 <td><b>Fifth Universal Definition of Myocardial Infarction (2026)</b><br><span style="color:var(--ink-3)">ESC／ACC／AHA／WHF 聯合工作小組</span></td>
                 <td>Mills NL, Newby LK, Zaman S, et al.</td>
                 <td class="nw"><span class="num">ehag101</span></td>
-                <td class="nw"><a href="https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/fifth-universal-definition-myocardial-infarction/" target="_blank" rel="noopener">ESC</a> · <a href="https://doi.org/10.1093/eurheartj/ehag101" target="_blank" rel="noopener">EHJ</a></td>
+                <td class="nw"><a href="https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/universal-definition-myocardial-infarction/" target="_blank" rel="noopener">ESC</a> · <a href="https://doi.org/10.1093/eurheartj/ehag101" target="_blank" rel="noopener">EHJ</a></td>
               </tr>
             </tbody>
             <caption>同步刊登：第五版心肌梗塞通用定義另刊於 JACC（doi:10.1016/j.jacc.2026.07.025）與 Circulation（doi:10.1161/CIR.0000000000001477）。</caption>
@@ -1026,28 +1296,24 @@ footer a{color:var(--ink-2)}
     </div>
 
     <div class="card">
-      <div class="card-hd"><h3>新的證據等級系統</h3><span class="prov v" style="margin-left:auto">已確認</span></div>
+      <div class="card-hd"><h3>新的證據等級系統</h3><span class="prov s" style="margin-left:auto">HF 投影片 p.5–6</span></div>
       <div class="card-bd">
-        <p style="font-size:13.5px; color:var(--ink-2); line-height:1.65; max-width:70ch">2026 年的 ESC 指引首次啟用修訂後的證據等級：<b>A、B1、B2、C</b>，並為「治療與預防」和「診斷檢查與預測模型」分列兩張等級表。實務上的意義是：<b>任何標成單純「Level B」的 2026 建議都值得懷疑</b>，那多半是從 2021 年版沿用過來的。</p>
+        <p style="font-size:13.5px; color:var(--ink-2); line-height:1.65; max-width:70ch">2026 年的 ESC 指引啟用修訂後的證據等級，並為「治療與預防」和「診斷檢查與預測模型」分列兩張等級表。治療與預防使用 <b>A、B1、B2、C</b>。診斷與預測類建議可以標單純的 Level B，例如疑似類澱粉沉積症的初始檢查 I, B、CKD 的心血管風險評分 I, B，這不是舊版殘留。</p>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-hd"><h3>已知的缺口</h3><span class="prov u" style="margin-left:auto">需原文 PDF 才能補齊</span></div>
+      <div class="card-hd"><h3>查核結果與剩餘缺口</h3><span class="prov s" style="margin-left:auto">已對照全文與圖檔</span></div>
       <div class="card-bd" style="padding:0">
         <div class="tbl-scroll" style="border:none; border-radius:0">
           <table>
-            <thead><tr><th>缺口</th><th>位於原文何處</th></tr></thead>
+            <thead><tr><th>項目</th><th>結果</th><th>來源</th></tr></thead>
             <tbody>
-              <tr><td>BNP／NT-proBNP 排除心衰竭的切點（門診與急性情境）</td><td>心衰竭指引 Figure 4（圖檔）與數值表</td></tr>
-              <tr><td>各項 FMT 藥物的起始劑量與目標劑量（mg）</td><td>心衰竭指引 Table 11</td></tr>
-              <tr><td>進階心衰竭的定義條件</td><td>心衰竭指引 Table 14</td></tr>
-              <tr><td>出院前與出院早期追蹤的建議條文</td><td>心衰竭指引 建議表 8</td></tr>
-              <tr><td>ICD 與 CRT 的完整建議條文</td><td>心衰竭指引 建議表 6、7</td></tr>
-              <tr><td>鐵缺乏的 ferritin／TSAT 數值門檻</td><td>心衰竭指引 建議表 19</td></tr>
-              <tr><td>各分類的完整診斷條件、心電圖判讀條件、troponin delta 值</td><td>第五版 MI 定義 Box 2–8、Table 5、§14.1.4</td></tr>
-              <tr><td>運動處方的 FITT 數值</td><td>心臟復健指引 Table 8、9 與 Figure 12、13</td></tr>
-              <tr><td>血壓目標、血脂目標、抗血栓、瓣膜、裝置的建議條文</td><td>心腎指引 建議表 7–34</td></tr>
+              <tr><td>TRED-HF 復發率</td><td>原始論文 44%（11/25），Kaplan-Meier 45.7%（95% CI 28.5–67.2）；指引敘述寫 40%，兩者不同，本站以原始論文為主並註明</td><td>Lancet 2019;393:61–73 摘要；HF 全文</td></tr>
+              <tr><td>Troponin delta</td><td>指引沒有通用數值，只給判讀原則；檢驗法專屬切點不在此文件</td><td>UDMI §14.1.4–14.1.5</td></tr>
+              <tr><td>運動強度</td><td>已轉錄 Figure 12、13 與強度註腳</td><td>CR 全文與投影片 p.43–44</td></tr>
+              <tr><td>DHF 與休克流程</td><td>已轉錄 Figure 11、13、15 及休克定義與分期；指引沒有獨立的休克流程圖</td><td>HF 全文與投影片 p.59–66</td></tr>
+              <tr><td>尚未查核</td><td>線上補充資料：強心劑與升壓劑細節（Table S14–S16）、入院檢查與監測（Table S11、S12）。TRED-HF 只讀到論文摘要</td><td>HF 補充資料</td></tr>
             </tbody>
           </table>
         </div>
@@ -1055,16 +1321,18 @@ footer a{color:var(--ink-2)}
     </div>
 
     <div class="card">
-      <div class="card-hd"><h3>兩個要特別留意的更正</h3></div>
-      <div class="card-bd stack-sm">
-        <div class="alert warn">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.6v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="11" r=".85" fill="currentColor"/></svg>
-          <div><b>「出院後 1–2 週回診」在 2026 版未經確認。</b>本指引中唯一經確認的「1–2 週」陳述，是 <b>FMT 至少每 1–2 週上調一次劑量</b>（Class I, Level C）——兩者是不同的事。出院後回診的條文位於建議表 8，未能取得。</div>
-        </div>
-        <div class="alert warn">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.6v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="11" r=".85" fill="currentColor"/></svg>
-          <div><b>鐵缺乏的 ferritin &lt;100 µg/L 與 100–299 µg/L＋TSAT &lt;20% 是 2021 ESC／2023 focused update 的數值</b>，不是 2026 年經確認的數值。本站的鐵缺乏判定只使用中央插圖上確認的 <b>TSAT &lt;20%</b>。</div>
-        </div>
+      <div class="card-hd"><h3>v2.0 修正紀錄</h3></div>
+      <div class="card-bd">
+        <ul style="margin:0; padding-left:19px; font-size:13.5px; line-height:1.7; color:var(--ink-2)">
+          <li><b>引擎錯誤：</b>LVEF &lt;20% 或 &gt;65% 時連 FMT 都顯示不適用；LVEF 正好 50% 同時算 HFrEF 與 HFpEF；vericiguat 含 45%；空白 eGFR 被當成 G5；LBBB 欄位完全沒作用。</li>
+          <li><b>等級更正：</b>靜脈鐵劑 IIa → I, B1；CRT 依 QRS 與型態分為 I、IIa、IIb、III；ICD 依病因分為 I、IIa，MI 後 40 天內與 NYHA IV 為 III；戒菸 I, A；遠距復健 I, B1 → 依族群 IIa 或 IIb。</li>
+          <li><b>色帶更正：</b>靜脈鐵劑延伸到 LVEF 50%；LVAD 與暫時性 MCS 延伸到 50% 並淡出。</li>
+          <li><b>邏輯更正：</b>心肌梗塞分類器依 Figure 2、4、6 改寫，新增排除路徑；次發性路徑上找到急性病灶時改判原發性；影像異常可確診原發性；處置相關路徑現在要求缺血表現。</li>
+          <li><b>新增規則：</b>eGFR 會改變心衰竭藥物的等級與資格。疑似類澱粉沉積症不再直接顯示 TTR 治療，要先確診。</li>
+          <li><b>文字更正：</b>第四版 4b、4c 不是 48 小時窗口；「單純 Level B 多半是舊版殘留」不正確，已刪除。</li>
+          <li><b>全文補齊：</b>新增 troponin 判讀原則、運動強度設定、DHF 診斷與分型、去鬱血流程、心因性休克定義與分期；TRED-HF 復發率改採原始論文並註明指引差異。</li>
+        </ul>
+        <p style="font-size:12.5px; color:var(--ink-3); margin-top:10px">本工具的簡化：ICD 只判初級預防；AV node ablation 的住院條件以 12 個月欄位代入；ASV 依條文限 HFrEF，雖然圖上色帶畫到 65%。</p>
       </div>
     </div>
 
@@ -1072,7 +1340,7 @@ footer a{color:var(--ink-2)}
       <div class="card-hd"><h3>參考連結</h3></div>
       <div class="card-bd">
         <ul style="margin:0; padding-left:19px; font-size:13.5px; line-height:1.75">
-          <li><a href="https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/" target="_blank" rel="noopener">ESC 全部臨床實務指引</a></li>
+          <li><a href="https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/" target="_blank" rel="noopener">ESC 全部臨床實務指引（各指引頁面可下載官方投影片）</a></li>
           <li><a href="https://www.escardio.org/Guidelines" target="_blank" rel="noopener">ESC Guidelines 首頁（含 Pocket Guidelines App 與病人版）</a></li>
           <li><a href="https://academic.oup.com/eurheartj/pages/esc_guidelines" target="_blank" rel="noopener">European Heart Journal · ESC Guidelines 索引</a></li>
           <li><a href="https://kidneyfailurerisk.co.uk/" target="_blank" rel="noopener">Kidney Failure Risk Equation 計算器</a></li>
@@ -1084,6 +1352,33 @@ footer a{color:var(--ink-2)}
   </div>
 </section>
 
+<section id="view-cases" class="view" role="tabpanel" aria-labelledby="tab-cases" hidden>
+  <div class="sec-head"><h2>示範病例</h2><span class="meta">虛構病例，僅供教學 · 6 例</span></div>
+  <p class="lede" style="margin-bottom:14px">先自己想，再點開問題看答案。每例都可以帶入工具，看同一組資料如何判定。</p>
+  <div class="tool-row"><button type="button" class="ghost-btn" id="casesExpand">展開全部答案</button></div>
+  <div class="stack" id="casesBox"></div>
+</section>
+
+<section id="view-quiz" class="view" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+  <div class="sec-head"><h2>考題</h2><span class="meta">基礎 10 題 · 高階 10 題 · 不儲存作答</span></div>
+  <div class="tool-row">
+    <div class="seg" id="quizFilter" role="group" aria-label="題目難度">
+      <button type="button" data-v="all" aria-pressed="true">全部</button>
+      <button type="button" data-v="basic" aria-pressed="false">基礎</button>
+      <button type="button" data-v="advanced" aria-pressed="false">高階</button>
+    </div>
+    <span class="score" id="quizScore" role="status"></span>
+    <button type="button" class="ghost-btn right" id="quizReset">重新作答</button>
+  </div>
+  <div class="stack" id="quizBox"></div>
+</section>
+
+<section id="view-map" class="view" role="tabpanel" aria-labelledby="tab-map" hidden>
+  <div class="sec-head"><h2>心智圖</h2><span class="meta">四份文件的架構</span></div>
+  <div class="tool-row"><button type="button" class="ghost-btn" id="mapToggle">全部收合</button></div>
+  <div id="mapBox"></div>
+</section>
+
 </main>
 
 <footer>
@@ -1091,7 +1386,7 @@ footer a{color:var(--ink-2)}
     <div class="foot-grid">
       <div>
         <h4>關於本站</h4>
-        <p style="line-height:1.6">ESC 2026 四份指引的結構化互動呈現。非 ESC 官方產品，亦不隸屬於 ESC。所有建議等級與條文的最終依據，以 European Heart Journal 原文為準。</p>
+        <p style="line-height:1.6">ESC 2026 四份指引的結構化互動呈現。非 ESC 官方產品，亦不隸屬於 ESC。所有建議等級與條文的最終依據，以 European Heart Journal 原文為準。v2.0，2026-11-05 對照官方投影片。</p>
       </div>
       <div>
         <h4>指引</h4>
@@ -1099,7 +1394,7 @@ footer a{color:var(--ink-2)}
           <li><a href="https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/heart-failure/" target="_blank" rel="noopener">心衰竭 · ehag100</a></li>
           <li><a href="https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cardiac-rehabilitation/" target="_blank" rel="noopener">心臟復健 · ehag099</a></li>
           <li><a href="https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cvd-chronic-kidney-disease/" target="_blank" rel="noopener">心血管與慢性腎臟病 · ehag098</a></li>
-          <li><a href="https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/fifth-universal-definition-myocardial-infarction/" target="_blank" rel="noopener">第五版 MI 通用定義 · ehag101</a></li>
+          <li><a href="https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/universal-definition-myocardial-infarction/" target="_blank" rel="noopener">第五版 MI 通用定義 · ehag101</a></li>
         </ul>
       </div>
       <div>
@@ -1110,24 +1405,1605 @@ footer a{color:var(--ink-2)}
   </div>
 </footer>
 <script>
+/*ENGINE-START*/
+var ESCE = (function(){
+"use strict";
+var CLS = {I:"c1", IIa:"c2a", IIb:"c2b", III:"c3"};
+function cond(label, fn){ return {label:label, fn:fn}; }
+var C = {
+  cong:   cond("鬱血／體液過載", function(p){ return p.cong; }),
+  iron:   cond("鐵缺乏（TSAT <20%）", function(p){ return p.iron; }),
+  sr:     cond("竇性心律", function(p){ return p.rhythm === "sr"; }),
+  hr70:   cond("靜止心跳 >70 bpm", function(p){ return p.hr != null && p.hr > 70; }),
+  bmi30:  cond("BMI ≥30", function(p){ return p.bmi != null && p.bmi >= 30; }),
+  black:  cond("自我認同為黑人族群", function(p){ return p.black; }),
+  sympt:  cond("有症狀（NYHA ≥II）", function(p){ return p.nyha >= 2; }),
+  fmt:    cond("已最佳化 FMT", function(p){ return p.fmt3m; }),
+  nyha3:  cond("NYHA III", function(p){ return p.nyha === 3; }),
+  nyhaTtr:cond("NYHA I–III", function(p){ return p.nyha <= 3; }),
+  hosp12: cond("過去 12 個月曾因心衰竭住院", function(p){ return p.hosp12; }),
+  as:     cond("重度主動脈瓣狹窄", function(p){ return p.as; }),
+  mr:     cond("持續的重度次發性二尖瓣逆流", function(p){ return p.mr; }),
+  adv:    cond("進階心衰竭（Stage D）", function(p){ return p.adv; }),
+  esrd:   cond("末期腎衰竭合併頑固性容積過載", function(p){ return p.esrd; }),
+  shock:  cond("心因性休克或血行動力學不穩定", function(p){ return p.shock; }),
+  cad:    cond("阻塞性多血管冠狀動脈疾病", function(p){ return p.cad; }),
+  angina: cond("最佳治療下仍持續心絞痛", function(p){ return p.angina; }),
+  af:     cond("心房顫動", function(p){ return p.rhythm === "af"; }),
+  afPerm: cond("永久性心房顫動且藥物控速不佳", function(p){ return p.afPerm; }),
+  osa:    cond("以阻塞型為主的睡眠呼吸中止", function(p){ return p.sdb === "osa"; }),
+  attr:   cond("已確診 ATTR 心臟類澱粉沉積症", function(p){ return p.attr; })
+};
+
+/* eGFR 規則：只有輸入 eGFR 才套用。來源為心腎指引官方投影片。 */
+function egfrFloor(min, label, strict){
+  return function(p, e){
+    if (p.egfr == null) return;
+    if (strict ? p.egfr <= min : p.egfr < min) e.miss.push("eGFR " + (strict ? ">" : "≥") + min + "（" + label + "）");
+  };
+}
+
+var RX = [
+{id:"ace", g:"FMT", n:"ACE-I / ARNI 或 ARB", zh:"", cl:"I", loe:"A", lo:20, hi:50, hiLt:true, keep:true, preg:true, c:[], prov:"s", src:"HF 投影片 p.52",
+ ev:"無法耐受 ACE-I 或 ARNI 時才用 ARB。ACE-I 或 ARB 換成 ARNI 為 Class I, B1。LVEF 41–49% 靠次族群外推。",
+ rule:function(p,e){
+   if (p.egfr == null) return;
+   if (p.egfr < 15) e.miss.push("eGFR ≥15（心腎指引未涵蓋更低者）");
+   else if (p.egfr < 30){ e.cl = "IIb"; e.loe = "C"; e.notes.push("eGFR 15–29：ACE-I 或 ARB 僅 IIb, C（心腎 p.37）。已在用 ARNI、eGFR 降到 <30 者，可考慮續用 IIa, C（心腎 p.42）。"); }
+ }},
+{id:"bb", g:"FMT", n:"Beta-blocker", zh:"乙型阻斷劑", cl:"I", loe:"A", lo:20, hi:50, hiLt:true, keep:true, c:[], prov:"s", src:"HF 投影片 p.52",
+ ev:"用於病情穩定的有症狀 HFrEF。",
+ rule:function(p,e){
+   if (p.preg) e.notes.push("懷孕：非選擇性乙型阻斷劑應換成 beta-1 選擇性（metoprolol、bisoprolol），並密切監測母胎（I, C）。");
+   if (p.egfr == null) return;
+   if (p.egfr < 15) e.miss.push("eGFR ≥15（心腎指引未涵蓋更低者）");
+   else if (p.egfr < 30){ e.cl = "IIb"; e.loe = "C"; e.notes.push("eGFR 15–29：beta-blocker 僅 IIb, C（心腎 p.37）。"); }
+ }},
+{id:"sglt2", g:"FMT", n:"SGLT2-I", zh:"dapagliflozin／empagliflozin", cl:"I", loe:"A", lo:20, hi:65, preg:true, c:[], prov:"s", src:"HF p.51；心腎 p.35",
+ ev:"不論 LVEF。失代償住院者，穩定後於院內啟動為 I, B1。",
+ rule:function(p,e){
+   if (p.egfr != null && p.egfr < 20){
+     e.miss.push("eGFR ≥20 才啟動（心腎 p.35）");
+     e.notes.push("已在使用、eGFR 降到 <20 者，可考慮續用 IIa, C（心腎 p.42）。");
+   }
+ }},
+{id:"mra", g:"FMT", n:"MRA", zh:"礦物皮質素受體拮抗劑", cl:"I", loe:"A", lo:20, hi:65, preg:true, c:[], prov:"s", src:"HF p.51；心腎 p.35、p.75",
+ ev:"HFrEF 用類固醇型 sMRA；HFpEF 可用 sMRA 或非類固醇型 nsMRA。",
+ rule:function(p,e){
+   if (p.dial){ e.s = "no"; e.cl = "III"; e.loe = "A"; e.notes.push("透析病人不建議常規使用 MRA：嚴重高血鉀風險，且無明確效益（心腎 p.75）。"); return; }
+   if (p.egfr == null) return;
+   if (p.lvef >= 40){
+     if (p.egfr < 25) e.miss.push("eGFR ≥25（心腎 p.35，LVEF ≥40%）");
+     else if (p.egfr < 30){ e.cl = "IIa"; e.loe = "B1"; e.notes.push("eGFR 25–29 且 LVEF ≥40%：心腎指引為 IIa, B1。"); }
+     else if (p.egfr < 60 && p.lvef >= 50){ e.notes.push("兩份指引等級不同：心衰竭指引不分 LVEF 為 I, A；心腎指引對 LVEF ≥40% 合併 CKD 為 IIa, B1。"); }
+   } else if (p.egfr < 30) e.miss.push("eGFR ≥30（心腎 p.35，sMRA 用於 HFrEF）");
+ }},
+
+{id:"loop", g:"AMT", n:"Loop diuretic", zh:"環利尿劑", cl:"I", loe:"A", lo:20, hi:65, c:[C.cong], prov:"s", src:"HF 投影片 p.51",
+ ev:"依容積狀態動態調整劑量，改善症狀與運動能力並降低心衰竭住院。"},
+{id:"iron", g:"AMT", n:"IV iron", zh:"靜脈鐵劑", cl:"I", loe:"B1", band:"I / IIa", lo:20, hi:50, hiLt:true, c:[C.sympt, C.iron], prov:"s", src:"HF 投影片 p.91；全文",
+ ev:"改善症狀與生活品質為 I, B1；降低心衰竭住院為 IIa, B1。工作小組支持以 TSAT <20% 定義鐵缺乏；近期試驗多用舊定義（ferritin <100 ng/mL，或 100–299 ng/mL 合併 TSAT <20%）。"},
+{id:"vacc", g:"AMT", n:"Vaccination", zh:"疫苗接種", cl:"IIa", loe:"C", lo:20, hi:65, c:[], prov:"s", src:"HF 投影片 p.94",
+ ev:"流感與肺炎鏈球菌，降低肺炎併發症、住院與死亡。"},
+{id:"ivab", g:"AMT", n:"Ivabradine", zh:"", cl:"IIa", loe:"B1", lo:20, hi:35, preg:true, c:[C.sympt, C.sr, C.hr70, C.fmt], prov:"s", src:"HF 投影片 p.52–53",
+ ev:"竇性心律、靜止心跳 >70、LVEF ≤35%，已在最高耐受 FMT。無法耐受 beta-blocker 者另有 IIa, C 一條。",
+ rule:egfrFloor(20, "心腎 p.38")},
+{id:"dig", g:"AMT", n:"Digoxin 或 digitoxin", zh:"毛地黃", cl:"IIa", loe:"B1", lo:20, hi:40, c:[C.sympt, C.fmt], prov:"s", src:"HF p.52；心腎 p.38",
+ ev:"2026 由 IIb 升為 IIa。有症狀的 HFrEF、LVEF ≤40%、已在最佳化 FMT，用以降低心衰竭住院。",
+ rule:egfrFloor(20, "心腎 p.38", true)},
+{id:"hisdn", g:"AMT", n:"Hydralazine / ISDN", zh:"", cl:"IIa", loe:"B2", lo:20, hi:40, c:[C.sympt, C.black, C.fmt], prov:"s", src:"HF 投影片 p.53",
+ ev:"自我認同為黑人、LVEF ≤40%、已在最佳化 FMT。無法耐受 ARNI、ACE-I 或 ARB 者不分族群為 IIb, C。",
+ rule:egfrFloor(30, "心腎 p.37")},
+{id:"glp", g:"AMT", n:"Semaglutide 或 tirzepatide", zh:"GLP-1 類", cl:"IIa", loe:"B1", lo:45, hi:65, c:[C.sympt, C.bmi30], prov:"s", src:"HF p.90；心腎 p.38",
+ ev:"有症狀的心衰竭、LVEF ≥45%、BMI ≥30，不論有無糖尿病，用以減重並改善運動能力與生活品質。",
+ rule:egfrFloor(15, "心腎 p.38")},
+{id:"acep", g:"AMT", n:"ACE-I / ARNI 或 ARB（HFpEF）", zh:"", cl:"IIb", loe:"C", lo:50, hi:65, preg:true, c:[C.sympt], prov:"s", src:"HF 投影片 p.53",
+ ev:"2026 新增，有症狀的 HFpEF，用以降低心衰竭住院。"},
+{id:"veric", g:"AMT", n:"Vericiguat", zh:"", cl:"IIb", loe:"B1", lo:20, hi:45, hiLt:true, c:[C.sympt, C.fmt], prov:"s", src:"HF p.53；心腎 p.38",
+ ev:"有症狀的 HFrEF、LVEF <45%（不含 45）、已在最佳化 FMT。",
+ rule:egfrFloor(30, "心腎 p.38")},
+{id:"ttr", g:"AMT", n:"TTR silencer 或 stabilizer", zh:"vutrisiran／tafamidis／acoramidis", cl:"I", loe:"A", lo:20, hi:65, noChart:true, c:[C.attr, C.nyhaTtr], prov:"s", src:"HF 投影片 p.105",
+ ev:"變異型或野生型 ATTR 心臟類澱粉沉積症、NYHA I–III。疑似者要先完成診斷檢查。"},
+
+{id:"savr", g:"GDIT", n:"SAVR 或 TAVI", zh:"主動脈瓣置換", cl:"I", loe:"B1", lo:20, hi:65, c:[C.as], prov:"s", src:"HF 投影片 p.89",
+ ev:"重度主動脈瓣狹窄合併心衰竭，改善症狀並降低死亡風險。"},
+{id:"teer", g:"GDIT", n:"Mitral TEER", zh:"經導管緣對緣修補", cl:"I", loe:"B1", lo:20, strictLo:true, hi:50, hiLt:true, c:[C.mr, C.sympt, C.fmt], prov:"s", src:"HF 投影片 p.88–89",
+ ev:"還要符合：1 年內 ≥1 次心衰竭住院，或 BNP ≥300／NT-proBNP ≥1000 pg/mL；LVESD ≤70 mm；sPAP ≤70 mmHg；無需血管重建的冠心病；無肥厚、限制或浸潤型心肌病變；無重度右心功能不全；無重度主動脈或三尖瓣疾病；解剖適合。不符標準者，排除 LVAD 與移植後為改善症狀可考慮（IIb, C）。",
+ rule:function(p,e){ if (p.adv) e.miss.push("非 Stage D（選擇標準排除進階心衰竭）"); }},
+{id:"htx", g:"GDIT", n:"Heart transplantation", zh:"心臟移植", cl:"I", loe:"C", lo:20, hi:65, c:[C.adv], prov:"s", src:"HF 投影片 p.80–81",
+ ev:"選定的進階心衰竭，對 FMT 與 GDIT 無效且無禁忌。相對禁忌含 BMI >35、CrCl <30、6 個月內物質濫用或吸菸。",
+ rule:function(p,e){ if (p.egfr != null && p.egfr < 30 && p.adv) e.notes.push("基線 eGFR <30：應考慮由心腎移植團隊評估（IIa, C，心腎 p.43）。"); }},
+{id:"lvad", g:"GDIT", n:"LVAD", zh:"左心室輔助裝置", cl:"I", loe:"C", lo:20, hi:50, hiLt:true, fade:true, c:[C.adv, C.fmt], prov:"s", src:"HF 投影片 p.77–79",
+ ev:"2026 升為 Class I。選定的進階 HFrEF，適應症條文要求 LVEF 嚴重下降；重度右心功能不全與不可逆的嚴重腎或肝病是絕對禁忌。",
+ rule:function(p,e){ if (p.egfr != null && p.egfr < 30 && p.adv) e.notes.push("基線 eGFR <30、不太可能改善，且非雙器官移植候選人：不建議（III, C，心腎 p.43）。"); }},
+{id:"krt", g:"GDIT", n:"Kidney replacement therapy", zh:"腎臟替代治療", cl:"IIa", loe:"C", lo:20, hi:65, c:[C.esrd], prov:"s", src:"HF 投影片 p.76",
+ ev:"頑固性容積過載合併末期腎衰竭，改善症狀。對利尿劑無反應的頑固性容積過載，超過濾為 IIb, C。"},
+{id:"mcs", g:"GDIT", n:"Temporary MCS", zh:"暫時性機械循環支持", cl:"IIa", loe:"C", lo:20, hi:50, hiLt:true, fade:true, soft:true, c:[C.shock], prov:"s", src:"HF 投影片 p.69",
+ ev:"選定的血行動力學不穩定，作為 BTR、BTD、BTB、BTC 或 BTT。STEMI 休克、左心室功能不良、無缺氧腦損傷風險者的微軸流幫浦為 IIa, B1。"},
+{id:"icd", g:"GDIT", n:"ICD", zh:"植入式心律去顫器", cl:"I", loe:"B1", band:"I / IIa", lo:20, hi:35, c:[], prov:"s", src:"HF 投影片 p.54–55",
+ ev:"初級預防：NYHA II／III、最佳 FMT ≥3 個月後 LVEF 仍 ≤35%，且預期良好存活 >1 年。血行動力學不穩定的心室性心律不整存活者（次級預防）為 I, A，不受此表限制。",
+ rule:function(p,e){
+   if (p.etio === "isch"){ e.cl = "I"; e.loe = "B1"; }
+   else if (p.etio === "nonisch"){ e.cl = "IIa"; e.loe = "B1"; }
+   else e.miss.push("病因（缺血性 I, B1；非缺血性 IIa, B1）");
+   if (p.recentMI){ e.s = "no"; e.cl = "III"; e.loe = "B1"; e.miss = []; e.notes.push("心肌梗塞後 40 天內不建議初級預防 ICD，不改善預後。穿戴式去顫器可考慮（IIb, C）。"); return; }
+   if (p.nyha === 4){ e.s = "no"; e.cl = "III"; e.loe = "C"; e.miss = []; e.notes.push("NYHA IV 且藥物難治時不建議，除非是 CRT、心室輔助器或心臟移植候選人。"); return; }
+   if (p.nyha < 2) e.miss.push("NYHA II 或 III");
+   if (!p.fmt3m) e.miss.push("最佳化 FMT ≥3 個月");
+   if (p.dial) e.notes.push("透析病人 LVEF ≥35% 不建議常規初級預防 ICD（III, C，心腎 p.70）。");
+ }},
+{id:"crt", g:"GDIT", n:"CRT", zh:"心臟再同步治療", cl:"I", loe:"A", band:"I–IIb", lo:20, hi:35, c:[], prov:"s", src:"HF 投影片 p.56–58",
+ ev:"等級由 QRS 寬度與型態決定（HF Figure 10）。先上調 FMT，LVEF 仍 ≤35% 再放。",
+ inBand:function(p){ return p.avb && p.lvef < 50; },
+ rule:function(p,e){
+   if (p.avb){ e.cl = "IIa"; e.loe = "B1"; e.notes.push("高度房室阻斷需心室節律：不論 NYHA 或 QRS，CRT 優於右心室節律（IIa, B1；2021 版為 I, A）。"); return; }
+   if (p.qrs == null){ e.miss.push("QRS 寬度未填"); return; }
+   if (p.qrs < 130){ e.s = "no"; e.cl = "III"; e.loe = "A"; e.notes.push("QRS <130 ms 且無高度房室阻斷的節律適應症：不建議。"); return; }
+   if (p.qrs >= 150){ if (p.lbbb){ e.cl = "I"; e.loe = "A"; } else { e.cl = "IIa"; e.loe = "C"; } }
+   else { if (p.lbbb){ e.cl = "IIa"; e.loe = "C"; } else { e.cl = "IIb"; e.loe = "C"; } }
+   if (p.nyha < 2) e.miss.push("有症狀（NYHA ≥II）");
+   if (p.rhythm !== "sr") e.miss.push("竇性心律（此表條文限 SR）");
+   if (!p.fmt3m){
+     if (p.lbbb && p.qrs >= 150){ e.cl = "IIb"; e.loe = "C"; e.notes.push("FMT 尚未最佳化：可同時啟動 FMT 並規劃 CRT（IIb, C），植入前必須再評估 LVEF。"); }
+     else e.miss.push("最佳化 FMT 後 LVEF 仍 ≤35%");
+   }
+ }},
+{id:"afab", g:"GDIT", n:"AF ablation", zh:"心房顫動燒灼", cl:"IIa", loe:"C", lo:20, hi:50, hiLt:true, c:[C.af, C.sympt], prov:"s", src:"HF 投影片 p.84",
+ ev:"選定的有症狀心房顫動合併 HFrEF，改善生活品質並降低住院或死亡。"},
+{id:"avn", g:"GDIT", n:"AV node ablation", zh:"房室結燒灼合併 CRT", cl:"IIa", loe:"B1", lo:20, hi:65, c:[C.af, C.afPerm, C.hosp12], prov:"s", src:"HF 投影片 p.83",
+ ev:"2026 新增：症狀嚴重的永久性心房顫動、藥物控速不佳、至少一次心衰竭住院，合併 CRT。條文沒有 12 個月的時間限制，本工具以住院欄位代入。"},
+{id:"cabg", g:"GDIT", n:"CABG", zh:"冠狀動脈繞道手術", cl:"IIa", loe:"B1", lo:20, hi:35, c:[C.cad], prov:"s", src:"HF 投影片 p.85",
+ ev:"Heart Team 評估後決定血管重建時，LVEF ≤35%、多血管病變且適合手術者，應優先考慮 CABG 以改善長期存活。"},
+{id:"revasc", g:"GDIT", n:"冠狀動脈血管重建（緩解心絞痛）", zh:"", cl:"I", loe:"C", lo:20, hi:65, noChart:true, c:[C.cad, C.angina], prov:"s", src:"HF 投影片 p.85",
+ ev:"2026 由 IIa 升為 Class I。HF 合併阻塞性冠心病，在 FMT 與抗心絞痛藥物下仍持續心絞痛。"},
+{id:"asv", g:"GDIT", n:"Adaptive servo-ventilation", zh:"適應性伺服通氣", cl:"IIb", loe:"C", lo:20, hi:65, c:[C.osa], prov:"s", src:"HF 投影片 p.92",
+ ev:"HFrEF 合併以阻塞型為主的睡眠呼吸中止，改善睡眠品質、生活品質與症狀。",
+ rule:function(p,e){
+   if (p.lvef >= 50){ e.miss.push("HFrEF（條文限 LVEF <50%）"); return; }
+   if (p.sdb === "csa"){ e.s = "no"; e.cl = "III"; e.loe = "A"; e.notes.push("HFrEF 以中樞型為主：心血管與全因死亡風險增加，不建議。"); }
+ }},
+
+{id:"rehab", g:"ADD", n:"Rehabilitation / exercise", zh:"心臟復健與運動訓練", cl:"I", loe:"B1", lo:20, hi:65, c:[], prov:"s", src:"HF 投影片 p.97",
+ ev:"個別化運動訓練：在心臟復健架構內 I, B1，架構外 I, B2。失代償者在安全前提下盡早開始 IIa, B1。"},
+{id:"tele", g:"ADD", n:"PA pressure monitoring", zh:"肺動脈壓遠距監測", cl:"IIa", loe:"B1", band:"IIa / IIb", lo:20, hi:65, c:[C.sympt, C.nyha3, C.hosp12], prov:"s", src:"HF 投影片 p.98",
+ ev:"2026 由 IIb 升為 IIa。非侵入性遠距監測另為 IIb, B1，不受 NYHA 與住院條件限制。"}
+];
+
+var GROUPS = [
+  {k:"FMT",  t:"基礎藥物治療", a:"FMT",  d:"foundational medical therapy。至少每 1–2 週上調一次，直到試驗證實有效的目標劑量（I, C）；已無症狀或 LVEF 改善者仍以最高耐受劑量持續（I, C）。"},
+  {k:"AMT",  t:"附加藥物治療", a:"AMT",  d:"additional medical therapy。Class IIa 或 IIb，或雖為 Class I 但只改善症狀，或只在特定族群有效。"},
+  {k:"GDIT", t:"介入治療",     a:"GDIT", d:"guideline-directed interventional therapy。植入式裝置、手術與導管處置。"},
+  {k:"ADD",  t:"額外照護",     a:"",     d:"復健對所有穩定病人適用；監測依條件。"}
+];
+
+function hfDefaults(){
+  return {lvef:35, nyha:2, rhythm:"sr", hr:78, qrs:100, bmi:26, egfr:70, etio:"unk", sdb:"none",
+    lbbb:false, avb:false, fmt3m:true, improved:false, recentMI:false, cong:true, iron:false, black:false,
+    as:false, mr:false, cad:false, angina:false, adv:false, shock:false, esrd:false, dial:false, hosp12:false,
+    afPerm:false, amyl:false, attr:false, preg:false};
+}
+function bandIn(r, p){
+  if (r.inBand && r.inBand(p)) return true;
+  var lo = (r.lo <= 20 && !r.strictLo) ? -Infinity : r.lo;
+  var hi = r.hi >= 65 ? Infinity : r.hi;
+  if (p.lvef < lo) return false;
+  return r.hiLt ? p.lvef < hi : p.lvef <= hi;
+}
+function evaluate(r, p){
+  var e = {s:"on", miss:[], notes:[], cl:r.cl, loe:r.loe};
+  if (p.preg && r.preg){
+    e.s = "no"; e.cl = "III"; e.loe = "C";
+    e.notes.push("懷孕期間不建議：ACE-I、ARB、ARNI、MRA、ivabradine 與 SGLT2-I 有胎兒毒性或致畸風險（HF p.101）。");
+    e.cls = CLS[e.cl]; return e;
+  }
+  if (!bandIn(r, p)){
+    if (r.keep && p.improved) e.notes.push("LVEF 已改善：仍建議以最高耐受劑量持續（I, C，HF p.51）。");
+    else if (r.soft) e.notes.push("LVEF 超過中央插圖色帶；條文未限 LVEF，需個案評估。");
+    else { e.s = "off"; e.cls = CLS[e.cl]; return e; }
+  }
+  if (r.rule) r.rule(p, e);
+  if (e.s !== "no"){
+    r.c.forEach(function(c){ if (!c.fn(p)) e.miss.push(c.label); });
+    if (e.miss.length) e.s = "cond";
+  }
+  e.cls = CLS[e.cl];
+  return e;
+}
+function evaluateAll(p){
+  var out = {};
+  RX.forEach(function(r){ out[r.id] = evaluate(r, p); });
+  return out;
+}
+function phenotype(p){
+  if (p.lvef >= 50 && p.improved) return "HFrEF，LVEF 已改善";
+  return p.lvef < 50 ? "HFrEF" : "HFpEF";
+}
+
+/* ── 心肌梗塞：依第五版 Figure 2、4、6 與診斷條件表 ── */
+function miClassify(m){
+  var st = [];
+  function add(k, t){ st.push([k, t]); }
+  function res(verdict, zh, kind, cert, code){ return {verdict:verdict, zh:zh, kind:kind, cert:cert, code:code || "", steps:st}; }
+  var wma = m.wma;  /* "yes" | "no" | "na" */
+  var wmaTxt = wma === "yes" ? "有" : wma === "no" ? "無" : "尚未評估";
+
+  if (!m.injury){
+    add("n", "急性心肌損傷的定義是 cTnI 或 cTnT 有上升和／或下降，且至少一值高於性別特異第 99 百分位上限。未滿足即不構成此路徑的心肌梗塞。");
+    add("q", "穩定狀態下兩次以上 cTn 高於上限，要考慮慢性心肌損傷；若能以分析干擾或清除率下降解釋則排除。");
+    add("q", "ST 上升型的工作診斷不必等生物標記（Figure 2）。無法驗生物標記與影像的資源有限環境，另有推定條件。");
+    return res("未達急性心肌損傷", "不符合此路徑的心肌梗塞條件", "n", "未達條件");
+  }
+  add("y", "符合急性心肌損傷。cTn 不指明病因，還要看臨床情境、缺血與影像。");
+
+  if (m.setting === "proc"){
+    add("y", "情境：心臟處置後 30 天內懷疑冠狀動脈併發症，走處置相關心肌梗塞路徑（Figure 6）。");
+    if (!m.isch){
+      add("n", "沒有缺血症狀、新的缺血性心電圖變化、病理性 Q 波，也沒有鎮靜中不明原因的突然惡化，條件不成立。");
+      return res("急性心肌損傷（處置後）", "未達考慮處置相關心肌梗塞的條件", "i", "未達條件");
+    }
+    add("y", "有缺血的臨床或心電圖表現（鎮靜中可為不明原因突然惡化）。");
+    add(m.comp ? "y" : "n", "血管攝影證實冠狀動脈併發症：" + (m.comp ? "有" : "無"));
+    add(wma === "yes" ? "y" : wma === "no" ? "n" : "q", "該血管供應區新的區域壁動異常或存活心肌喪失：" + wmaTxt);
+    var need = m.index ? (m.comp && wma === "yes") : (m.comp || wma === "yes");
+    if (m.index) add("q", "併發症發生於處置當中，或處置是為治療急性心肌梗塞：兩項特徵都要。");
+    if (need){
+      add("y", "確診條件成立。生物標記倍數只支持「可能」，不能單獨確診。");
+      return res("Procedure-related myocardial infarction", "處置相關心肌梗塞", "r", "確診", "BA41._B（經皮）／BA41._C（開心手術）");
+    }
+    if (m.comp && wma === "no"){
+      add("n", "有併發症但影像無新異常，且本例兩項都需要。");
+      return res("併發症，無心肌梗塞", "Complication without myocardial infarction", "n", "排除");
+    }
+    if (!m.comp && wma === "no"){
+      add("n", "攝影與影像都沒有證據。");
+      return res("急性心肌損傷（處置後）", "未達處置相關心肌梗塞的確診條件", "i", "未達條件");
+    }
+    add("q", "處置後立即期，生物標記高於術前且持續上升（如介入 6 小時 >5 倍 URL、手術 24 小時 >35 倍 URL）時診斷為「可能」。請補做攝影或心臟影像。");
+    return res("可能的處置相關心肌梗塞", "Possible procedure-related MI，尚待影像", "i", "可能");
+  }
+
+  if (m.setting === "supply"){
+    add("y", "情境：另一急性狀況造成心肌氧氣供需失衡，走次發性心肌梗塞路徑（Figure 4）。");
+    if (!m.isch){
+      add("n", "沒有缺血症狀、新的缺血性心電圖變化或病理性 Q 波。第五版在此情境以特異度優先，單純急性心肌損傷不算心肌梗塞。");
+      return res("急性心肌損傷", "未達考慮次發性心肌梗塞的條件", "i", "未達條件");
+    }
+    add("y", "有缺血的臨床或心電圖表現。");
+    if (m.angio === "acute"){
+      add("y", "影像找到急性冠狀動脈病變：即使有敗血症等狀況，仍歸為原發性（Figure 4）。");
+      return res("Primary myocardial infarction", "原發性心肌梗塞", "p", "確診", "BA41._1–_7（依機轉）");
+    }
+    add(m.angio === "obst" ? "y" : "n", "阻塞性冠心病（狹窄 ≥70%，或 ≥50% 且生理評估限制血流），無急性病變：" + (m.angio === "obst" ? "是" : m.angio === "none" ? "尚未評估" : "否"));
+    add(wma === "yes" ? "y" : wma === "no" ? "n" : "q", "新的區域壁動異常或存活心肌喪失，型態符合缺血：" + wmaTxt);
+    if (m.angio === "obst" || wma === "yes"){
+      add("y", "兩項符合其一即確診。");
+      return res("Secondary myocardial infarction", "次發性心肌梗塞", "s", "確診", "BA41._A＋替代急性病況的 ICD-11 碼");
+    }
+    if (m.angio === "nonobst" && wma === "no"){
+      add("n", "非阻塞性或無冠心病，影像也無新異常：Figure 4 判定排除心肌梗塞，依替代急性病況處理。");
+      return res("心肌梗塞排除", "急性心肌損傷，由替代急性病況解釋", "n", "排除");
+    }
+    if (m.knownCad) add("y", "已知冠心病或強烈臨床懷疑：診斷由「考慮」提高為「可能」。");
+    add("q", "確診要有客觀證據。可行且適當時，安排冠狀動脈或心臟影像。");
+    return res(m.knownCad ? "可能的次發性心肌梗塞" : "考慮次發性心肌梗塞", "Possible secondary MI，尚待影像", "i", m.knownCad ? "可能" : "考慮");
+  }
+
+  /* 自發性，含距處置 >30 天 */
+  add("y", m.setting === "late"
+    ? "情境：距處置 >30 天懷疑支架或移植血管問題。第五版視為新發疾病，走原發性路徑（Figure 2）。"
+    : "情境：自發性，無其他急性狀況或處置觸發，走原發性路徑（Figure 2）。");
+  if (!m.isch){
+    add("n", "沒有缺血症狀、新的缺血性心電圖變化或病理性 Q 波，未達「可能」。");
+    if (m.angio === "acute" || wma === "yes") add("q", "但影像已有異常，請重新確認病史與心電圖，並考慮未被辨識的心肌梗塞。");
+    return res("急性心肌損傷", "未達原發性心肌梗塞的條件", "i", "未達條件");
+  }
+  add("y", "有缺血的臨床或心電圖表現，診斷為「可能」。");
+  if (m.angio === "acute"){
+    add("y", "找到急性冠狀動脈病變，診斷確立且病因明確。");
+    return res("Primary myocardial infarction", m.setting === "late" ? "原發性心肌梗塞（晚期支架或移植血管失效）" : "原發性心肌梗塞", "p", "確診",
+      m.setting === "late" ? "BA41._5 再狹窄／_6 支架血栓／_7 移植血管" : "BA41._1–_4（依機轉）");
+  }
+  if (wma === "yes"){
+    add("y", "未找到急性病變，但有新的區域壁動異常或存活心肌喪失，型態符合缺血，仍可確診。");
+    return res("Primary myocardial infarction", m.angio === "none" ? "原發性心肌梗塞，未做冠狀動脈影像" : "原發性心肌梗塞，病因未定", "p", "確診",
+      m.angio === "none" ? "BA41._9 未知病因（無冠狀動脈影像）" : "BA41._8 病因未定");
+  }
+  if ((m.angio === "obst" || m.angio === "nonobst") && wma === "no"){
+    add("n", "攝影無急性病變，心臟影像也無新異常：Figure 2 判定排除心肌梗塞，要找其他造成心肌損傷的原因。");
+    return res("心肌梗塞排除", "急性心肌損傷，須找其他病因", "n", "排除");
+  }
+  if (m.angio === "nonobst"){
+    add("q", "非阻塞性冠狀動脈之心肌損傷（原 MINOCA）是工作診斷，不是最終診斷。請做心臟影像（如 CMR）。");
+    return res("非阻塞性冠狀動脈之心肌損傷", "工作診斷，尚待心臟影像", "i", "可能");
+  }
+  add("q", "第五版以敏感度優先，鼓勵做攝影與檢查來確立機轉。");
+  return res("可能的原發性心肌梗塞", "工作診斷（STEMI 或 NSTEMI），尚待影像", "i", "可能");
+}
+
+/* ── CKD ── */
+var GROWS = [
+  {k:"G1–G2", d:"≥60",   lo:60, r:["h1","h2","h3"]},
+  {k:"G3a",   d:"45–59", lo:45, r:["h2","h3","h4"]},
+  {k:"G3b",   d:"30–44", lo:30, r:["h3","h4","h4"]},
+  {k:"G4",    d:"15–29", lo:15, r:["h4","h4","h4"]},
+  {k:"G5",    d:"<15",   lo:0,  r:["h4","h4","h4"]}
+];
+var RISK = {h1:"低風險", h2:"中度增加", h3:"高風險", h4:"極高風險"};
+/* 指引的 mg/g 對照以 10 倍取整：3→30、10→100、20→200、30→300 */
+function ckdClassify(e, raw, unit){
+  if (e == null || raw == null || e < 0 || raw < 0) return {ok:false};
+  var a = unit === "mgg" ? raw / 10 : raw;
+  var ri = 0;
+  for (var i = 0; i < GROWS.length; i++){ if (e >= GROWS[i].lo){ ri = i; break; } }
+  var ai = a < 3 ? 0 : (a <= 30 ? 1 : 2);
+  var cls = GROWS[ri].r[ai];
+  var cv = "";
+  if (e < 30 || a > 30 || (e < 45 && a >= 3)) cv = "相對極高";
+  else if ((e >= 30 && e < 45 && a < 3) || (e >= 45 && e < 60 && a >= 3)) cv = "相對高";
+  return {ok:true, e:e, a:a, ri:ri, ai:ai, cls:cls, risk:RISK[cls], g:GROWS[ri].k, label:GROWS[ri].k + " A" + (ai+1),
+    isCKD:(e < 60) || (a >= 3), cv:cv};
+}
+function ckdActions(c, o){
+  var dm = o && o.dm, krt = o && o.krt, L = [];
+  function add(id, t, cl, loe, src){ L.push({id:id, t:t, cl:cl, cls:CLS[cl], loe:loe, src:src}); }
+  if (!c.ok) return L;
+  if (krt){
+    add("mraDial", "透析病人不常規使用 MRA", "III", "A", "p.75");
+    add("statinDial", "透析中延續 statin 方案，或曾有 ASCVD 時啟動，可考慮", "IIb", "C", "p.27");
+    return L;
+  }
+  if (c.isCKD) add("acei", "最大耐受 ACE-I 或 ARB；兩者不可併用（併用為 III, A）", "I", "A", "p.29–30");
+  if (dm && c.isCKD){
+    if (c.e >= 20) add("sglt2", "SGLT2-I：第 2 型糖尿病、eGFR ≥20，不論血糖", "I", "A", "p.29");
+    if (c.e >= 25 && c.a >= 3) add("fine", "Finerenone：eGFR ≥25 且 uACR ≥3 mg/mmol", "I", "A", "p.29");
+    if ((c.e >= 25 && c.e < 50 && c.a >= 10) || (c.e >= 50 && c.e < 75 && c.a >= 30))
+      add("sema", "Semaglutide：eGFR 25–49 且 uACR ≥10，或 eGFR 50–74 且 uACR ≥30 mg/mmol", "I", "A", "p.30");
+  } else if (c.isCKD){
+    if (c.e >= 20 && c.a >= 20) add("sglt2", "SGLT2-I：無糖尿病、eGFR ≥20 且 uACR ≥20 mg/mmol", "I", "A", "p.29");
+    else if (c.e >= 20 && c.e < 45 && c.a < 20) add("sglt2b", "SGLT2-I：無糖尿病、eGFR 20–44 且 uACR <20 mg/mmol", "IIa", "B1", "p.30");
+  }
+  if (c.e < 60){
+    add("statin", "強效 statin 方案，不論血脂數值（未接受腎臟替代治療）", "I", "A", "p.26");
+    add("noasa", "無症狀性 ASCVD 時不常規用抗血小板", "III", "B1", "p.28");
+    add("kfre", "以 KFRE 評估進展到腎臟替代治療的絕對風險：5 年 >3–5% 轉介腎臟科，2 年 >40% 規劃透析通路", "I", "A", "p.10、p.17");
+  }
+  if (c.isCKD && c.e >= 30) add("bp", "收縮壓目標 120–129 mmHg（可耐受時）", "I", "A", "p.25");
+  if (c.e < 30) add("bpi", "血壓目標個別化", "I", "C", "p.25");
+  if (c.e >= 30) add("doac", "合併 AF：DOAC 優於 VKA", "I", "A", "p.66");
+  else if (c.e >= 15) add("xa", "合併 AF：口服 Xa 抑制劑優於 VKA；現有中風與出血分數不適用", "IIa", "B1", "p.65–66");
+  else add("afi", "合併 AF：抗凝與否個別決定", "IIa", "C", "p.66");
+  if (c.e < 30){
+    add("contrast", "顯影檢查用等滲透壓或低滲透壓顯影劑並節省用量；不因 CKD 延誤檢查", "I", "A", "p.72");
+    add("team", "腎臟團隊參與心血管多專科照護", "IIa", "C", "p.82");
+  }
+  return L;
+}
+
+function checkNum(raw, min, max){
+  if (raw === "" || raw == null) return {v:null, st:"blank"};
+  var n = +raw;
+  if (!isFinite(n)) return {v:null, st:"bad"};
+  if (n < min || n > max) return {v:null, st:"range"};
+  return {v:n, st:"ok"};
+}
+
+return {CLS:CLS, RX:RX, GROUPS:GROUPS, GROWS:GROWS, RISK:RISK, hfDefaults:hfDefaults, evaluate:evaluate, evaluateAll:evaluateAll,
+  phenotype:phenotype, bandIn:bandIn, miClassify:miClassify, ckdClassify:ckdClassify, ckdActions:ckdActions, checkNum:checkNum};
+})();
+/*ENGINE-END*/
+</script>
+<script>
+/*TEACH-START*/
+var TEACH = {
+ "docs": {
+  "hf": {
+   "name": "心衰竭",
+   "short": "心衰竭",
+   "doi": "ehag100",
+   "view": "hf"
+  },
+  "mi": {
+   "name": "第五版心肌梗塞通用定義",
+   "short": "心肌梗塞",
+   "doi": "ehag101",
+   "view": "mi"
+  },
+  "ckd": {
+   "name": "心血管疾病與慢性腎臟病",
+   "short": "心腎",
+   "doi": "ehag098",
+   "view": "ckd"
+  },
+  "cr": {
+   "name": "心臟復健",
+   "short": "心臟復健",
+   "doi": "ehag099",
+   "view": "cr"
+  }
+ },
+ "cases": [
+  {
+   "id": "hf-phenotype",
+   "title": "射出分率 45% 的舊標籤",
+   "documents": [
+    "hf"
+   ],
+   "vignette": "68 歲女性，高血壓病史，近三個月爬樓梯會喘、腳踝水腫。門診病歷的舊診斷寫著 HFmrEF。",
+   "facts": [
+    "NYHA II，竇性心律",
+    "LVEF 45%",
+    "NT-proBNP 升高",
+    "eGFR 62 mL/min/1.73 m²",
+    "目前只用利尿劑"
+   ],
+   "steps": [
+    {
+     "question": "依 2026 版，這位病人的心衰竭表型是什麼？",
+     "answer": "HFrEF。",
+     "points": [
+      "2026 版取消 HFmrEF，只剩兩個表型：LVEF <50% 加症狀或徵象為 HFrEF；LVEF ≥50% 加症狀或徵象，並有心臟結構或功能異常的客觀證據為 HFpEF。",
+      "她同時屬於 Stage C（有心臟異常，且現在或過去有症狀或徵象）。",
+      "指引也提醒單一 LVEF 切點有其任意性，需考慮測量變異，二尖瓣逆流時 LVEF 也可能偏高。"
+     ],
+     "source": "HF §3.3.1、§13；投影片 p.8"
+    },
+    {
+     "question": "她的基礎藥物治療（FMT）應包含哪些類別？調整節奏為何？",
+     "answer": "四類：beta-blocker、ACE-I/ARNI（不耐受時 ARB）、MRA、SGLT2-I。",
+     "points": [
+      "beta-blocker、ACE-I 或 ARNI、ARB（無法耐受前兩者時）、SGLT2-I、MRA 皆為 Class I, Level A。",
+      "FMT 至少每 1–2 週上調一次，依症狀、生命徵象與檢驗調整（Class I, Level C）。",
+      "有鬱血時，環利尿劑依容積狀態動態調整（Class I, Level A）。"
+     ],
+     "source": "投影片 p.51–52"
+    },
+    {
+     "question": "八個月後她沒有症狀，LVEF 58%。可以停藥嗎？",
+     "answer": "原則上繼續；這是 LVEF 改善，不是治癒。",
+     "points": [
+      "改善的定義是 LVEF 絕對值上升至少 10%，且高於 40%，她符合。",
+      "即使無症狀或 LVEF 改善，仍建議以最高耐受劑量持續 FMT（Class I, Level C）。",
+      "逐步停藥只「可考慮」（Class IIb, Level C），僅限高度篩選的病人：無症狀、左心室功能與容積及利鈉肽完全正常，且可逆病因已治療，並需密切監測。"
+     ],
+     "source": "HF §3.3.1；投影片 p.11、p.51、p.53"
+    }
+   ],
+   "takeaway": "舊 HFmrEF 病人要重新歸類；LVEF 回升後要繼續治療。",
+   "loads": [
+    {
+     "label": "帶入工具：初診",
+     "tool": "hf",
+     "set": {
+      "lvef": 45,
+      "nyha": 2,
+      "hr": 82,
+      "qrs": 100,
+      "bmi": 27,
+      "egfr": 62,
+      "cong": true
+     },
+     "expect": {
+      "ace": {
+       "s": "on",
+       "cl": "I"
+      },
+      "bb": {
+       "s": "on",
+       "cl": "I"
+      },
+      "sglt2": {
+       "s": "on",
+       "cl": "I"
+      },
+      "mra": {
+       "s": "on",
+       "cl": "I"
+      },
+      "loop": {
+       "s": "on"
+      },
+      "veric": {
+       "s": "off"
+      },
+      "icd": {
+       "s": "off"
+      },
+      "crt": {
+       "s": "off"
+      }
+     }
+    },
+    {
+     "label": "帶入工具：八個月後",
+     "tool": "hf",
+     "set": {
+      "lvef": 58,
+      "nyha": 1,
+      "hr": 66,
+      "qrs": 100,
+      "bmi": 27,
+      "egfr": 62,
+      "fmt3m": true,
+      "improved": true
+     },
+     "expect": {
+      "ace": {
+       "s": "on",
+       "cl": "I"
+      },
+      "bb": {
+       "s": "on",
+       "cl": "I"
+      },
+      "sglt2": {
+       "s": "on"
+      },
+      "mra": {
+       "s": "on"
+      },
+      "acep": {
+       "s": "cond"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hf-device",
+   "title": "QRS 156 ms 的擴張型心肌病變",
+   "documents": [
+    "hf"
+   ],
+   "vignette": "58 歲男性，新診斷非缺血性擴張型心肌病變，活動明顯受限。醫師與病人討論是否要放置裝置。",
+   "facts": [
+    "NYHA III，竇性心律",
+    "LVEF 30%",
+    "LBBB，QRS 156 ms",
+    "FMT 剛開始",
+    "預期可良好存活超過一年"
+   ],
+   "steps": [
+    {
+     "question": "CRT 現在就要排程，還是先等藥物？",
+     "answer": "標準路徑是最佳化 FMT 後仍 LVEF ≤35% 再放；可同時規劃，但放置前要再評估 LVEF。",
+     "points": [
+      "竇性心律、LBBB、QRS ≥150 ms、LVEF ≤35%，且最佳 FMT 下仍有症狀：Class I, Level A。",
+      "新增：同時啟動 FMT 並規劃 CRT 可考慮（Class IIb, Level C），但植入前必須再評估 LVEF。"
+     ],
+     "source": "投影片 p.11、p.57–58"
+    },
+    {
+     "question": "如果 QRS 型態與寬度不同，建議等級如何變化？",
+     "answer": "型態與寬度都會改變等級；QRS <130 ms 則不建議。",
+     "points": [
+      "LBBB 130–149 ms：Class IIa, Level C。",
+      "非 LBBB ≥150 ms：Class IIa, Level C。",
+      "非 LBBB 130–149 ms：Class IIb, Level C。",
+      "QRS <130 ms 且無高度房室傳導阻滯的起搏適應症：Class III, Level A。"
+     ],
+     "source": "投影片 p.57–58"
+    },
+    {
+     "question": "FMT 滿三個月後 LVEF 仍 32%，ICD 的等級是多少？若病因是缺血性呢？",
+     "answer": "非缺血性為 Class IIa, Level B1；缺血性為 Class I, Level B1。",
+     "points": [
+      "兩者都要求 NYHA II/III、最佳 FMT 至少 3 個月後 LVEF ≤35%，且預期良好存活超過 1 年。",
+      "心肌梗塞後 40 天內不建議以初級預防放置 ICD（Class III, Level B1）。",
+      "NYHA IV 且藥物難治時不建議，除非是 CRT、心室輔助器或心臟移植的候選人（Class III, Level C）。"
+     ],
+     "source": "投影片 p.54–55"
+    }
+   ],
+   "takeaway": "CRT 看 QRS 型態與寬度，ICD 看病因、FMT 時間與預期存活。",
+   "loads": [
+    {
+     "label": "帶入工具：FMT 剛開始",
+     "tool": "hf",
+     "set": {
+      "lvef": 30,
+      "nyha": 3,
+      "hr": 84,
+      "qrs": 156,
+      "lbbb": true,
+      "bmi": 26,
+      "egfr": 70,
+      "etio": "nonisch"
+     },
+     "expect": {
+      "crt": {
+       "s": "on",
+       "cl": "IIb",
+       "loe": "C"
+      },
+      "icd": {
+       "s": "cond"
+      }
+     }
+    },
+    {
+     "label": "帶入工具：FMT 滿三個月",
+     "tool": "hf",
+     "set": {
+      "lvef": 32,
+      "nyha": 3,
+      "hr": 72,
+      "qrs": 156,
+      "lbbb": true,
+      "bmi": 26,
+      "egfr": 70,
+      "etio": "nonisch",
+      "fmt3m": true
+     },
+     "expect": {
+      "crt": {
+       "s": "on",
+       "cl": "I",
+       "loe": "A"
+      },
+      "icd": {
+       "s": "on",
+       "cl": "IIa",
+       "loe": "B1"
+      }
+     }
+    },
+    {
+     "label": "帶入工具：改為缺血性",
+     "tool": "hf",
+     "set": {
+      "lvef": 32,
+      "nyha": 3,
+      "hr": 72,
+      "qrs": 156,
+      "lbbb": true,
+      "bmi": 26,
+      "egfr": 70,
+      "etio": "isch",
+      "fmt3m": true
+     },
+     "expect": {
+      "icd": {
+       "s": "on",
+       "cl": "I",
+       "loe": "B1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dhf-ckd",
+   "title": "合併 CKD 的失代償住院",
+   "documents": [
+    "hf",
+    "ckd"
+   ],
+   "vignette": "74 歲女性，HFrEF 與 CKD，長期使用環利尿劑。一週來體重上升、端坐呼吸，急診收治。",
+   "facts": [
+    "SpO₂ 88%，呼吸 28 次/分",
+    "收縮壓 125 mmHg，四肢溫暖",
+    "明顯肺鬱血與下肢水腫",
+    "eGFR 28 mL/min/1.73 m²",
+    "未接受透析"
+   ],
+   "steps": [
+    {
+     "question": "第一時間的處置與應避免的事項？",
+     "answer": "矯正低血氧、靜脈環利尿劑，並找誘因；不常規使用鴉片類。",
+     "points": [
+      "2026 版以 decompensated HF（DHF）取代 acute HF。",
+      "SpO₂ <90% 給氧（Class I, Level C）；呼吸窘迫（呼吸 >25 次/分、SpO₂ <90%）宜儘早考慮非侵襲性正壓通氣（Class IIa, Level B2）。",
+      "體液過載者靜脈環利尿劑（Class I, Level A）。",
+      "除非嚴重或難治性疼痛或焦慮，不建議常規使用鴉片類（Class III, Level C）。"
+     ],
+     "source": "HF §13；投影片 p.8、p.67–68"
+    },
+    {
+     "question": "她長期用環利尿劑，鬱血改善不夠快。還能加什麼？腎功能會限制嗎？",
+     "answer": "可加短期 acetazolamide 或 thiazide 類；穩定後啟動 SGLT2-I。",
+     "points": [
+      "HF 指引：短期靜脈 acetazolamide 或口服 hydrochlorothiazide（Class IIa, Level B1）。",
+      "CKD 指引：acetazolamide 的建議對象為 eGFR ≥20（Class IIa, Level B1）；加 thiazide 為 Class IIb, Level B1。",
+      "穩定後於住院中啟動 SGLT2-I：HF 指引 Class I, Level B1；CKD 指引同為 Class I, Level B1，條件為 eGFR >20。"
+     ],
+     "source": "HF 投影片 p.67；CKD 投影片 p.40–41"
+    },
+    {
+     "question": "利尿反應良好，但肌酸酐上升 30%。要停利尿劑嗎？出院前要確認什麼？",
+     "answer": "不要因此停止，繼續去鬱血；出院前排除殘餘鬱血並排定密集追蹤。",
+     "points": [
+      "仍鬱血且利尿反應良好時，肌酸酐上升至 50% 內仍建議繼續（Class I, Level C）。",
+      "出院前仔細評估殘餘鬱血（Class I, Level C）。",
+      "出院前及住院後前 6 週快速啟動並上調 FMT，且密集回診（Class I, Level B2）。",
+      "安全可行時儘早開始心臟復健，可考慮（Class IIa, Level B1）。"
+     ],
+     "source": "CKD 投影片 p.42；HF 投影片 p.16、p.65"
+    }
+   ],
+   "takeaway": "肌酸酐上升不等於治療失敗；要看利尿反應與鬱血是否已解除。",
+   "loads": [
+    {
+     "label": "帶入心衰竭工具",
+     "tool": "hf",
+     "set": {
+      "lvef": 35,
+      "nyha": 4,
+      "hr": 104,
+      "qrs": 110,
+      "bmi": 27,
+      "egfr": 28,
+      "cong": true,
+      "hosp12": true
+     },
+     "expect": {
+      "loop": {
+       "s": "on",
+       "cl": "I"
+      },
+      "sglt2": {
+       "s": "on"
+      },
+      "ace": {
+       "s": "on",
+       "cl": "IIb",
+       "loe": "C"
+      },
+      "bb": {
+       "s": "on",
+       "cl": "IIb",
+       "loe": "C"
+      },
+      "mra": {
+       "s": "cond"
+      }
+     }
+    },
+    {
+     "label": "帶入心腎工具",
+     "tool": "ckd",
+     "set": {
+      "egfr": 28,
+      "acr": 12,
+      "dm": false
+     },
+     "expectCkd": {
+      "label": "G4 A2",
+      "cv": "相對極高",
+      "has": [
+       "statin",
+       "bpi",
+       "xa"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "mi-classify",
+   "title": "同一個肌鈣蛋白，三種結局",
+   "documents": [
+    "mi"
+   ],
+   "vignette": "79 歲男性因肺炎合併敗血症住院，併發快速心房顫動。連續 hs-cTnI 有升有降，且高於男性第 99 百分位上限。",
+   "facts": [
+    "已知冠狀動脈疾病",
+    "住院第二天主訴胸悶",
+    "新出現水平型 ST 段下降",
+    "已排除分析干擾"
+   ],
+   "steps": [
+    {
+     "question": "只看肌鈣蛋白變化，能診斷心肌梗塞嗎？",
+     "answer": "不能，這只是急性心肌損傷；還要有缺血的臨床或心電圖證據。",
+     "points": [
+      "急性心肌損傷：cTnI 或 cTnT 有上升和/或下降，至少一值高於性別特異的第 99 百分位上限。",
+      "若沒有症狀也沒有缺血性心電圖變化，敗血症與快速心律不整本身就是心肌損傷的機制。",
+      "本例有替代急性病況造成供需失衡，加上症狀與心電圖變化，應考慮次發性心肌梗塞；已知冠心病使診斷轉為「可能」。"
+     ],
+     "source": "UDMI 投影片 p.9–10、p.19"
+    },
+    {
+     "question": "冠狀動脈攝影顯示 LAD 狹窄 75%，沒有血栓或其他急性病灶。如何分類？",
+     "answer": "確診次發性心肌梗塞。",
+     "points": [
+      "確診需其一：阻塞性冠心病（心外膜血管狹窄 ≥70%，或 ≥50% 且生理評估限制血流）且無急性冠狀動脈病灶；或新的區域壁運動異常、存活心肌喪失，且型態符合缺血。",
+      "ICD-11 第六碼 BA41._A，再加上替代急性病況的代碼。"
+     ],
+     "source": "UDMI 投影片 p.17、p.19"
+    },
+    {
+     "question": "若攝影看到斑塊破裂併血栓，或是六週前放的支架發生血栓，分類會改變嗎？",
+     "answer": "兩者都改為原發性心肌梗塞，即使同時有敗血症。",
+     "points": [
+      "原發性涵蓋所有急性冠狀動脈病灶：動脈粥狀血栓、自發性冠狀動脈剝離、栓塞、痙攣，以及處置超過 30 天後的再狹窄、支架血栓或移植血管失效。",
+      "第五版把晚期支架或移植血管失效視為新發疾病，不再算處置併發症。",
+      "反之，若支架血栓發生在處置後 30 天內，屬處置相關心肌梗塞。"
+     ],
+     "source": "UDMI 投影片 p.5、p.8、p.14、p.17"
+    }
+   ],
+   "takeaway": "先判斷損傷，再看缺血證據，最後由影像決定原發或次發。",
+   "loads": [
+    {
+     "label": "帶入工具：尚未做影像",
+     "tool": "mi",
+     "set": {
+      "setting": "supply",
+      "isch": true,
+      "knownCad": true,
+      "angio": "none",
+      "wma": "na"
+     },
+     "expectMi": {
+      "cert": "可能",
+      "kind": "i"
+     }
+    },
+    {
+     "label": "帶入工具：LAD 狹窄 75%",
+     "tool": "mi",
+     "set": {
+      "setting": "supply",
+      "isch": true,
+      "knownCad": true,
+      "angio": "obst",
+      "wma": "na"
+     },
+     "expectMi": {
+      "cert": "確診",
+      "kind": "s"
+     }
+    },
+    {
+     "label": "帶入工具：斑塊破裂",
+     "tool": "mi",
+     "set": {
+      "setting": "supply",
+      "isch": true,
+      "knownCad": true,
+      "angio": "acute",
+      "wma": "na"
+     },
+     "expectMi": {
+      "cert": "確診",
+      "kind": "p"
+     }
+    },
+    {
+     "label": "帶入工具：支架血栓 20 天",
+     "tool": "mi",
+     "set": {
+      "setting": "proc",
+      "isch": true,
+      "comp": true,
+      "wma": "na"
+     },
+     "expectMi": {
+      "cert": "確診",
+      "kind": "r"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ckd-stamp",
+   "title": "用 STAMP 看第二型糖尿病合併 CKD",
+   "documents": [
+    "ckd"
+   ],
+   "vignette": "63 歲男性，第二型糖尿病與高血壓，沒有症狀性動脈粥狀硬化疾病。例行檢查發現腎功能下降與白蛋白尿。",
+   "facts": [
+    "eGFR 38 mL/min/1.73 m²",
+    "uACR 40 mg/mmol（400 mg/g）",
+    "相隔 4 個月複檢結果相同",
+    "診間標準血壓 142/86 mmHg",
+    "尚未使用腎臟保護藥物"
+   ],
+   "steps": [
+    {
+     "question": "Screen 與 Triage：CKD 確立了嗎？該用哪些風險工具？",
+     "answer": "已確立；屬相對極高 CVD 風險，用 KFRE 評估腎衰竭風險，用 SCORE2-Diabetes 評估 ASCVD。",
+     "points": [
+      "相隔至少 3 個月兩次 eGFR 與 uACR 才能確立慢性（Class I, Level C）。",
+      "uACR >30 mg/mmol 不論 eGFR，都視為相對極高 CVD 風險（Class I, Level B）。",
+      "CKD G3–5 用 KFRE 評估進展至腎臟替代治療的絕對風險（Class I, Level A）。",
+      "合併第二型糖尿病且無症狀性 ASCVD，需精算絕對風險時用 SCORE2-Diabetes（Class I, Level B）。"
+     ],
+     "source": "CKD 投影片 p.9、p.17、p.20–21"
+    },
+    {
+     "question": "Address：哪些風險修飾治療符合條件？哪些組合要避免？",
+     "answer": "ACEI/ARB、SGLT2-I、finerenone、semaglutide、statin 皆符合；避免 ACEI 併用 ARB，也不常規用抗血小板。",
+     "points": [
+      "最大耐受 ACEI 或 ARB（Class I, Level A）；SGLT2-I，eGFR ≥20（Class I, Level A）。",
+      "Finerenone，eGFR ≥25 且 uACR ≥3 mg/mmol（Class I, Level A）；semaglutide，eGFR 25–49 且 uACR ≥10 mg/mmol（Class I, Level A）。",
+      "eGFR <60 且未接受腎臟替代治療，不論血脂都用強效 statin 方案（Class I, Level A）。",
+      "eGFR ≥30 時，可耐受下收縮壓目標 120–129 mmHg（Class I, Level A）。",
+      "ACEI 併用 ARB（Class III, Level A）；無症狀性 ASCVD 且 eGFR <60 時常規抗血小板（Class III, Level B1）。"
+     ],
+     "source": "CKD 投影片 p.25–26、p.28–30"
+    },
+    {
+     "question": "開始 ACEI 後 eGFR 下降約 20%。要停藥嗎？",
+     "answer": "通常不停；這是預期的適度下降，1–4 週要複查鉀與 eGFR。",
+     "points": [
+      "啟動 RAAS 阻斷或 SGLT2-I 後，eGFR 適度下降（通常 <30%）是預期現象，不減損療效。",
+      "啟動 RAAS 阻斷後 1–4 週應複查血鉀與 eGFR；SGLT2-I 或 GLP-1RA 不需常規額外檢驗。",
+      "若單一藥物啟動或停用造成 eGFR 變化 ≥30%，應考慮評估腎動脈狹窄（Class IIa, Level C）。"
+     ],
+     "source": "CKD §Key messages；投影片 p.12"
+    }
+   ],
+   "takeaway": "CVD 病人要同時驗 eGFR 與 uACR，兩者決定風險與用藥資格。",
+   "loads": [
+    {
+     "label": "帶入工具：mg/mmol",
+     "tool": "ckd",
+     "set": {
+      "egfr": 38,
+      "acr": 40,
+      "dm": true
+     },
+     "expectCkd": {
+      "label": "G3b A3",
+      "cv": "相對極高",
+      "has": [
+       "acei",
+       "sglt2",
+       "fine",
+       "sema",
+       "statin",
+       "bp",
+       "noasa",
+       "kfre"
+      ]
+     }
+    },
+    {
+     "label": "帶入工具：mg/g",
+     "tool": "ckd",
+     "set": {
+      "egfr": 38,
+      "acr": 400,
+      "dm": true,
+      "unit": "mgg"
+     },
+     "expectCkd": {
+      "label": "G3b A3",
+      "cv": "相對極高",
+      "has": [
+       "acei",
+       "sglt2",
+       "fine",
+       "sema",
+       "statin",
+       "bp",
+       "noasa",
+       "kfre"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cr-frail",
+   "title": "衰弱長者的心臟復健",
+   "documents": [
+    "cr"
+   ],
+   "vignette": "76 歲女性，STEMI 接受 PCI，即將出院。她步行緩慢，住在離復健中心一小時車程的地方。團隊有人認為她太虛弱，不適合轉介。",
+   "facts": [
+    "臨床穩定",
+    "第二型糖尿病、輕度衰弱",
+    "會用智慧型手機",
+    "女兒可協助接送，但無法每週多次"
+   ],
+   "steps": [
+    {
+     "question": "她該被轉介嗎？如何提高她的參與率？",
+     "answer": "應該；衰弱不是排除理由。",
+     "points": [
+      "ACS 後心臟復健可降低心血管死亡與心肌梗塞（Class I, Level A），並減少全因住院、改善體能與生活品質（Class I, Level B1）。",
+      "不建議因衰弱或共病而不提供（Class III, Level C）；衰弱者參加可改善衰弱狀態（Class I, Level B2）。",
+      "自動轉介並搭配與醫療人員的個別討論（Class I, Level B2），以及主治醫師的背書（Class I, Level B2），都能提高參與。",
+      "建議早期開始（Class I, Level C）。"
+     ],
+     "source": "CR 投影片 p.14、p.21、p.30、p.82"
+    },
+    {
+     "question": "第三週她回報兩天內體重增加 2 公斤。另一次則是新發心房顫動。這兩件事意義相同嗎？",
+     "answer": "不同：前者是運動風險增加，後者屬運動訓練禁忌。",
+     "points": [
+      "1–3 天內體重增加 >1.8 kg，列為運動訓練風險增加，應先評估原因。",
+      "新發心房顫動或心房撲動，列為運動訓練的禁忌。",
+      "急性冠心症早期（最多 2 天）、未治療的致命性心律不整等，則同時是運動測試與訓練的禁忌。"
+     ],
+     "source": "CR 投影片 p.15–16"
+    },
+    {
+     "question": "她不方便每週到中心。可以用什麼模式？運動處方的架構是什麼？",
+     "answer": "遠距或混合復健可作為中心式的替代方案；處方依個人調整。",
+     "points": [
+      "中心式復健：Class I, Level B1；ACS/CCS 的遠距或混合模式：Class IIa, Level B1。",
+      "無數位支援的居家復健只適用於非高風險者，可考慮（Class IIb, Level B1）。高風險或不穩定者建議住院式復健（Class I, Level C）。",
+      "ACS/CCS 一般處方：耐力運動每週 ≥3 至 5 天、每次 30–60 分鐘；阻力運動每週 ≥2 天。",
+      "處方要依風險輪廓、體能與偏好調整（Class IIa, Level B2）。"
+     ],
+     "source": "CR 投影片 p.41、p.47、p.79–80"
+    }
+   ],
+   "takeaway": "衰弱者更需要復健；要調整的是模式與處方，不是轉介與否。",
+   "loads": [
+    {
+     "label": "開啟心臟復健分頁",
+     "tool": "cr"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "level": "basic",
+   "document": "hf",
+   "stem": "有症狀的心衰竭病人，LVEF 45%。依 2026 ESC 分類屬於？",
+   "options": [
+    "HFmrEF",
+    "HFrEF",
+    "HFpEF",
+    "尚未分類，須等待 LVEF 複檢結果"
+   ],
+   "answer": 1,
+   "explanation": "HFmrEF 已取消。LVEF <50% 加症狀或徵象即為 HFrEF。",
+   "source": "HF §3.3.1；投影片 p.8"
+  },
+  {
+   "id": "q2",
+   "level": "basic",
+   "document": "hf",
+   "stem": "心衰竭 Stage B 的定義是？",
+   "options": [
+    "有危險因子，但沒有心臟異常也沒有症狀",
+    "現在或過去曾有症狀與徵象，且有心臟異常",
+    "難治且反覆住院的進階心衰竭",
+    "有心臟異常，但沒有症狀或徵象"
+   ],
+   "answer": 3,
+   "explanation": "Stage B 是 pre-HF。選項依序為 Stage A、Stage C、Stage D。",
+   "source": "HF §13"
+  },
+  {
+   "id": "q3",
+   "level": "basic",
+   "document": "hf",
+   "stem": "HFpEF 的基礎藥物治療（FMT）包含？",
+   "options": [
+    "MRA 與 SGLT2-I",
+    "Beta-blocker 與 ACE-I",
+    "ARNI 與 ivabradine",
+    "Digoxin 與 vericiguat"
+   ],
+   "answer": 0,
+   "explanation": "HFpEF 的 FMT 是 MRA 與 SGLT2-I；HFrEF 另加 beta-blocker 與 ACE-I/ARNI/ARB。",
+   "source": "HF §3.3、§13"
+  },
+  {
+   "id": "q4",
+   "level": "basic",
+   "document": "hf",
+   "stem": "DHF 病人沒有嚴重疼痛或焦慮時，常規使用鴉片類藥物的建議為？",
+   "options": [
+    "Class I，改善呼吸困難",
+    "Class IIa，減少插管",
+    "Class III，因有傷害風險",
+    "Class IIb，限收縮壓偏高者"
+   ],
+   "answer": 2,
+   "explanation": "除非有嚴重或難治性疼痛或焦慮，不建議常規使用（Class III, Level C）。",
+   "source": "投影片 p.68"
+  },
+  {
+   "id": "q5",
+   "level": "basic",
+   "document": "mi",
+   "stem": "第五版通用定義如何分類心肌梗塞？",
+   "options": [
+    "第 1 型至第 5 型",
+    "STEMI 與 NSTEMI 兩類",
+    "原發性、次發性、處置相關",
+    "動脈粥狀硬化性與非動脈粥狀硬化性"
+   ],
+   "answer": 2,
+   "explanation": "數字分型已改為三類臨床分類，第 3 型的用語也已移除。",
+   "source": "UDMI 投影片 p.5–8"
+  },
+  {
+   "id": "q6",
+   "level": "basic",
+   "document": "mi",
+   "stem": "急性心肌損傷的條件是？",
+   "options": [
+    "cTn 有升或降，且至少一值高於性別特異第 99 百分位",
+    "單一 cTn 值高於全族群共用的第 99 百分位上限",
+    "穩定狀態下兩次 cTn 都高於性別特異上限",
+    "cTn 升高合併新的 ST 段變化或區域壁運動異常"
+   ],
+   "answer": 0,
+   "explanation": "重點是動態變化與性別特異閾值。穩定時兩次偏高要考慮慢性損傷；缺血證據是心肌梗塞的條件。",
+   "source": "UDMI 投影片 p.9、p.12"
+  },
+  {
+   "id": "q7",
+   "level": "basic",
+   "document": "ckd",
+   "stem": "要確立 CKD 的慢性，至少需要？",
+   "options": [
+    "單次 eGFR 加尿液試紙檢查",
+    "相隔至少 3 個月的兩次 eGFR 與 uACR",
+    "相隔一週的兩次肌酸酐與胱抑素 C",
+    "腎臟超音波加一次晨間尿 uACR"
+   ],
+   "answer": 1,
+   "explanation": "相隔至少 3 個月的兩次測量（Class I, Level C）。",
+   "source": "CKD 投影片 p.9"
+  },
+  {
+   "id": "q8",
+   "level": "basic",
+   "document": "ckd",
+   "stem": "CKD 合併第二型糖尿病，SGLT2-I 的建議 eGFR 條件是？",
+   "options": [
+    "eGFR ≥60",
+    "eGFR ≥45",
+    "eGFR ≥30",
+    "eGFR ≥20"
+   ],
+   "answer": 3,
+   "explanation": "eGFR ≥20，不論血糖控制（Class I, Level A）；之後降到 20 以下仍可繼續至開始腎臟替代治療。",
+   "source": "CKD 投影片 p.29；§Key messages"
+  },
+  {
+   "id": "q9",
+   "level": "basic",
+   "document": "cr",
+   "stem": "有監督的結構化心臟復健通常在哪一期進行？",
+   "options": [
+    "Phase 0",
+    "Phase I",
+    "Phase II",
+    "Phase III"
+   ],
+   "answer": 2,
+   "explanation": "Phase 0 為術前、Phase I 為急性住院期、Phase II 為急性後的中心或居家期、Phase III 為長期照護。",
+   "source": "CR 全文 Figure 1 段落；投影片 p.7"
+  },
+  {
+   "id": "q10",
+   "level": "basic",
+   "document": "cr",
+   "stem": "有復健適應症的病人同時衰弱。指引怎麼說？",
+   "options": [
+    "應先改善衰弱再轉介",
+    "不應因衰弱而不提供（Class III）",
+    "限住院式復健，不可門診",
+    "只提供衛教，不安排運動"
+   ],
+   "answer": 1,
+   "explanation": "不建議因衰弱或共病而不提供（Class III, Level C）；應依個人與多專業團隊調整。",
+   "source": "CR 投影片 p.30、p.67"
+  },
+  {
+   "id": "q11",
+   "level": "advanced",
+   "document": "hf",
+   "stem": "HFrEF，最佳 FMT 下仍有症狀，LVEF 32%，竇性心律，非 LBBB，QRS 136 ms。CRT 的建議等級？",
+   "options": [
+    "Class I, Level A",
+    "Class IIa, Level C",
+    "Class IIb, Level C",
+    "Class III, Level A"
+   ],
+   "answer": 2,
+   "explanation": "非 LBBB 130–149 ms 為 Class IIb。LBBB ≥150 ms 為 Class I；LBBB 130–149 或非 LBBB ≥150 ms 為 Class IIa；<130 ms 為 Class III。",
+   "source": "投影片 p.57–58"
+  },
+  {
+   "id": "q12",
+   "level": "advanced",
+   "document": "hf",
+   "stem": "缺血性 HFrEF，NYHA II，LVEF 30%，25 天前心肌梗塞，無心室性心律不整病史。初級預防 ICD？",
+   "options": [
+    "Class I，LVEF ≤35% 即可放置",
+    "Class IIa，可先放後再調藥",
+    "Class IIb，先用穿戴式去顫器，滿 40 天後一律植入",
+    "Class III，此時放置不改善預後"
+   ],
+   "answer": 3,
+   "explanation": "心肌梗塞後 40 天內不建議（Class III, Level B1）。穿戴式去顫器僅「可考慮」（Class IIb, Level C），並非一律。",
+   "source": "投影片 p.54–55"
+  },
+  {
+   "id": "q13",
+   "level": "advanced",
+   "document": "hf",
+   "stem": "HFrEF，LVEF 35%，FMT 與 CRT 已最佳化，血流穩定，NYHA III，持續重度次發性二尖瓣逆流，但 sPAP 78 mmHg。Mitral TEER 如何判斷？",
+   "options": [
+    "不符預後標準；排除 LVAD 與移植後可考慮",
+    "符合全部標準，為 Class I, Level B1",
+    "已是 Class III，任何情況都不可做",
+    "應先停用 FMT，待肺動脈壓下降後再重新評估瓣膜與介入資格"
+   ],
+   "answer": 0,
+   "explanation": "選擇標準要求 sPAP ≤70 mmHg。不符標準者，排除 LVAD 或移植選項後為改善症狀可考慮（Class IIb, Level C）。",
+   "source": "投影片 p.88–89"
+  },
+  {
+   "id": "q14",
+   "level": "advanced",
+   "document": "ckd",
+   "stem": "DHF 合併 CKD（未接受腎臟替代治療），仍鬱血，利尿反應良好，肌酸酐比入院時高 30%。下一步？",
+   "options": [
+    "立即停止所有利尿劑，等待肌酸酐回落",
+    "繼續去鬱血治療，這仍在建議範圍內",
+    "改用超過濾，因利尿已告失敗",
+    "將肌酸酐視為禁忌，停 SGLT2-I"
+   ],
+   "answer": 1,
+   "explanation": "利尿反應良好時，肌酸酐上升至 50% 內仍建議繼續（Class I, Level C）。",
+   "source": "CKD 投影片 p.42"
+  },
+  {
+   "id": "q15",
+   "level": "advanced",
+   "document": "ckd",
+   "stem": "進階心衰竭，基線 eGFR 24 且預期不會改善，也不是雙器官移植候選人。Durable MCS？",
+   "options": [
+    "Class I，改善症狀與死亡率",
+    "Class IIa，作為目的地治療",
+    "Class IIb，先做血流動力學最佳化後一律植入",
+    "Class III，此情境不建議"
+   ],
+   "answer": 3,
+   "explanation": "eGFR <30 且不太可能改善，又非雙器官移植候選人時不建議（Class III, Level C）。若適合心臟移植，應由心腎移植團隊評估（Class IIa, Level C）。",
+   "source": "CKD 投影片 p.43"
+  },
+  {
+   "id": "q16",
+   "level": "advanced",
+   "document": "mi",
+   "stem": "敗血症病人有缺血症狀與急性心肌損傷。攝影見 LAD 狹窄 55%，生理評估限制血流，無急性病灶，心臟影像無新異常。分類？",
+   "options": [
+    "確診次發性心肌梗塞",
+    "原發性心肌梗塞，未定病因",
+    "僅為急性心肌損傷",
+    "慢性心肌損傷"
+   ],
+   "answer": 0,
+   "explanation": "阻塞性冠心病包含 ≥50% 且生理評估限制血流。符合其一即可確診，不必另有壁運動異常。",
+   "source": "UDMI 投影片 p.19"
+  },
+  {
+   "id": "q17",
+   "level": "advanced",
+   "document": "mi",
+   "stem": "六週前置放支架，現在急性胸痛、肌鈣蛋白動態上升，攝影證實支架血栓。分類？",
+   "options": [
+    "處置相關，屬於 PCI 的晚期併發症",
+    "第 4b 型心肌梗塞",
+    "次發性，供需失衡所致",
+    "原發性（BA41._6）"
+   ],
+   "answer": 3,
+   "explanation": "處置超過 30 天後的支架血栓屬原發性。第五版視為新發疾病，第 4b 型已不再使用。",
+   "source": "UDMI 投影片 p.5、p.8、p.17"
+  },
+  {
+   "id": "q18",
+   "level": "advanced",
+   "document": "mi",
+   "stem": "PCI 術中側枝閉塞，術後有胸痛與肌鈣蛋白上升，但心臟影像沒有新的壁運動異常，也未見存活心肌喪失。可確診處置相關心肌梗塞嗎？",
+   "options": [
+    "可以，攝影證據一項就足夠",
+    "尚不能確診，術中併發症兩項特徵都需要",
+    "可以，只要術後肌鈣蛋白超過上限 5 倍且持續上升即可確診",
+    "不能，應改分類為原發性心肌梗塞，因為已有急性冠狀動脈病灶"
+   ],
+   "answer": 1,
+   "explanation": "併發症發生在術中，或處置是在急性心肌梗塞情境下進行時，攝影與影像兩項特徵都需要。生物標記倍數只支持「可能」，不能確診。",
+   "source": "UDMI 投影片 p.8、p.22"
+  },
+  {
+   "id": "q19",
+   "level": "advanced",
+   "document": "ckd",
+   "stem": "心房顫動合併 CKD，eGFR 24，未透析，決定抗凝。何者正確？",
+   "options": [
+    "現有中風與出血分數都不建議用於此 eGFR；Xa 抑制劑可優先於 VKA",
+    "應用 CHA₂DS₂-VA 決定，因其評分已納入腎功能參數；用藥首選 VKA",
+    "依 HAS-BLED 決定是否抗凝；此 eGFR 下 DOAC 全面禁用，只能用 VKA",
+    "不應抗凝，因 eGFR <30 時任何抗凝治療都已列為 Class III 不建議"
+   ],
+   "answer": 0,
+   "explanation": "eGFR <30 時現有分數預測力差，不建議使用（Class III）。eGFR 15–29 時，口服 Xa 抑制劑應考慮優先於 VKA（Class IIa, Level B1）。",
+   "source": "CKD 投影片 p.65–66"
+  },
+  {
+   "id": "q20",
+   "level": "advanced",
+   "document": "cr",
+   "stem": "復健中的病人兩天內體重增加 2 kg，靜止時沒有惡化的呼吸困難。依指引表格屬於？",
+   "options": [
+    "運動測試與訓練的禁忌",
+    "運動訓練的禁忌",
+    "運動訓練風險增加",
+    "與運動安全無關的表現"
+   ],
+   "answer": 2,
+   "explanation": "1–3 天內增加 >1.8 kg 列為風險增加，應先評估是否鬱血。若 3–5 天內運動耐受或靜止呼吸困難持續惡化，才屬訓練禁忌。",
+   "source": "CR 投影片 p.15"
+  }
+ ],
+ "map": [
+  {
+   "document": "hf",
+   "branches": [
+    {
+     "label": "分類",
+     "leaves": [
+      "HFrEF：LVEF <50%",
+      "HFpEF：LVEF ≥50% 加客觀證據",
+      "HFmrEF 已取消",
+      "Stage A–D",
+      "LVEF 改善：上升 ≥10 且 >40%"
+     ]
+    },
+    {
+     "label": "藥物",
+     "leaves": [
+      "FMT HFrEF：BB、ACE-I/ARNI/ARB、MRA、SGLT2-I",
+      "FMT HFpEF：MRA、SGLT2-I",
+      "AMT：特定族群或 IIa/IIb",
+      "至少每 1–2 週上調",
+      "改善後持續 FMT",
+      "靜脈鐵劑：症狀 I, B1；住院 IIa, B1",
+      "eGFR 會改變等級與資格"
+     ]
+    },
+    {
+     "label": "介入（GDIT）",
+     "leaves": [
+      "ICD：LVEF ≤35%，FMT ≥3 個月",
+      "MI 後 40 天內不放 ICD",
+      "CRT：看 QRS 型態與寬度",
+      "Mitral TEER 有選擇標準",
+      "QRS <130 ms 不建議 CRT"
+     ]
+    },
+    {
+     "label": "DHF",
+     "leaves": [
+      "取代 acute HF",
+      "靜脈環利尿劑",
+      "穩定後啟動 SGLT2-I",
+      "前 6 週密集上調與回診",
+      "常規鴉片類不建議"
+     ]
+    },
+    {
+     "label": "進階（Stage D）",
+     "leaves": [
+      "早期會診進階心衰竭中心",
+      "I NEED HELP",
+      "LVAD 或心臟移植",
+      "預立照護與緩和照護"
+     ]
+    },
+    {
+     "label": "避免",
+     "leaves": [
+      "NSAID 與 COX-2 抑制劑（III, B2）",
+      "懷孕：RAAS、MRA、ivabradine、SGLT2-I（III, C）",
+      "中樞型呼吸中止用 ASV（III, A）",
+      "未篩選休克用 IABP（III, B1）"
+     ]
+    }
+   ]
+  },
+  {
+   "document": "mi",
+   "branches": [
+    {
+     "label": "心肌損傷",
+     "leaves": [
+      "急性：升或降，高於性別特異上限",
+      "慢性：穩定時兩次偏高",
+      "排除分析干擾與清除率下降"
+     ]
+    },
+    {
+     "label": "原發性",
+     "leaves": [
+      "症狀或心電圖 → 可能",
+      "急性病灶或影像 → 確診",
+      "含 SCAD、栓塞、痙攣",
+      ">30 天支架或移植血管失效"
+     ]
+    },
+    {
+     "label": "次發性",
+     "leaves": [
+      "替代急性病況造成供需失衡",
+      "狹窄 ≥70%，或 ≥50% 限制血流",
+      "或新的壁運動異常",
+      "無急性冠狀動脈病灶"
+     ]
+    },
+    {
+     "label": "處置相關",
+     "leaves": [
+      "30 天內的冠狀動脈併發症",
+      "攝影或影像其一",
+      "術中或急性 MI 情境兩者都需要",
+      "手術與介入用同一標準"
+     ]
+    },
+    {
+     "label": "編碼與影像",
+     "leaves": [
+      "ICD-11 BA41 第六碼",
+      "CMR 釐清病因",
+      "V2–V3 ST 閾值依性別與年齡",
+      "資源受限地區有推定標準"
+     ]
+    }
+   ]
+  },
+  {
+   "document": "ckd",
+   "branches": [
+    {
+     "label": "Screen",
+     "leaves": [
+      "CVD 病人驗 eGFR 與 uACR",
+      "相隔 ≥3 個月確立慢性",
+      "至少每年複檢"
+     ]
+    },
+    {
+     "label": "Triage",
+     "leaves": [
+      "G3–5 用 KFRE",
+      "uACR >30 mg/mmol：極高 CVD 風險",
+      "SCORE2-Diabetes、SMART2"
+     ]
+    },
+    {
+     "label": "Address",
+     "leaves": [
+      "ACEI 或 ARB（不併用）",
+      "SGLT2-I：eGFR ≥20",
+      "Finerenone、semaglutide 有條件",
+      "eGFR <60 用 statin 方案",
+      "SBP 120–129 mmHg"
+     ]
+    },
+    {
+     "label": "Modify",
+     "leaves": [
+      "DHF：肌酸酐升至 50% 內續治",
+      "ACS：不延遲侵入性策略",
+      "AF eGFR 15–29：Xa 優先於 VKA",
+      "顯影劑：不因 CKD 延誤",
+      "透析不常規用 MRA"
+     ]
+    },
+    {
+     "label": "Plan",
+     "leaves": [
+      "eGFR <30 或腎臟替代治療：腎臟團隊參與",
+      "腎移植候選人心臟評估",
+      "以人為中心的照護"
+     ]
+    }
+   ]
+  },
+  {
+   "document": "cr",
+   "branches": [
+    {
+     "label": "適應症",
+     "leaves": [
+      "ACS/CCS：降死亡與 MI",
+      "HFrEF、HFpEF、LVAD、移植",
+      "TAVI/SAVR、ICD/CRT",
+      "AF、癌症可考慮",
+      "衰弱不是排除理由"
+     ]
+    },
+    {
+     "label": "安全",
+     "leaves": [
+      "風險增加 vs 禁忌要區分",
+      "體重 1–3 天增 >1.8 kg",
+      "新發 AF：訓練禁忌",
+      "高風險可考慮遙測"
+     ]
+    },
+    {
+     "label": "核心構面",
+     "leaves": [
+      "運動處方個人化",
+      "營養與體組成",
+      "戒菸",
+      "心理社會與性功能",
+      "藥物最佳化與衛教"
+     ]
+    },
+    {
+     "label": "模式",
+     "leaves": [
+      "中心式 I B1",
+      "遠距或混合：多為替代",
+      "無數位居家：限非高風險",
+      "不穩定：住院式"
+     ]
+    },
+    {
+     "label": "成效與參與",
+     "leaves": [
+      "PROMs 與 PREs",
+      "ICF 目標設定",
+      "自動轉介加個別討論",
+      "重返工作"
+     ]
+    }
+   ]
+  }
+ ]
+};
+/*TEACH-END*/
+</script>
+<script>
 (function(){
 "use strict";
+var E = ESCE, T = TEACH;
+var el = function(id){ return document.getElementById(id); };
+var all = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 
 /* ═══════════════ 視圖切換 ═══════════════ */
-var tabs = Array.prototype.slice.call(document.querySelectorAll(".doctab"));
+var tabs = all(".doctab");
 var views = {};
-["hf","mi","cr","ckd","src"].forEach(function(k){ views[k] = document.getElementById("view-"+k); });
-function show(k){
-  tabs.forEach(function(t){ t.setAttribute("aria-selected", String(t.dataset.view === k)); });
+tabs.forEach(function(t){ views[t.dataset.view] = el("view-" + t.dataset.view); });
+function show(k, opts){
+  if (!views[k]) k = "hf";
+  tabs.forEach(function(t){
+    var on = t.dataset.view === k;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    if (on && t.scrollIntoView) t.scrollIntoView({block:"nearest", inline:"nearest"});
+  });
   Object.keys(views).forEach(function(n){ views[n].hidden = (n !== k); });
-  if (location.hash.slice(1) !== k) history.replaceState(null,"","#"+k);
-  window.scrollTo({top:0, behavior:"auto"});
+  if (location.hash.slice(1) !== k) history.replaceState(null, "", "#" + k);
+  if (!opts || !opts.keepScroll) window.scrollTo({top:0, behavior:"auto"});
 }
-tabs.forEach(function(t){ t.addEventListener("click", function(){ show(t.dataset.view); }); });
-if (views[location.hash.slice(1)]) show(location.hash.slice(1));
+tabs.forEach(function(t, i){
+  t.addEventListener("click", function(){ show(t.dataset.view); });
+  t.addEventListener("keydown", function(ev){
+    var d = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : 0;
+    var n = -1;
+    if (d) n = (i + d + tabs.length) % tabs.length;
+    if (ev.key === "Home") n = 0;
+    if (ev.key === "End") n = tabs.length - 1;
+    if (n < 0) return;
+    ev.preventDefault(); tabs[n].focus(); show(tabs[n].dataset.view);
+  });
+});
+window.addEventListener("hashchange", function(){ show(location.hash.slice(1)); });
+show(views[location.hash.slice(1)] ? location.hash.slice(1) : "hf", {keepScroll:true});
 
 /* ═══════════════ 外觀 ═══════════════ */
-var themeBtn = document.getElementById("themeBtn");
+var themeBtn = el("themeBtn");
 var order = ["system","light","dark"], names = {system:"外觀 · 系統", light:"外觀 · 淺色", dark:"外觀 · 深色"};
 var cur = 0;
 try { var s = localStorage.getItem("esc26-theme"); if (s && order.indexOf(s) > -1) cur = order.indexOf(s); } catch(e){}
@@ -1136,459 +3012,379 @@ function applyTheme(){
   if (m === "system") document.documentElement.removeAttribute("data-theme");
   else document.documentElement.setAttribute("data-theme", m);
   themeBtn.textContent = names[m];
+  themeBtn.setAttribute("aria-label", "切換深淺色，目前：" + names[m].replace("外觀 · ", ""));
   try { localStorage.setItem("esc26-theme", m); } catch(e){}
 }
 applyTheme();
 themeBtn.addEventListener("click", function(){ cur = (cur+1) % order.length; applyTheme(); });
-document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+el("printBtn").addEventListener("click", function(){ window.print(); });
 
-/* ═══════════════ 心衰竭：治療資料 ═══════════════ */
-var AX_LO = 20, AX_HI = 65;
-
-function cond(label, fn){ return {label:label, fn:fn}; }
-var C = {
-  cong:      cond("鬱血／體液過載", function(p){ return p.cong; }),
-  iron:      cond("鐵缺乏（TSAT <20%）", function(p){ return p.iron; }),
-  sr:        cond("竇性心律", function(p){ return p.rhythm === "sr"; }),
-  hr70:      cond("心跳 >70 bpm", function(p){ return p.hr > 70; }),
-  bmi30:     cond("BMI ≥30", function(p){ return p.bmi >= 30; }),
-  black:     cond("自我認同為黑人族群", function(p){ return p.black; }),
-  sympt:     cond("有症狀（NYHA ≥II）", function(p){ return p.nyha >= 2; }),
-  fmt:       cond("已最佳化 FMT", function(p){ return p.fmt3m; }),
-  fmt3m:     cond("最佳化 FMT ≥3 個月", function(p){ return p.fmt3m; }),
-  nyha23:    cond("NYHA II 或 III", function(p){ return p.nyha === 2 || p.nyha === 3; }),
-  nyha3:     cond("NYHA III", function(p){ return p.nyha === 3; }),
-  hosp12:    cond("過去 12 個月曾因心衰竭住院", function(p){ return p.hosp12; }),
-  qrs:       cond("QRS ≥130 ms", function(p){ return p.qrs >= 130; }),
-  as:        cond("重度主動脈瓣狹窄", function(p){ return p.as; }),
-  mr:        cond("持續的重度次發性二尖瓣逆流", function(p){ return p.mr; }),
-  adv:       cond("進階心衰竭（Stage D）", function(p){ return p.adv; }),
-  esrd:      cond("末期腎病合併頑固性容積過載", function(p){ return p.esrd; }),
-  shock:     cond("心因性休克", function(p){ return p.shock; }),
-  cad:       cond("阻塞性多血管冠狀動脈疾病", function(p){ return p.cad; }),
-  angina:    cond("最佳治療下仍持續心絞痛", function(p){ return p.angina; }),
-  af:        cond("心房顫動", function(p){ return p.rhythm === "af"; }),
-  osa:       cond("以阻塞型為主的睡眠呼吸障礙", function(p){ return p.sdb === "osa"; }),
-  amyl:      cond("疑似心臟類澱粉沉積症", function(p){ return p.amyl; })
-};
-
-var RX = [
-/* ── FMT ── */
-{g:"FMT", n:"ACE-I / ARNI 或 ARB", zh:"", cls:"c1", cl:"I", loe:"A", lo:20, hi:50, c:[],
- ev:"41% 到 49% 沒有專屬試驗，靠次族群外推。", prov:"f"},
-{g:"FMT", n:"Beta-blocker", zh:"乙型阻斷劑", cls:"c1", cl:"I", loe:"A", lo:20, hi:50, c:[],
- ev:"靠個別病人資料統合分析外推到 50%。", prov:"f"},
-{g:"FMT", n:"SGLT2-I", zh:"", cls:"c1", cl:"I", loe:"A", lo:20, hi:65, c:[],
- ev:"dapagliflozin 與 empagliflozin。主要複合終點跨全 LVEF 域，心血管死亡的效益只在 HFrEF。", prov:"f"},
-{g:"FMT", n:"MRA", zh:"礦物皮質素受體拮抗劑", cls:"c1", cl:"I", loe:"A", lo:20, hi:65, c:[],
- ev:"2026 升級為<b>不論 LVEF</b> 皆 Class I。HFrEF 用類固醇型 sMRA；HFpEF 可用 sMRA 或非類固醇型 nsMRA。LVEF >40% 的證據來自 FINEARTS-HF 與 TOPCAT 的合併統合分析。", prov:"v"},
-
-/* ── AMT ── */
-{g:"AMT", n:"Loop diuretic", zh:"環利尿劑", cls:"c1", cl:"I", loe:"A", lo:20, hi:65, c:[C.cong],
- ev:"從未有足夠檢定力的試驗，因臨床有效性明確而直接給 level A。", prov:"f"},
-{g:"AMT", n:"Vaccination", zh:"疫苗接種", cls:"c2a", cl:"IIa", loe:"—", lo:20, hi:65, c:[],
- ev:"流感與肺炎鏈球菌，降低感染相關併發症。", prov:"f"},
-{g:"AMT", n:"IV iron", zh:"靜脈鐵劑", cls:"c2a", cl:"IIa", loe:"—", lo:20, hi:45, c:[C.iron],
- ev:"試驗收案 LVEF <40% 到 45%；判定看 TSAT <20%。2021／2023 版的 ferritin 數值門檻在 2026 版未經確認，本站不採用。", prov:"f"},
-{g:"AMT", n:"Ivabradine", zh:"", cls:"c2a", cl:"IIa", loe:"—", lo:20, hi:35, c:[C.sr, C.hr70],
- ev:"SHIFT：竇性心律、HR >70、LVEF ≤35%。", prov:"f"},
-{g:"AMT", n:"Digoxin 或 digitoxin", zh:"毛地黃", cls:"c2a", cl:"IIa", loe:"B1", lo:20, hi:40, c:[C.sympt, C.fmt],
- ev:"2026 由 IIb 升級為 IIa。原文：有症狀的 HFrEF、LVEF ≤40%、已在最佳化 FMT 之下，用以降低心衰竭住院風險。DIG 與 DIGIT-HF：降住院、不降死亡。", prov:"v"},
-{g:"AMT", n:"Hydralazine / ISDN", zh:"", cls:"c2a", cl:"IIa", loe:"—", lo:20, hi:40, c:[C.black],
- ev:"僅自我認同為黑人的族群，單一小型試驗。", prov:"f"},
-{g:"AMT", n:"Semaglutide 或 tirzepatide", zh:"GLP-1 類", cls:"c2a", cl:"IIa", loe:"B1", lo:45, hi:65, c:[C.sympt, C.bmi30],
- ev:"原文：有症狀的心衰竭、LVEF ≥45%、BMI ≥30 kg/m²，<b>不論是否有糖尿病</b>，用以減重並改善運動能力與生活品質。", prov:"v"},
-{g:"AMT", n:"ACE-I / ARNI 或 ARB（HFpEF）", zh:"", cls:"c2b", cl:"IIb", loe:"C", lo:50, hi:65, c:[C.sympt],
- ev:"2026 新增。統合分析的效益止於 LVEF 約 60% 到 65%。", prov:"v"},
-{g:"AMT", n:"Vericiguat", zh:"", cls:"c2b", cl:"IIb", loe:"B1", lo:20, hi:45, c:[C.sympt, C.fmt],
- ev:"原文：有症狀的 HFrEF、LVEF <45%、已在最佳化 FMT 之下。VICTORIA 陽性、VICTOR 中性。", prov:"v"},
-{g:"AMT", n:"TTR silencer 或 stabilizer", zh:"vutrisiran／tafamidis／acoramidis", cls:"c1", cl:"I", loe:"A", lo:20, hi:65, c:[C.amyl], noChart:true,
- ev:"2026 修訂：變異型或野生型 transthyretin 心臟類澱粉沉積症、NYHA I–III（2021 版僅 tafamidis、NYHA I–II）。先做血清與尿液免疫固定電泳、血清游離輕鏈、DPD/PYP/HMDP 骨骼掃描（Class I）。", prov:"v"},
-
-/* ── GDIT ── */
-{g:"GDIT", n:"SAVR 或 TAVI", zh:"主動脈瓣置換／導管置放", cls:"c1", cl:"I", loe:"B1", lo:20, hi:65, c:[C.as],
- ev:"重度主動脈瓣狹窄合併心衰竭，用以改善症狀並降低死亡風險。適應症來自瓣膜疾病本身。", prov:"v"},
-{g:"GDIT", n:"TEER", zh:"經導管緣對緣修補", cls:"c1", cl:"I", loe:"B1", lo:20, hi:50, c:[C.mr, C.fmt],
- ev:"2026 由 IIa 升級為 <b>Class I</b>。血行動力學穩定、有症狀的 HFrEF，在最佳化 FMT（必要時加 CRT）後仍有重度次發性二尖瓣逆流，且符合特定臨床與超音波條件。中央插圖：LVEF 20 到 50%、LVESD ≤70 mm。", prov:"v"},
-{g:"GDIT", n:"Heart transplantation", zh:"心臟移植", cls:"c1", cl:"I", loe:"—", lo:20, hi:65, c:[C.adv],
- ev:"以進階心衰竭的臨床條件為準，不以 LVEF 劃線。", prov:"f"},
-{g:"GDIT", n:"LVAD", zh:"左心室輔助裝置", cls:"c1", cl:"I", loe:"C", lo:20, hi:40, c:[C.adv, C.fmt],
- ev:"2026 由 IIa 升級為 <b>Class I</b>。進階 HFrEF、在 FMT 與 GDIT 之後仍持續，作為 BTT／BTC／BTR 或最終治療。另有血行動力學條件。", prov:"v"},
-{g:"GDIT", n:"ICD", zh:"植入式心律去顫器", cls:"c1", cl:"I", loe:"—", lo:20, hi:35, c:[C.nyha23, C.fmt3m],
- ev:"NYHA II／III、LVEF ≤35%、已接受 FMT ≥3 個月；<b>非缺血性病因降為 IIa</b>。2026 完整條文未取得。", prov:"f"},
-{g:"GDIT", n:"CRT", zh:"心臟再同步治療", cls:"c1", cl:"I", loe:"—", lo:20, hi:35, c:[C.qrs],
- ev:"LVEF ≤35%；等級隨 QRS 寬度與是否 LBBB 而變。2026 新增：LBBB ≥150 ms、LVEF ≤35% 的有症狀 HFrEF，可同時啟動 FMT 與規劃 CRT（IIb, C）。高度房室阻斷的 CRT 相對右心室節律由 2021 的 Class I <b>下修為 IIa, B1</b>。", prov:"f"},
-{g:"GDIT", n:"AF ablation", zh:"心房顫動燒灼", cls:"c2a", cl:"IIa", loe:"C", lo:20, hi:50, c:[C.af],
- ev:"原文：有症狀的心房顫動合併 HFrEF 的<b>選定</b>病人，用以改善生活品質並降低住院或死亡風險。中央插圖限：高負荷、病程 <1 年、因果關係明確。", prov:"v"},
-{g:"GDIT", n:"AV node ablation", zh:"房室結燒灼", cls:"c2a", cl:"IIa", loe:"B1", lo:20, hi:65, c:[C.af],
- ev:"2026 新增：症狀嚴重的永久性心房顫動、心跳控制不佳或藥物無效且曾有 ≥1 次心衰竭住院，<b>合併 CRT</b>。原始試驗收的是不分 LVEF 的永久性心房顫動。", prov:"v"},
-{g:"GDIT", n:"Kidney replacement therapy", zh:"腎臟替代治療", cls:"c2a", cl:"IIa", loe:"—", lo:20, hi:65, c:[C.esrd],
- ev:"頑固性容積過載合併末期腎衰竭，目的是改善症狀。", prov:"f"},
-{g:"GDIT", n:"Temporary MCS", zh:"暫時性機械循環支持", cls:"c2a", cl:"IIa", loe:"—", lo:20, hi:40, c:[C.shock],
- ev:"心因性休克，作為橋接恢復或決策。2026 新增：ST 上升型心肌梗塞造成、左心室收縮功能不良且無缺氧性腦損傷風險的<b>選定</b>病人，可考慮微軸流幫浦（IIa, B1）；心肌梗塞機械性併發症作為橋接（IIa, C）。潛在候選者應由多專科 <b>Shock Team</b> 決定裝置（I, C）。", prov:"v"},
-{g:"GDIT", n:"CABG", zh:"冠狀動脈繞道手術", cls:"c2a", cl:"IIa", loe:"—", lo:20, hi:35, c:[C.cad],
- ev:"多血管病變；STICH 與 STICHES 是唯一支撐。", prov:"f"},
-{g:"GDIT", n:"冠狀動脈血管重建（緩解心絞痛）", zh:"", cls:"c1", cl:"I", loe:"C", lo:20, hi:65, c:[C.cad, C.angina], noChart:true,
- ev:"2026 由 IIa 升級為 <b>Class I</b>。心衰竭合併阻塞性冠狀動脈疾病，在心衰竭 FMT 與抗心絞痛藥物之下仍持續心絞痛者，用以緩解症狀。", prov:"v"},
-{g:"GDIT", n:"Adaptive servo-ventilation", zh:"適應性伺服通氣", cls:"c2b", cl:"IIb", loe:"C", lo:20, hi:65, c:[C.osa],
- ev:"2026 新增：HFrEF 合併<b>以阻塞型為主</b>的睡眠呼吸中止，用以改善睡眠品質、生活品質與症狀。以中樞型為主的 HFrEF 是 Class III 不建議。", prov:"v"},
-
-/* ── 額外照護 ── */
-{g:"ADD", n:"Rehabilitation / exercise", zh:"心臟復健與運動訓練", cls:"c1", cl:"I", loe:"B1", lo:20, hi:65, c:[],
- ev:"2026 新增兩條 Class I：個別化運動訓練在心臟復健架構<b>之內</b>（B1）與<b>之外</b>（B2）都是 Class I。LVAD 病人的心臟復健亦為 I, B1；失代償性心衰竭在安全前提下盡早開始為 IIa, B1。", prov:"v"},
-{g:"ADD", n:"Telemonitoring", zh:"遠距監測", cls:"c2a", cl:"IIa", loe:"B1", lo:20, hi:65, c:[C.nyha3, C.hosp12],
- ev:"2026 由 IIb, B 升級為 <b>IIa, B1</b>，並收窄為肺動脈壓導引監測、限 NYHA III 且過去 12 個月曾因心衰竭住院。", prov:"v"}
-];
-
-var GROUPS = [
-  {k:"FMT",  t:"基礎藥物治療", a:"FMT",  d:"foundational medical therapy — 一般族群 Class I，且有改善預後或死亡的證據。原文另有兩條 Class I：<b>至少每 1–2 週上調一次劑量</b>直到達成試驗中證實有效的目標劑量；以及<b>以最高耐受劑量持續下去</b>，包括已無症狀或 LVEF 改善的病人。"},
-  {k:"AMT",  t:"附加藥物治療", a:"AMT",  d:"additional medical therapy — Class IIa 或 IIb，或雖為 Class I 但只改善症狀與生活品質、或只在特定族群有效。"},
-  {k:"GDIT", t:"介入治療",     a:"GDIT", d:"guideline-directed interventional therapy — 植入式裝置、手術與導管處置。"},
-  {k:"ADD",  t:"額外照護",     a:"",     d:"全體適用，但最常被略過的兩條。"}
-];
-
-/* ═══════════════ 讀取參數 ═══════════════ */
-var el = function(id){ return document.getElementById(id); };
+/* ═══════════════ 心衰竭 ═══════════════ */
+var AX_LO = 20, AX_HI = 65, LEAD = 182;
 var segState = {nyha:2, rhythm:"sr"};
-function initSeg(id){
-  var box = el(id);
-  box.addEventListener("click", function(e){
+var NUMS = {hr:[30,250,"心跳"], qrs:[60,260,"QRS"], bmi:[12,70,"BMI"], egfr:[1,150,"eGFR"]};
+var CHECKS = ["lbbb","avb","fmt3m","improved","recentMI","cong","iron","black","as","mr","cad","angina","adv","shock","esrd","dial","hosp12","afPerm","amyl","attr","preg"];
+
+function setSeg(id, v){
+  segState[id] = v;
+  all("#" + id + " button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.v === String(v))); });
+}
+["nyha","rhythm"].forEach(function(id){
+  el(id).addEventListener("click", function(e){
     var b = e.target.closest("button"); if (!b) return;
-    Array.prototype.forEach.call(box.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", String(x === b)); });
-    segState[id] = (id === "nyha") ? parseInt(b.dataset.v,10) : b.dataset.v;
+    setSeg(id, id === "nyha" ? parseInt(b.dataset.v, 10) : b.dataset.v);
     render();
   });
+});
+function readNums(){
+  var out = {}, warn = [];
+  Object.keys(NUMS).forEach(function(id){
+    var n = NUMS[id], c = E.checkNum(el(id).value, n[0], n[1]);
+    out[id] = c.v;
+    var bad = c.st === "range" || c.st === "bad";
+    el(id).classList.toggle("bad", bad);
+    el(id).setAttribute("aria-invalid", String(bad));
+    if (bad) warn.push(n[2] + " 超出 " + n[0] + "–" + n[1] + "，已視為未填");
+    else if (c.st === "blank") warn.push(n[2] + " 未填");
+  });
+  out._warn = warn;
+  return out;
 }
-initSeg("nyha"); initSeg("rhythm");
-
 function params(){
-  return {
-    lvef: +el("lvef").value,
-    nyha: segState.nyha,
-    rhythm: segState.rhythm,
-    hr: +el("hr").value || 0,
-    qrs: +el("qrs").value || 0,
-    bmi: +el("bmi").value || 0,
-    egfr: +el("egfr").value || 0,
-    lbbb: el("lbbb").checked,
-    fmt3m: el("fmt3m").checked,
-    cong: el("cong").checked,
-    iron: el("iron").checked,
-    black: el("black").checked,
-    as: el("as").checked,
-    mr: el("mr").checked,
-    cad: el("cad").checked,
-    angina: el("angina").checked,
-    adv: el("adv").checked,
-    shock: el("shock").checked,
-    esrd: el("esrd").checked,
-    hosp12: el("hosp12").checked,
-    amyl: el("amyl").checked,
-    sdb: el("sdb").value,
-    preg: el("preg").checked
-  };
+  var n = readNums();
+  var p = {lvef:+el("lvef").value, nyha:segState.nyha, rhythm:segState.rhythm, hr:n.hr, qrs:n.qrs, bmi:n.bmi, egfr:n.egfr,
+    etio:el("etio").value, sdb:el("sdb").value, _warn:n._warn};
+  CHECKS.forEach(function(k){ p[k] = el(k).checked; });
+  return p;
 }
-
-var PREG_BLOCK = {"ACE-I / ARNI 或 ARB":1, "MRA":1, "SGLT2-I":1, "Ivabradine":1, "ACE-I / ARNI 或 ARB（HFpEF）":1};
-
-function evaluate(rx, p){
-  if (p.preg && PREG_BLOCK[rx.n]) return {s:"no", miss:[], note:"懷孕期間不建議 — ACE-I、ARB、ARNI、MRA、ivabradine 與 SGLT2-I 因胎兒毒性或致畸性風險而不建議使用（Class III, Level C）。"};
-  if (rx.n === "Adaptive servo-ventilation" && p.sdb === "csa")
-    return {s:"no", miss:[], note:"以中樞型睡眠呼吸中止為主的 HFrEF：Class III 不建議。"};
-  var inRange = !rx.noChart ? (p.lvef >= rx.lo && p.lvef <= rx.hi) : true;
-  if (rx.noChart) inRange = true;
-  if (!inRange) return {s:"off", miss:[]};
-  var miss = rx.c.filter(function(c){ return !c.fn(p); }).map(function(c){ return c.label; });
-  return {s: miss.length ? "cond" : "on", miss:miss};
-}
-
-/* ═══════════════ 渲染結果 ═══════════════ */
 var STATE_TXT = {on:"建議", cond:"條件未滿足", off:"不適用", no:"不建議"};
+var ORD = {on:0, cond:1, no:2, off:3}, CORD = {I:0, IIa:1, IIb:2, III:3};
 
 function render(){
   var p = params();
   el("lvefOut").textContent = p.lvef;
-  var phen = p.lvef < 50 ? "HFrEF" : "HFpEF";
+  var phen = E.phenotype(p);
   el("phenOut").textContent = phen;
-
-  var counts = {on:0, cond:0, off:0, no:0};
-  var out = [];
-
-  GROUPS.forEach(function(g){
-    var items = RX.filter(function(r){ return r.g === g.k; }).map(function(r){
-      var e = evaluate(r, p); counts[e.s]++; return {r:r, e:e};
+  el("lvef").setAttribute("aria-valuetext", p.lvef + "%，" + phen);
+  var counts = {on:0, cond:0, off:0, no:0}, out = [];
+  E.GROUPS.forEach(function(g){
+    var items = E.RX.filter(function(r){ return r.g === g.k; }).map(function(r){
+      var e = E.evaluate(r, p); counts[e.s]++; return {r:r, e:e};
     });
     items.sort(function(a,b){
-      var ord = {on:0, cond:1, no:2, off:3};
-      if (ord[a.e.s] !== ord[b.e.s]) return ord[a.e.s] - ord[b.e.s];
-      var cord = {c1:0, c2a:1, c2b:2};
-      return cord[a.r.cls] - cord[b.r.cls];
+      if (ORD[a.e.s] !== ORD[b.e.s]) return ORD[a.e.s] - ORD[b.e.s];
+      return CORD[a.e.cl] - CORD[b.e.cl];
     });
     var nOn = items.filter(function(i){ return i.e.s === "on"; }).length;
-    var h = '<div class="res-group"><div class="res-hd"><h4>' + g.t + '</h4>' +
+    out.push('<div class="res-group"><div class="res-hd"><h4>' + g.t + '</h4>' +
       (g.a ? '<span class="abbr">' + g.a + '</span>' : '') +
       '<span class="cnt">' + nOn + ' / ' + items.length + ' 適用</span>' +
-      '<span class="desc">' + g.d + '</span></div>';
-    h += items.map(row).join("");
-    h += '</div>';
-    out.push(h);
+      '<span class="desc">' + g.d + '</span></div>' + items.map(row).join("") + '</div>');
   });
   el("results").innerHTML = out.join("");
-
   el("tiles").innerHTML =
     tile("t1","建議", counts.on, "條件皆滿足") +
-    tile("t2","條件未滿足", counts.cond, "LVEF 在範圍內，但缺條件") +
-    tile("","不適用", counts.off, "LVEF 在色帶之外") +
-    tile("t3","不建議", counts.no, "Class III 或明確禁忌") +
-    tile("","表現型", phen, "LVEF " + p.lvef + "%");
-
+    tile("t2","條件未滿足", counts.cond, "看每列的「尚缺」") +
+    tile("","不適用", counts.off, "LVEF 不在範圍") +
+    tile("t3","不建議", counts.no, "Class III") +
+    tile("","表現型", phen.split("，")[0], "LVEF " + p.lvef + "%");
   renderAlerts(p);
   renderChart(p);
 }
-
-function tile(c,k,v,m){
-  return '<div class="tile ' + c + '"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="m">' + m + '</div></div>';
-}
-
+function tile(c,k,v,m){ return '<div class="tile ' + c + '"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="m">' + m + '</div></div>'; }
 function row(it){
   var r = it.r, e = it.e;
-  var pv = {v:['prov v','原文已確認'], f:['prov f','中央插圖'], u:['prov u','未取得原文確認']}[r.prov];
+  var pv = {v:['prov v','原文已確認'], f:['prov f','中央插圖'], u:['prov u','未取得原文確認'], s:['prov s', r.src || '官方投影片']}[r.prov];
   var h = '<div class="rx ' + e.s + '">';
   h += '<div class="rx-state">' + STATE_TXT[e.s] + '</div>';
   h += '<div class="rx-name">' + r.n + (r.zh ? '<span class="zh">' + r.zh + '</span>' : '') + '</div>';
-  h += '<div class="rx-tags"><span class="pill ' + r.cls + '">Class ' + r.cl + '</span>' +
-       (r.loe && r.loe !== "—" ? '<span class="pill loe">' + r.loe + '</span>' : '') + '</div>';
+  h += '<div class="rx-tags"><span class="pill ' + e.cls + '">Class ' + e.cl + '</span>' + (e.loe ? '<span class="pill loe">' + e.loe + '</span>' : '') + '</div>';
   h += '<div class="rx-body">';
-  if (e.s === "off") h += '<div class="rx-range">色帶範圍 LVEF ' + r.lo + '–' + r.hi + '%　目前不在範圍內</div>';
+  if (e.s === "off") h += '<div class="rx-range">適用範圍 LVEF ' + rangeTxt(r) + '，目前不在範圍內</div>';
   if (e.s === "cond") h += '<div class="rx-miss">尚缺：' + e.miss.join('、') + '</div>';
   if (e.s === "on" && r.c.length) h += '<div class="rx-why">已滿足：' + r.c.map(function(c){ return c.label; }).join('、') + '</div>';
-  if (e.note) h += '<div class="rx-miss">' + e.note + '</div>';
-  h += '<div class="rx-ev">' + r.ev + '　<span class="' + pv[0] + '">' + pv[1] + '</span></div>';
-  h += '</div></div>';
-  return h;
+  e.notes.forEach(function(n){ h += '<div class="rx-note">' + n + '</div>'; });
+  h += '<div class="rx-ev">' + r.ev + ' <span class="' + pv[0] + '">' + pv[1] + '</span></div>';
+  return h + '</div></div>';
 }
-
-function alertBox(kind, title, body){
-  var ic = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.6v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="11" r=".85" fill="currentColor"/></svg>';
-  return '<div class="alert ' + kind + '">' + ic + '<div><b>' + title + '</b>' + body + '</div></div>';
+function rangeTxt(r){
+  var open = r.lo <= 20 && !r.strictLo;
+  if (r.hi >= 65) return "≥" + r.lo + "%";
+  var hi = (r.hiLt ? "<" : "≤") + r.hi + "%";
+  return open ? hi : r.lo + "–" + r.hi + "%";
 }
-
+var IC = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.6v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="11" r=".85" fill="currentColor"/></svg>';
+function alertBox(kind, title, body){ return '<div class="alert ' + kind + '">' + IC + '<div><b>' + title + '</b>' + body + '</div></div>'; }
 function renderAlerts(p){
   var a = [];
+  if (p._warn.length) a.push(alertBox("warn", "資料未完整", p._warn.join("；") + "。依賴這些欄位的條件會顯示為未滿足，eGFR 未填時不套用腎功能規則。"));
   if (p.preg) a.push(alertBox("", "懷孕：Class III（Level C）",
-    "ACE-I、ARB、ARNI、MRA、ivabradine 與 SGLT2-I 因胎兒毒性或致畸性風險而<b>不建議</b>於懷孕期間使用。2026 新增 Class I：孕前照護與諮詢；並將非選擇性乙型阻斷劑<b>換成 beta-1 選擇性</b>製劑。"));
+    "ACE-I、ARB、ARNI、MRA、ivabradine 與 SGLT2-I 因胎兒毒性或致畸風險不建議。孕前照護與諮詢 I, C；非選擇性乙型阻斷劑換成 beta-1 選擇性 I, C。"));
   if (p.shock) a.push(alertBox("", "心因性休克：兩條 Class III（Level B1）",
-    "<b>主動脈內氣球幫浦（IABP）不建議</b>用於未經選擇的心因性休克病人——缺乏效益。<b>暫時性機械循環支持不建議</b>用於未經選擇、由急性心肌梗塞造成的心因性休克病人——有致害風險。裝置選擇應由多專科 Shock Team 決定（Class I, C）。"));
-  if (p.sdb === "csa") a.push(alertBox("", "以中樞型為主的睡眠呼吸中止",
-    "HFrEF 合併<b>以中樞型為主</b>的睡眠呼吸中止使用適應性伺服通氣是 <b>Class III</b> 不建議。本頁的 ASV 建議僅適用於以阻塞型為主者。"));
-  if (p.lvef >= 50 && p.fmt3m) a.push(alertBox("info", "LVEF 已改善的病人不會從圖上消失",
-    "Class I：<b>以最高耐受劑量持續 FMT</b>，包括已無症狀或 LVEF 改善者。僅在高度選定、功能已正常化的無症狀病人，才可考慮逐步停藥（IIb, C）——TRED-HF 顯示停藥後 6 個月內約有 40% 復發。"));
+    "未經選擇的心因性休克不建議 IABP（缺乏效果）；未經選擇的急性心肌梗塞休克不建議暫時性 MCS（有致害風險）。裝置選擇由多專科 Shock Team 決定（I, C）。"));
+  if (p.sdb === "csa" && p.lvef < 50) a.push(alertBox("", "以中樞型為主的睡眠呼吸中止",
+    "HFrEF 合併以中樞型為主的睡眠呼吸中止，適應性伺服通氣為 Class III, A，會增加心血管與全因死亡。"));
+  if (p.improved) a.push(alertBox("info", "LVEF 已改善",
+    "以最高耐受劑量持續 FMT（I, C）。只有無症狀、左心室功能與容積及利鈉肽完全正常、可逆病因已治療的高度選定病人，才可考慮在密切監測下逐步停藥（IIb, C）。TRED-HF 停藥組 6 個月內 44%（11/25）復發，Kaplan-Meier 估計 45.7%；對照組同期 0%，交叉停藥後 6 個月為 36.0%（指引敘述寫 40%）。指引同時提到 CATHEDRAL-HF 小型試驗未見復發增加（停藥不含 carvedilol），結論是目前沒有穩固證據可認定已經治癒。"));
   if (!p.fmt3m) a.push(alertBox("warn", "尚未達最佳化 FMT",
-    "ICD、TEER、LVAD、digoxin 與 vericiguat 都以「已在最佳化 FMT 之下」為前提。Class I：<b>至少每 1–2 週上調一次劑量</b>，依症狀、生命徵象與檢驗結果調整，直到達成試驗中證實有效的目標劑量。"));
-  if (p.amyl) a.push(alertBox("info", "疑似心臟類澱粉沉積症",
-    "Class I：先做<b>血清與尿液免疫固定電泳、血清游離輕鏈檢測，以及 DPD／PYP／HMDP 骨骼掃描</b>。確立為變異型或野生型 ATTR 且 NYHA I–III 者，TTR silencer（vutrisiran）或 stabilizer（tafamidis、acoramidis）為 Class I, Level A。"));
-  if (p.egfr > 0 && p.egfr < 60) a.push(alertBox("info", "eGFR <60：切換到心腎指引",
-    "2026 心腎指引的核心建議是<b>所有心血管疾病病人都應以 eGFR 與 uACR 篩檢慢性腎臟病</b>（Class I）。慢性心衰竭合併慢性腎臟病：不論 LVEF 都使用 SGLT2 抑制劑。詳見「心血管與慢性腎臟病」分頁。"));
+    "ICD、TEER、LVAD、digoxin、vericiguat 與 ivabradine 都以最佳化 FMT 為前提。至少每 1–2 週上調一次，依症狀、生命徵象與檢驗調整（I, C）。"));
+  if (p.amyl && !p.attr) a.push(alertBox("info", "疑似心臟類澱粉沉積症",
+    "先做血清與尿液免疫固定電泳、血清游離輕鏈，以及 DPD／PYP／HMDP 骨骼掃描（I, B）。確診 ATTR 才進入 TTR 治療，請勾選「已確診」。"));
+  if (p.egfr != null && p.egfr < 60) a.push(alertBox("info", "eGFR <60：已套用心腎指引的門檻",
+    "上方列表已依 eGFR 調整等級或標示未滿足。肌酸酐上升不一定要停藥：仍鬱血且利尿反應良好時，肌酸酐上升 50% 內應繼續去鬱血（I, C）。詳見「心血管與慢性腎臟病」分頁。"));
   el("alerts").innerHTML = a.join("");
 }
-
-/* ═══════════════ LVEF 軸線圖 ═══════════════ */
 function pct(v){ return ((Math.min(Math.max(v, AX_LO), AX_HI) - AX_LO) / (AX_HI - AX_LO)) * 100; }
-
 function axisHTML(bottom){
-  var ticks = [20,25,30,35,40,45,50,55,60,65];
   var h = '<div class="chart-axis' + (bottom ? ' bottom' : '') + '"><div class="axis-caption">LVEF (%)</div><div class="axis-track">';
   if (!bottom){
     h += '<div class="phen-band" style="left:0; width:' + pct(50) + '%">HFrEF &lt;50%</div>';
     h += '<div class="phen-band" style="left:' + pct(50) + '%; right:0">HFpEF ≥50%</div>';
   }
-  ticks.forEach(function(t){
+  [20,25,30,35,40,45,50,55,60,65].forEach(function(t){
     h += '<div class="axis-tick' + (t === 50 ? ' major' : '') + '" style="left:' + pct(t) + '%">' + t + '</div>';
   });
   return h + '</div></div>';
 }
-
 function renderChart(p){
   var h = axisHTML(false);
-
-  GROUPS.forEach(function(g){
-    var items = RX.filter(function(r){ return r.g === g.k && !r.noChart; });
+  E.GROUPS.forEach(function(g){
+    var items = E.RX.filter(function(r){ return r.g === g.k && !r.noChart; });
     if (!items.length) return;
     h += '<div class="chart-sec"><span class="t">' + g.t + '</span>' + (g.a ? '<span class="a">' + g.a + '</span>' : '') + '</div>';
     items.forEach(function(r){
-      var e = evaluate(r, p);
-      var dim = (e.s === "off" || e.s === "no") ? "opacity:.34;" : "";
+      var e = E.evaluate(r, p);
+      var dim = (e.s === "off" || e.s === "no") ? "opacity:.38;" : "";
       h += '<div class="chart-row" style="' + dim + '">';
       h += '<div class="chart-lab">' + r.n + (r.zh ? '<span class="zh">' + r.zh + '</span>' : '') + '</div>';
-      h += '<div class="chart-track"><div class="chart-bar ' + r.cls + '" style="left:' + pct(r.lo) + '%; width:' + (pct(r.hi) - pct(r.lo)) + '%">' + r.cl + '</div></div>';
+      h += '<div class="chart-track"><div class="chart-bar ' + E.CLS[r.cl] + (r.fade ? ' fade' : '') + '" style="left:' + pct(r.lo) + '%; width:' + (pct(r.hi) - pct(r.lo)) + '%">' + (r.band || r.cl) + '</div></div>';
       h += '</div>';
     });
   });
-
   h += axisHTML(true);
-
   var c = el("chart");
   c.style.setProperty("--labw", "168px");
   c.innerHTML = h;
-
-  // cursor + 50% divider, positioned over the track column only
-  var lead = 168 + 14;
-  var cur = document.createElement("div");
-  cur.className = "chart-cursor";
-  cur.setAttribute("data-v", p.lvef + "%");
-  cur.style.left = "calc(" + lead + "px + (100% - " + lead + "px) * " + (pct(p.lvef)/100) + ")";
-  c.appendChild(cur);
+  var cu = document.createElement("div");
+  cu.className = "chart-cursor";
+  cu.setAttribute("data-v", p.lvef + "%");
+  cu.style.left = "calc(" + LEAD + "px + (100% - " + LEAD + "px) * " + (pct(p.lvef)/100) + ")";
+  c.appendChild(cu);
   var d50 = document.createElement("div");
   d50.className = "chart-50";
-  d50.style.left = "calc(" + lead + "px + (100% - " + lead + "px) * " + (pct(50)/100) + ")";
+  d50.style.left = "calc(" + LEAD + "px + (100% - " + LEAD + "px) * " + (pct(50)/100) + ")";
   c.appendChild(d50);
 }
-
-/* 監聽 */
-["lvef","hr","qrs","bmi","egfr","sdb"].forEach(function(id){ el(id).addEventListener("input", render); });
-Array.prototype.forEach.call(document.querySelectorAll("#view-hf input[type=checkbox]"), function(x){ x.addEventListener("change", render); });
-el("resetBtn").addEventListener("click", function(){
-  el("lvef").value = 35; el("hr").value = 78; el("qrs").value = 100; el("bmi").value = 26; el("egfr").value = 70;
-  el("sdb").value = "none";
-  Array.prototype.forEach.call(document.querySelectorAll("#view-hf input[type=checkbox]"), function(x){
-    x.checked = (x.id === "fmt3m" || x.id === "cong");
-  });
-  segState.nyha = 2; segState.rhythm = "sr";
-  Array.prototype.forEach.call(document.querySelectorAll("#nyha button"), function(b){ b.setAttribute("aria-pressed", String(b.dataset.v === "2")); });
-  Array.prototype.forEach.call(document.querySelectorAll("#rhythm button"), function(b){ b.setAttribute("aria-pressed", String(b.dataset.v === "sr")); });
+function fillHF(v){
+  el("lvef").value = v.lvef;
+  ["hr","qrs","bmi","egfr"].forEach(function(id){ el(id).value = v[id] == null ? "" : v[id]; });
+  el("etio").value = v.etio; el("sdb").value = v.sdb;
+  CHECKS.forEach(function(k){ el(k).checked = !!v[k]; });
+  setSeg("nyha", v.nyha); setSeg("rhythm", v.rhythm);
   render();
-});
+}
+["lvef","hr","qrs","bmi","egfr","sdb","etio"].forEach(function(id){ el(id).addEventListener("input", render); });
+CHECKS.forEach(function(id){ el(id).addEventListener("change", function(){ if (id === "attr" && el("attr").checked) el("amyl").checked = false; render(); }); });
+el("resetBtn").addEventListener("click", function(){ fillHF(E.hfDefaults()); hideDemo("Hf"); });
+setSeg("nyha", 2); setSeg("rhythm", "sr");
 render();
-window.addEventListener("resize", function(){ renderChart(params()); });
 
 /* ═══════════════ 心肌梗塞分類器 ═══════════════ */
-var miIds = ["miInjury","miSetting","miIsch","miAngio","miWma","miComp","miIndex"];
+var MI_IDS = ["miInjury","miSetting","miIsch","miKnownCad","miAngio","miWma","miComp","miIndex"];
 function miParams(){
-  return {
-    injury: el("miInjury").checked,
-    setting: el("miSetting").value,
-    isch: el("miIsch").checked,
-    angio: el("miAngio").value,
-    wma: el("miWma").checked,
-    comp: el("miComp").checked,
-    index: el("miIndex").checked
-  };
+  return {injury:el("miInjury").checked, setting:el("miSetting").value, isch:el("miIsch").checked, knownCad:el("miKnownCad").checked,
+    angio:el("miAngio").value, wma:el("miWma").value, comp:el("miComp").checked, index:el("miIndex").checked};
 }
-function step(k, txt){ return '<div class="mi-step ' + k + '"><span class="ic">' + (k === "y" ? "✓" : k === "n" ? "✕" : "?") + '</span><div>' + txt + '</div></div>'; }
-
 function miRender(){
-  var m = miParams();
-  el("miProcGrp").style.opacity = (m.setting === "proc") ? "1" : ".45";
-  var verdict, zh, kind, steps = [];
-
-  if (!m.injury){
-    verdict = "不是心肌梗塞"; zh = "未達急性心肌損傷的條件"; kind = "n";
-    steps.push(step("n", "急性心肌損傷的定義是：心肌旋轉蛋白 I 或 T 有<b>上升與／或下降</b>，且至少一個數值高於<b>性別特異性</b>第 99 百分位上限。未滿足此條件即不構成心肌梗塞。"));
-    steps.push(step("q", "若心肌旋轉蛋白持續升高而<b>無</b>上升／下降的變化型態，應考慮<b>慢性心肌損傷</b>（原文 §6.2 與 Box 2 未能取得，本站不列出其條件）。"));
-  } else {
-    steps.push(step("y", "符合急性心肌損傷。原文：「當證實由缺血造成時，急性心肌損傷即是心肌梗塞的標誌。」但心肌旋轉蛋白<b>不指明病因</b>——許多疾病會造成非缺血性的急性心肌損傷。"));
-
-    if (m.setting === "proc"){
-      var need = m.index ? (m.comp && m.wma) : (m.comp || m.wma);
-      steps.push(step("y", "情境：心臟處置後 <b>30 天內</b>——應考慮<b>處置相關心肌梗塞</b>。"));
-      if (m.index) steps.push(step("q", "併發症發生於本次處置當中，或該處置是為治療急性心肌梗塞：確診需<b>併發症與影像證據兩者皆有</b>。"));
-      steps.push(step(m.comp ? "y" : "n", "冠狀動脈或移植血管併發症的證據：" + (m.comp ? "有" : "無")));
-      steps.push(step(m.wma ? "y" : "n", "新的或推定新的區域壁動異常／存活心肌喪失：" + (m.wma ? "有" : "無")));
-      if (need){ verdict = "Procedure-related myocardial infarction"; zh = "處置相關心肌梗塞"; kind = "r";
-        steps.push(step("y", "確診條件成立。<b>注意：第五版不再使用生物標記倍數</b>——舊的 >5×（PCI）與 >10×（CABG）URL 已作廢，時間窗由 48 小時延長為 30 天，且 PCI 與外科採同一套條件。"));
-      } else { verdict = "急性心肌損傷（處置後）"; zh = "尚未達處置相關心肌梗塞的診斷條件"; kind = "i";
-        steps.push(step("n", "確診條件未成立。可考慮補做心臟影像或檢視攝影，以確認是否有併發症或新的區域壁動異常。"));
-      }
-
-    } else if (m.setting === "supply"){
-      steps.push(step("y", "情境：合併另一急性狀況造成心肌氧氣<b>供需失衡</b>——應考慮<b>次發性心肌梗塞</b>。"));
-      if (!m.isch){ verdict = "急性心肌損傷"; zh = "非心肌梗塞——缺血證據不足"; kind = "i";
-        steps.push(step("n", "缺乏急性心肌缺血的症狀或新的缺血性心電圖變化。在供需失衡情境中，第五版<b>以特異度為優先</b>，刻意把單純的急性心肌損傷與次發性心肌梗塞分開。"));
-      } else {
-        steps.push(step("y", "有急性心肌缺血的症狀或心電圖證據。"));
-        var ok = (m.angio === "obst") || m.wma;
-        steps.push(step(m.angio === "obst" ? "y" : "n", "阻塞性冠狀動脈疾病而<b>無</b>急性冠狀動脈病變：" + (m.angio === "obst" ? "是" : "否")));
-        steps.push(step(m.wma ? "y" : "n", "新的或推定新的區域壁動異常／存活心肌喪失：" + (m.wma ? "有" : "無")));
-        if (ok){ verdict = "Secondary myocardial infarction"; zh = "次發性心肌梗塞"; kind = "s";
-          steps.push(step("y", "確診條件成立。相對於第四版的 Type 2，第五版<b>收窄</b>了此分類，要求客觀證據，以辨識出診斷會影響治療的那群病人。"));
-        } else if (m.angio === "acute"){ verdict = "Primary myocardial infarction"; zh = "原發性心肌梗塞——找到急性冠狀動脈病變"; kind = "p";
-          steps.push(step("y", "雖有另一急性狀況，但影像上找到<b>急性冠狀動脈病變</b>，應歸為原發性心肌梗塞。"));
-        } else if (m.angio === "nonobst"){ verdict = "非阻塞性冠狀動脈之心肌損傷"; zh = "工作診斷（原 MINOCA）"; kind = "i";
-          steps.push(step("q", "第五版將 MINOCA 更名為「myocardial injury with non-obstructive coronary arteries」，並明確指出這是<b>工作診斷而非最終診斷</b>，須繼續追查病因。"));
-        } else { verdict = "尚無法判定"; zh = "需冠狀動脈或心臟影像才能確立"; kind = "i";
-          steps.push(step("q", "次發性心肌梗塞的確診需要客觀證據。請安排冠狀動脈攝影或心臟影像。"));
-        }
-      }
-
-    } else {
-      var late = (m.setting === "late");
-      steps.push(step("y", late
-        ? "情境：距處置 <b>&gt;30 天</b>的支架血栓／再狹窄／移植血管失效——第五版將其重新歸類為<b>新發疾病</b>，屬原發性心肌梗塞，而非處置併發症。"
-        : "情境：<b>自發性</b>，無其他急性狀況或心臟處置觸發——應考慮<b>原發性心肌梗塞</b>。"));
-      if (!m.isch && !m.wma && m.angio !== "acute"){ verdict = "急性心肌損傷"; zh = "非心肌梗塞——缺血證據不足"; kind = "i";
-        steps.push(step("n", "缺乏缺血的症狀、心電圖、影像或攝影證據。心肌旋轉蛋白升高本身不足以診斷心肌梗塞。"));
-      } else if (late || m.angio === "acute"){
-        verdict = "Primary myocardial infarction"; zh = late ? "原發性心肌梗塞——晚期支架／移植血管失效" : "原發性心肌梗塞"; kind = "p";
-        steps.push(step("y", late
-          ? "距處置 >30 天的支架或移植血管失效，本身即列為原發性心肌梗塞的急性冠狀動脈病變之一。"
-          : "找到<b>急性冠狀動脈病變</b>，診斷確立且病因已定義。第五版的原發性分類比舊的 Type 1 更寬，涵蓋動脈粥狀血栓、SCAD、冠狀動脈栓塞與血管痙攣。"));
-      } else if (m.angio === "nonobst"){ verdict = "非阻塞性冠狀動脈之心肌損傷"; zh = "工作診斷（原 MINOCA）"; kind = "i";
-        steps.push(step("q", "第五版將 MINOCA 更名為「myocardial injury with non-obstructive coronary arteries」，並明確指出這是<b>工作診斷而非最終診斷</b>。"));
-      } else { verdict = "疑似原發性心肌梗塞"; zh = "尚未找到急性冠狀動脈病變"; kind = "i";
-        steps.push(step("q", "原文：「確診並定義病因的條件是找到動脈粥狀血栓或其他急性冠狀動脈病變。」第五版<b>以敏感度為優先</b>並鼓勵做攝影與檢查來確立機轉——建議安排冠狀動脈攝影或血管內影像。"));
-      }
-    }
-  }
-
-  el("miName").textContent = verdict;
-  el("miZh").textContent = zh;
-  el("miVerdict").className = "mi-verdict " + kind;
-  el("miSteps").innerHTML = steps.join("");
+  var m = miParams(), r = E.miClassify(m);
+  var isProc = m.setting === "proc";
+  el("miProcGrp").classList.toggle("muted", !isProc);
+  el("miComp").disabled = el("miIndex").disabled = !isProc;
+  el("miKnownCadLab").classList.toggle("muted", m.setting !== "supply");
+  el("miKnownCad").disabled = m.setting !== "supply";
+  el("miName").textContent = r.verdict;
+  el("miZh").textContent = r.zh;
+  el("miCert").textContent = r.cert;
+  el("miCode").textContent = r.code ? "ICD-11 " + r.code : "";
+  el("miCode").hidden = !r.code;
+  el("miVerdict").className = "mi-verdict " + r.kind;
+  el("miSteps").innerHTML = r.steps.map(function(s){
+    return '<div class="mi-step ' + s[0] + '"><span class="ic" aria-hidden="true">' + (s[0] === "y" ? "✓" : s[0] === "n" ? "✕" : "?") + '</span><div>' + s[1] + '</div></div>';
+  }).join("");
 }
-miIds.forEach(function(id){ el(id).addEventListener("change", miRender); el(id).addEventListener("input", miRender); });
+MI_IDS.forEach(function(id){ el(id).addEventListener("change", miRender); });
 miRender();
+function fillMI(v){
+  var d = {injury:true, setting:"spont", isch:true, knownCad:false, angio:"none", wma:"na", comp:false, index:false}, k;
+  for (k in v) d[k] = v[k];
+  el("miInjury").checked = d.injury; el("miSetting").value = d.setting; el("miIsch").checked = d.isch; el("miKnownCad").checked = d.knownCad;
+  el("miAngio").value = d.angio; el("miWma").value = d.wma; el("miComp").checked = d.comp; el("miIndex").checked = d.index;
+  miRender();
+}
 
-/* ═══════════════ CKD 熱圖 ═══════════════ */
-var GROWS = [
-  {k:"G1–G2", d:"≥60",   lo:60,  hi:999, r:["h1","h2","h3"]},
-  {k:"G3a",   d:"45–59", lo:45,  hi:59.999, r:["h2","h3","h4"]},
-  {k:"G3b",   d:"30–44", lo:30,  hi:44.999, r:["h3","h4","h4"]},
-  {k:"G4",    d:"15–29", lo:15,  hi:29.999, r:["h4","h4","h4"]},
-  {k:"G5",    d:"<15",   lo:0,   hi:14.999, r:["h4","h4","h4"]}
-];
-var RISK = {h1:"低風險", h2:"中度增加", h3:"高風險", h4:"極高風險"};
+/* ═══════════════ CKD ═══════════════ */
+var ckdUnit = "mmol";
 function ckdRender(){
-  var e = +el("ckdEgfr").value, a = +el("ckdAcr").value;
-  var ri = GROWS.findIndex(function(g){ return e >= g.lo && e <= g.hi; });
-  var ai = a < 3 ? 0 : (a <= 30 ? 1 : 2);
+  var e1 = E.checkNum(el("ckdEgfr").value, 1, 200), a1 = E.checkNum(el("ckdAcr").value, 0, ckdUnit === "mgg" ? 60000 : 6000);
+  el("ckdEgfr").classList.toggle("bad", e1.st === "range" || e1.st === "bad");
+  el("ckdAcr").classList.toggle("bad", a1.st === "range" || a1.st === "bad");
+  var c = E.ckdClassify(e1.v, a1.v, ckdUnit);
   var tb = el("heat").querySelector("tbody"), h = "";
-  GROWS.forEach(function(g, i){
-    h += '<tr><th class="rowh">' + g.k + '　<span style="color:var(--ink-4)">' + g.d + '</span></th>';
-    g.r.forEach(function(c, j){
-      h += '<td class="' + c + (i === ri && j === ai ? ' hit' : '') + '">' + RISK[c] + '</td>';
-    });
+  E.GROWS.forEach(function(g, i){
+    h += '<tr><th class="rowh" scope="row">' + g.k + ' <span class="sub">' + esc(g.d) + '</span></th>';
+    g.r.forEach(function(cl, j){ h += '<td class="' + cl + (c.ok && i === c.ri && j === c.ai ? ' hit' : '') + '">' + E.RISK[cl] + '</td>'; });
     h += '</tr>';
   });
   tb.innerHTML = h;
-
-  var g = GROWS[ri] || GROWS[0], cls = g.r[ai];
-  var isCKD = (e < 60) || (a >= 3);
+  el("acrHd2").textContent = ckdUnit === "mgg" ? "30–300" : "3–30";
+  el("acrHd1").textContent = ckdUnit === "mgg" ? "<30 mg/g" : "<3 mg/mmol";
+  el("acrHd3").textContent = ckdUnit === "mgg" ? ">300" : ">30";
+  if (!c.ok){
+    el("ckdOut").innerHTML = '<p class="note-sm">請輸入有效的 eGFR 與 uACR 才能判定。空白不會被當成 0。</p>';
+    el("ckdRx").innerHTML = '<p class="note-sm" style="padding:16px">輸入 eGFR 與 uACR 後，這裡列出符合條件的建議。</p>';
+    return;
+  }
   var o = [];
-  o.push('<div style="font-family:var(--mono); font-size:19px; font-weight:600">' + g.k + ' A' + (ai+1) + '</div>');
-  o.push('<div><span class="pill ' + (cls === "h1" ? "c1" : cls === "h2" ? "c2a" : cls === "h3" ? "c2b" : "c3") + '">' + RISK[cls] + '</span></div>');
-  o.push('<p style="font-size:13px; color:var(--ink-2); line-height:1.55">' +
-    (isCKD
-      ? '達慢性腎臟病的操作型定義（GFR &lt;60 與／或 uACR ≥3 mg/mmol）。需<b>相隔至少 3 個月的兩次測定</b>才能確立慢性化並確診（Class I, C）。'
-      : '未達慢性腎臟病的操作型定義。若為心血管疾病病人，仍應依 Class I 建議<b>常規篩檢</b>；糖尿病或高血壓者至少每年重測。') + '</p>');
-  if (cls === "h4") o.push('<p style="font-size:13px; color:var(--c3); line-height:1.55"><b>KDIGO 極高風險</b>——屬指引列出的腎臟科轉介條件之一。</p>');
-  if (e < 60) o.push('<p style="font-size:13px; color:var(--ink-2); line-height:1.55">eGFR &lt;60（G3–G5）：應使用經驗證的 <b>KFRE</b> 評估進展至腎臟替代治療的絕對風險（Class I, A）。<b>5 年風險 ≥3–5%</b> 為轉介門檻。</p>');
-  if (e < 30) o.push('<p style="font-size:13px; color:var(--ink-2); line-height:1.55">eGFR &lt;30：使用顯影劑時應採等滲透壓或低滲透壓製劑並搭配節省顯影劑的流程。心房顫動的 DOAC 優於 VKA 的建議適用於 eGFR &gt;30。<span class="prov u">Class 未確認</span></p>');
-  if (e < 20) o.push('<p style="font-size:13px; color:var(--c2b); line-height:1.55">eGFR &lt;20：低於次級來源所述的 SGLT2 抑制劑啟用門檻（eGFR ≥20）。<span class="prov u">Class 未確認</span></p>');
+  o.push('<div class="ckd-stage">' + c.label + '</div>');
+  o.push('<div><span class="pill ' + (c.cls === "h1" ? "c1" : c.cls === "h2" ? "c2a" : c.cls === "h3" ? "c2b" : "c3") + '">' + c.risk + '</span></div>');
+  o.push('<p class="note-sm">' + (c.isCKD
+    ? '達慢性腎臟病的操作型定義（eGFR &lt;60 與／或 uACR ≥3 mg/mmol）。要相隔至少 3 個月兩次測定才能確立慢性（I, C）。'
+    : '未達慢性腎臟病的操作型定義。心血管疾病病人仍應以 eGFR 與 uACR 篩檢（I, C）；糖尿病、高血壓者至少每年複檢。') + '</p>');
+  if (c.cv) o.push('<p class="note-sm"><b>心血管風險：' + c.cv + '</b>（I, B，心腎 p.20）。</p>');
+  if (c.cls === "h4") o.push('<p class="note-sm" style="color:var(--c3)"><b>KDIGO 極高風險</b>：屬腎臟科轉介條件之一。</p>');
+  if (e1.v < 20 && !el("ckdKrt").checked) o.push('<p class="note-sm">eGFR &lt;20：不新啟動 SGLT2-I；已在使用者合併心衰竭時可考慮續用（IIa, C，心腎 p.42）。</p>');
   el("ckdOut").innerHTML = o.join("");
+  var L = E.ckdActions(c, {dm:el("ckdDm").checked, krt:el("ckdKrt").checked});
+  el("ckdRx").innerHTML = L.length ? '<table style="min-width:0"><thead><tr><th>此腎功能下符合條件的建議</th><th class="nw">Class</th><th class="nw">Level</th><th class="nw">投影片</th></tr></thead><tbody>' +
+    L.map(function(x){ return '<tr><td>' + x.t + '</td><td><span class="pill ' + x.cls + '">' + x.cl + '</span></td><td><span class="pill loe">' + x.loe + '</span></td><td class="nw num">' + x.src + '</td></tr>'; }).join("") + '</tbody></table>'
+    : '<p class="note-sm" style="padding:16px">此數值未達 CKD 條件，沒有列出 CKD 專屬治療。</p>';
 }
 ["ckdEgfr","ckdAcr"].forEach(function(id){ el(id).addEventListener("input", ckdRender); });
+["ckdDm","ckdKrt"].forEach(function(id){ el(id).addEventListener("change", ckdRender); });
+function setUnit(u, convert){
+  if (u === ckdUnit) return;
+  var v = el("ckdAcr").value;
+  if (convert && v !== ""){ var n = +v; el("ckdAcr").value = u === "mgg" ? Math.round(n * 10 * 10) / 10 : Math.round(n / 10 * 100) / 100; }
+  ckdUnit = u;
+  all("#ckdUnit button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.v === u)); });
+  el("ckdAcrLab").textContent = "uACR " + (u === "mgg" ? "mg/g" : "mg/mmol");
+  ckdRender();
+}
+el("ckdUnit").addEventListener("click", function(e){ var b = e.target.closest("button"); if (b) setUnit(b.dataset.v, true); });
 ckdRender();
+function fillCKD(v){
+  setUnit(v.unit || "mmol", false);
+  el("ckdEgfr").value = v.egfr; el("ckdAcr").value = v.acr;
+  el("ckdDm").checked = !!v.dm; el("ckdKrt").checked = !!v.krt;
+  ckdRender();
+}
 
+/* ═══════════════ 示範病例帶入 ═══════════════ */
+function showDemo(key, title){
+  var b = el("demo" + key);
+  b.hidden = false;
+  b.querySelector(".demo-t").textContent = title;
+}
+function hideDemo(key){ el("demo" + key).hidden = true; }
+all(".demo-banner button").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var k = btn.dataset.clear;
+    if (k === "Hf") fillHF(E.hfDefaults());
+    if (k === "Mi") fillMI({});
+    if (k === "Ckd") fillCKD({egfr:"", acr:"", unit:"mmol"});
+    hideDemo(k);
+  });
+});
+function loadCase(load, title){
+  if (load.tool === "hf"){ var v = E.hfDefaults(), k; v.fmt3m = false; v.cong = false; for (k in load.set) v[k] = load.set[k]; fillHF(v); showDemo("Hf", title); show("hf"); }
+  else if (load.tool === "mi"){ fillMI(load.set); showDemo("Mi", title); show("mi"); }
+  else if (load.tool === "ckd"){ fillCKD(load.set); showDemo("Ckd", title); show("ckd"); }
+  else show(load.tool);
+}
+
+/* ═══════════════ 示範病例 ═══════════════ */
+var DOCS = T.docs;
+function docChip(d){ return '<span class="doc-chip">' + DOCS[d].short + '</span>'; }
+el("casesBox").innerHTML = T.cases.map(function(c, i){
+  var h = '<article class="card case" id="case-' + c.id + '"><div class="card-hd"><h3>病例 ' + (i+1) + '　' + esc(c.title) + '</h3><span style="margin-left:auto; display:flex; gap:5px; flex-wrap:wrap">' + c.documents.map(docChip).join("") + '</span></div><div class="card-bd">';
+  h += '<p class="case-v">' + esc(c.vignette) + '</p><ul class="case-facts">' + c.facts.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join("") + '</ul>';
+  c.steps.forEach(function(st, j){
+    h += '<details class="case-step"><summary><span class="step-n">' + (j+1) + '</span>' + esc(st.question) + '</summary><div class="step-a"><p class="ans">' + esc(st.answer) + '</p><ul>' +
+      st.points.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join("") + '</ul><p class="src">來源：' + esc(st.source) + '</p></div></details>';
+  });
+  h += '<p class="take"><b>帶回去的一句話：</b>' + esc(c.takeaway) + '</p>';
+  h += '<div class="case-load">' + c.loads.map(function(l, k){ return '<button type="button" class="load-btn" data-c="' + i + '" data-l="' + k + '">' + esc(l.label) + '</button>'; }).join("") + '</div>';
+  return h + '</div></article>';
+}).join("");
+el("casesBox").addEventListener("click", function(e){
+  var b = e.target.closest(".load-btn"); if (!b) return;
+  var c = T.cases[+b.dataset.c], l = c.loads[+b.dataset.l];
+  loadCase(l, c.title + "：" + l.label);
+});
+el("casesExpand").addEventListener("click", function(){
+  var d = all("#casesBox details"), open = d.some(function(x){ return !x.open; });
+  d.forEach(function(x){ x.open = open; });
+  el("casesExpand").textContent = open ? "收合全部答案" : "展開全部答案";
+});
+
+/* ═══════════════ 考題 ═══════════════ */
+var answers = {}, quizLevel = "all", LET = ["A","B","C","D"];
+function quizVisible(){ return T.quiz.filter(function(q){ return quizLevel === "all" || q.level === quizLevel; }); }
+function quizScore(){
+  var v = quizVisible(), done = 0, right = 0;
+  v.forEach(function(q){ if (answers[q.id] != null){ done++; if (answers[q.id] === q.answer) right++; } });
+  el("quizScore").textContent = "已答 " + done + " / " + v.length + "　答對 " + right;
+}
+function quizRender(){
+  var n = 0;
+  el("quizBox").innerHTML = quizVisible().map(function(q){
+    n++;
+    var a = answers[q.id], done = a != null;
+    var h = '<article class="card q" id="q-' + q.id + '"><div class="card-bd"><div class="q-meta"><span class="q-no">第 ' + n + ' 題</span><span class="lvl ' + q.level + '">' + (q.level === "basic" ? "基礎" : "高階") + '</span>' + docChip(q.document) + '</div>';
+    h += '<p class="q-stem">' + esc(q.stem) + '</p><div class="q-opts" role="group" aria-label="第 ' + n + ' 題選項">';
+    q.options.forEach(function(o, i){
+      var cl = !done ? "" : (i === q.answer ? " ok" : (i === a ? " ng" : " dim"));
+      h += '<button type="button" class="q-opt' + cl + '" data-q="' + q.id + '" data-i="' + i + '"' + (done ? ' disabled' : '') + '><span class="let">' + LET[i] + '</span><span>' + esc(o) + '</span></button>';
+    });
+    h += '</div>';
+    if (done) h += '<div class="q-exp ' + (a === q.answer ? "ok" : "ng") + '" role="status"><b>' + (a === q.answer ? "答對。" : "答錯，正確答案是 " + LET[q.answer] + "。") + '</b>' + esc(q.explanation) + '<span class="src">來源：' + esc(q.source) + '</span></div>';
+    return h + '</div></article>';
+  }).join("");
+  quizScore();
+}
+el("quizBox").addEventListener("click", function(e){
+  var b = e.target.closest(".q-opt"); if (!b || b.disabled) return;
+  var id = b.dataset.q;
+  answers[id] = +b.dataset.i;
+  var y = window.scrollY;
+  quizRender();
+  window.scrollTo(0, y);
+  var exp = document.querySelector("#q-" + id + " .q-exp");
+  if (exp) exp.setAttribute("tabindex", "-1");
+});
+el("quizFilter").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if (!b) return;
+  quizLevel = b.dataset.v;
+  all("#quizFilter button").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+  quizRender();
+});
+el("quizReset").addEventListener("click", function(){ answers = {}; quizRender(); });
+quizRender();
+
+/* ═══════════════ 心智圖 ═══════════════ */
+el("mapBox").innerHTML = T.map.map(function(t){
+  var d = DOCS[t.document];
+  return '<details class="mm" open><summary><span class="mm-root">' + d.name + '</span><span class="mm-tag num">' + d.doi + '</span></summary><div class="mm-tree">' +
+    t.branches.map(function(b){
+      return '<div class="mm-branch"><div class="mm-node">' + esc(b.label) + '</div><ul class="mm-leaves">' + b.leaves.map(function(l){ return '<li>' + esc(l) + '</li>'; }).join("") + '</ul></div>';
+    }).join("") + '</div><div class="mm-go"><button type="button" class="load-btn" data-go="' + d.view + '">開啟' + d.short + '分頁</button></div></details>';
+}).join("");
+el("mapBox").addEventListener("click", function(e){ var b = e.target.closest("[data-go]"); if (b) show(b.dataset.go); });
+el("mapToggle").addEventListener("click", function(){
+  var d = all("#mapBox details"), open = d.some(function(x){ return !x.open; });
+  d.forEach(function(x){ x.open = open; });
+  el("mapToggle").textContent = open ? "全部收合" : "全部展開";
+});
 })();
 </script>
 </body>
